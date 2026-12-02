@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../logic/OfficialExhibitionSourceRouter.php';
 require_once __DIR__ . '/../logic/OfficialAmagasakiExhibitionStorage.php';
 
 final class FakeOfficialRepository implements OfficialExhibitionRepository
@@ -42,6 +43,24 @@ function payload(): array {
 }
 
 $cases = 0;
+
+$legacy = new OfficialExhibitionSourceRouter(false);
+foreach (['nightly', 'web', 'retry', 'strict_forward'] as $entry) {
+    check($legacy->route('20261021AMG01', $entry)['action'] === 'blocked', 'official route must default blocked'); $cases++;
+}
+check($legacy->route('20261020AMG01', 'nightly')['source'] === 'kyoteibiyori', 'old AMG must be legacy'); $cases++;
+check($legacy->route('20261021TMG01', 'web')['source'] === 'kyoteibiyori', 'other venue must be legacy'); $cases++;
+check($legacy->legacyRetryUrlAllowed('https://kyoteibiyori.com/race_shusso.php?place_no=13&race_no=1&hiduke=20261021'), 'legacy retry URL accepted'); $cases++;
+check(!$legacy->legacyRetryUrlAllowed('https://boatrace-amagasaki.jp/modules/yosou/group-cyokuzen.php'), 'official URL never inferred from legacy retry'); $cases++;
+check((new OfficialExhibitionSourceRouter(true))->route('20261021AMG01', 'nightly')['action'] === 'official_fetch', 'explicit approval required'); $cases++;
+$guardPath = tempnam(sys_get_temp_dir(), 'official-amg-guard-');
+check(is_string($guardPath), 'isolated guard fixture path');
+$guard = new OfficialAmagasakiFailureGuard($guardPath, 2, 30);
+check($guard->canAttempt(100)['allowed'], 'empty isolated guard allows first attempt'); $cases++;
+check($guard->recordFailure(100)['recorded'] && $guard->canAttempt(100)['allowed'], 'first failure is recorded without fallback'); $cases++;
+check($guard->recordFailure(101)['blocked_until'] === 131 && !$guard->canAttempt(101)['allowed'], 'second failure blocks official source only'); $cases++;
+check($guard->recordSuccess(102) && $guard->canAttempt(102)['allowed'], 'success clears isolated official guard'); $cases++;
+unlink($guardPath);
 
 $validator = new OfficialAmagasakiExhibitionValidator();
 $valid = payload();
