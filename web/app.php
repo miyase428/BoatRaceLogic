@@ -588,8 +588,27 @@ $tabsScript = <<<'HTML'
             }
         }
 
-        // コースサインは表示専用なので、取得完了を初期画面の表示条件にしない。
-        // 本体を先に操作可能にし、サインは取得でき次第追加表示する。
+        function hideLoading() {
+            overlay.classList.remove('is-visible');
+            overlay.setAttribute('aria-hidden', 'true');
+        }
+
+        // コースサインは画面表示に必要な情報として扱う。サイン側は成功・対象なし・
+        // 取得失敗・時間切れのいずれでもPromiseを解決するため、通信異常で
+        // オーバーレイが残り続けることはない。
+        function waitForCourseSignals() {
+            const ready = window.appCourseSignalsReady;
+            if (!ready || typeof ready.then !== 'function') return;
+
+            showLoading('コースサインを読み込み中…');
+            ready.then(function () {
+                // app_course_signals.js がrequestAnimationFrame後に解決するため、
+                // サインのDOM描画より先に読み込み中を終了しない。
+                hideLoading();
+            }, hideLoading);
+        }
+
+        waitForCourseSignals();
 
         document.querySelectorAll('.app-shell form').forEach(function (form) {
             form.addEventListener('submit', function (event) {
