@@ -28,3 +28,15 @@ __pycache__/
 /config/stadium_outer_reach.local.json
 /config/stadium_exhibition_effectiveness.local.json
 /var/cache/home_course_signals/
+
+# Local recovery, model candidates, credentials, and database artifacts
+/analysis/sql/*.bak
+/analysis/sql/*.before_*
+/analysis/model_candidates/racer_term_official_v1/*.json
+.env.*
+!.env.example
+*.dump
+*.pgdump
+*.sqlite
+*.sqlite3
+/backups/

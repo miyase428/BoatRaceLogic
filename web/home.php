@@ -213,7 +213,7 @@ $weekday = $weekdays[(int)$selectedDate->format('w')];
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f4ecdf">
     <title>艇 BoatRace</title>
-    <link rel="stylesheet" href="/web/assets/css/home.css?v=20261006-forward-status-f">
+    <link rel="stylesheet" href="/web/assets/css/home.css?v=20261129-venue-dashboard-v1">
 </head>
 <body>
 <div class="home-shell">
@@ -222,7 +222,11 @@ $weekday = $weekdays[(int)$selectedDate->format('w')];
             <div class="home-brand">艇 <span>BoatRace</span></div>
             <div class="home-subtitle">開催場からレースを選択</div>
         </div>
-        <div class="home-device"><?= $isMobile ? 'APP' : 'WEB' ?></div>
+        <div class="home-header-links">
+            <a class="official-site-link" href="https://www.boatrace.jp/" target="_blank" rel="noopener noreferrer">BOAT RACE公式サイト</a>
+            <a class="venue-dashboard-link" href="/web/venue_data.php" aria-label="全国24場の場データを開く"><span aria-hidden="true">▥</span>場データ</a>
+            <div class="home-device"><?= $isMobile ? 'APP' : 'WEB' ?></div>
+        </div>
     </header>
 
     <section class="date-card">
@@ -438,6 +442,9 @@ $weekday = $weekdays[(int)$selectedDate->format('w')];
                         <?php
                             $races = $racesByPlace[$place] ?? [];
                             $active = !empty($races);
+                            $venueDashboardUrl = '/web/venue_data.php?stadium=' . rawurlencode(
+                                str_pad((string)$placeNumbers[$place], 2, '0', STR_PAD_LEFT)
+                            );
                         ?>
                         <section class="venue-card<?= $active ? '' : ' is-closed' ?>"
                                  data-venue-card
@@ -445,7 +452,9 @@ $weekday = $weekdays[(int)$selectedDate->format('w')];
                             <div class="venue-head">
                                 <div>
                                     <span class="venue-no"><?= str_pad((string)$placeNumbers[$place], 2, '0', STR_PAD_LEFT) ?></span>
-                                    <strong><?= h($placeName) ?></strong>
+                                    <a class="venue-dashboard-name" href="<?= h($venueDashboardUrl) ?>" aria-label="<?= h($placeName) ?>の場データを開く">
+                                        <strong><?= h($placeName) ?></strong><span class="venue-dashboard-glyph" aria-hidden="true">▥</span>
+                                    </a>
                                 </div>
                                 <span class="venue-status"><?= $active ? '開催' : '休催' ?></span>
                             </div>

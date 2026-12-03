@@ -60,6 +60,32 @@ button,input{font:inherit}
     font-weight:800;
     letter-spacing:.08em;
 }
+.home-header-links{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:8px;
+}
+.official-site-link{
+    display:inline-flex;
+    align-items:center;
+    min-height:30px;
+    padding:5px 10px;
+    border:1px solid #91bfd4;
+    border-radius:999px;
+    background:#fffdf9;
+    color:#087aaa;
+    font-size:12px;
+    font-weight:800;
+    white-space:nowrap;
+}
+.official-site-link:hover,
+.official-site-link:focus-visible{
+    border-color:#087aaa;
+    background:var(--blue-soft);
+    outline:none;
+}
 
 .date-card{
     display:grid;
@@ -671,6 +697,10 @@ button,input{font:inherit}
 
 @media(max-width:620px){
     .home-shell{padding:18px 12px calc(28px + env(safe-area-inset-bottom))}
+    .home-header{align-items:flex-start}
+    .home-header-links{max-width:52%;gap:5px;justify-content:flex-end}
+    .official-site-link{min-height:28px;padding:4px 8px;font-size:10px}
+    .home-device{padding:5px 8px;font-size:10px}
     .home-brand{font-size:30px}
     .home-subtitle{font-size:12px}
     .date-card{grid-template-columns:46px 1fr 46px}
@@ -695,4 +725,47 @@ button,input{font:inherit}
     .forward-status-head{align-items:flex-start;flex-direction:column;gap:4px}
     .forward-status-state{text-align:left}
     .forward-status-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+}
+
+/* 全国24場ダッシュボードへの導線 */
+.venue-dashboard-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    min-height:30px;
+    padding:5px 10px;
+    border:1px solid #9cc69b;
+    border-radius:999px;
+    background:#f8fff8;
+    color:#39734a;
+    font-size:12px;
+    font-weight:800;
+    white-space:nowrap;
+}
+.venue-dashboard-link:hover,
+.venue-dashboard-link:focus-visible{
+    border-color:#39734a;
+    background:var(--green-soft);
+    outline:none;
+}
+.venue-dashboard-name{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    min-height:30px;
+    padding:2px 4px;
+    border-radius:7px;
+}
+.venue-dashboard-name:hover,
+.venue-dashboard-name:focus-visible{
+    color:#087aaa;
+    background:var(--blue-soft);
+    outline:none;
+}
+.venue-dashboard-glyph{color:#3980a4;font-size:14px;line-height:1}
+
+@media(max-width:620px){
+    .venue-dashboard-link{min-height:28px;padding:4px 8px;font-size:10px}
+    .venue-dashboard-name{min-height:34px;padding:3px 5px}
 }
