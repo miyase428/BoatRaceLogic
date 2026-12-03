@@ -1,0 +1,37 @@
+{
+  "initial_changes": {
+    ".gitignore": "28e87641eeaa5f4e7897f689a9d31c064a08d1aca1de9c316010f22947b8532b",
+    "analysis/dashboard/dashboard_daily_sync.py": "a9b9c6c14d1411bf22f724d8c22df41da4782a2699b0b8640293d73afe61b4e7",
+    "analysis/dashboard/dashboard_diff_engine.py": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+    "analysis/dashboard/dashboard_runtime.py": "3a472a144f2778185d21dc3b9bd6502102779ab124e6765f62b6a2ab3efd1cdc",
+    "analysis/dashboard/dashboard_settings.php": "583640e299a123be397ac956fbdcf171577e92cb1aa9955cc0eda2c504de437c",
+    "analysis/dashboard/dashboard_state.py": "5bc8a8b9060c0031e06795965270bc7f177d0581cc4af9b67c8149ef3e0efb41",
+    "analysis/dashboard/dashboard_sync.php": "0016bfedcf36d09297cd0941e9045f898f86437121ad924464fadc364424cac4",
+    "analysis/dashboard/dashboard_sync_calendar.py": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+    "analysis/dashboard/dashboard_sync_prepare.php": "e2e0e36431fbda81c897e5f164cf5716dd23490faab73f640d1196e8255237cf",
+    "analysis/dashboard/dashboard_sync_range.py": "ebb3af22d28c20429f9845d6f4b634eb61338206b16fe3fc8add07ca7aca9389",
+    "analysis/dashboard/tests/php_fixture_harness.php": "09ad05b5fbb22b995bf885573fd5cce9c3fd292c45ab271a3ed3e7964d640cac",
+    "analysis/dashboard/tests/test_diff_regression.py": "02f0c77b61afe0b4dc3baf2696e2ae6ed97f46272cfc895d7ba0f7130cbbf460",
+    "analysis/dashboard/tests/test_migration.py": "aa3ee4d4580f354b3b555fb62c0b0e5ff4187877dd8704a1cac63be7ffaadff7",
+    "analysis/dashboard_settings.py": "ed091595d4bbacf4c4f317fa203e4245a8e1bcc881103a7d1f1dc78971d30e48",
+    "analysis/test_dashboard_settings.py": "9cf55f8d0a5ced3d9b4e45a6c02d9f7315d488826ceef749a8736993f5f2b668",
+    "config/dashboard_settings.example.json": "2711474068af7afd11bbd97f4244d52c49dfb8deb262e438745377de3c80b66c",
+    "docs/dashboard_environment_settings.md": "5667df0ce2db9561ace67f5e4a9c38232e1ad0db9fc72e2ba660dec6f048e2bb",
+    "docs/dashboard_integration_plan.md": "62a926836237abc11c296205babd39463daf8e53a33bbbeff712760fad4db39f",
+    "docs/dashboard_step6c1_validation.md": "ad7540f2178300b6a540be85aa59e8457dfefdac5ffad860358f94b8650203d3",
+    "docs/dashboard_step6c2_baseline.json": "898c7b09cdb8af5abc9aba01867b4c951c340068a3944f6b8ce0beb8faa6372b",
+    "docs/dashboard_step6c2_migration.md": "9cf28e9f0e3438d1e8dd864c4b5f5081c3f383ff35f40bc48ed9aa1ddb6bb65a",
+    "docs/dashboard_step6c2_provenance.json": "31b1bcd9c1615dee3d1a7eb16bac214dee6e4cb49a350fb509f78148a7cf21a2",
+    "docs/dashboard_sync_safety_contract.md": "2c2912e1da2dfb17d8b1e90ea0d0a5898bffa4cf1d9eeb89a13ec938d592c34f"
+  },
+  "backup_files": {
+    "verification-classification-20261203T151423.json": "d0552d09f5bbfc915865739fb4857b615d0c46b39b9914dc02c9bb0f7b4f992f",
+    "verification.json": "75db19e0f3481123b97238f8540a7393e1181446be653162b380b7d7eaf06104",
+    "dashboard.tar.gz": "efbb9d475158d3b43ca8bd1efe8579ef9538d76acb72037db8d1b4893cc98390",
+    "verification-extra-20261203T151246.json": "eda13470c0a7ef5cddf5cf2e106f9041093a1fddeb338fad8e518d098916ed2f",
+    "README.txt": "9c2fc56bfcc1ce220e33fa09a86f04e77694501deadb887431ef87b44ad4cfcf",
+    "manifest.json": "a66dea79b04dac2220ba88fccf3180f30a3f5da7390e6e93a96320bd88082502"
+  },
+  "branch": "codex/wsl-dashboard-integration",
+  "head": "2f34c323b71175979f34cafb45eb7dbf4551031c"
+}

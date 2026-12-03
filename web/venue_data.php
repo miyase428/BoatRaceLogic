@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-date_default_timezone_set('Asia/Tokyo');
+require_once __DIR__.'/venue_data_dataset.php';
 
 function venueDataEscape(string $value): string
 {
@@ -21,11 +21,11 @@ function venueDataNames(): array
     ];
 }
 
-function venueDataMetricCard(string $label, string $description = 'データ未接続'): string
+function venueDataMetricCard(string $label, string $value = '—', string $description = 'データ未接続'): string
 {
     return '<article class="metric-card">'
         . '<p>' . venueDataEscape($label) . '</p>'
-        . '<strong>—</strong>'
+        . '<strong>' . venueDataEscape($value) . '</strong>'
         . '<small>' . venueDataEscape($description) . '</small>'
         . '</article>';
 }
@@ -49,8 +49,82 @@ function venueDataStatusCard(string $title, string $text): string
         . venueDataEscape($text) . '</p></section>';
 }
 
+/** @return array<string, mixed>|null */
+function venueDataLoadStats(): ?array {
+    $path=getenv('BOATRACE_DASHBOARD_CONFIG');
+    return venueDataReadDataset(is_string($path)&&$path!==''?$path:null);
+}
+
+function venueDataPercent(?float $value): string
+{
+    return $value === null ? '—' : number_format($value * 100, 2) . '%';
+}
+
+function venueDataInteger(int $value): string
+{
+    return number_format($value) . 'R';
+}
+
+/** @param array<string,mixed> $metric */
+function venueDataCiText(array $metric): string
+{
+    $ci = $metric['ci95'] ?? null;
+    if (!is_array($ci) || !isset($ci['lower'], $ci['upper'])) {
+        return '95%信頼区間 —';
+    }
+    return '95%信頼区間 ' . venueDataPercent((float)$ci['lower']) . '〜' . venueDataPercent((float)$ci['upper']);
+}
+
+/** @param array<string,mixed> $venue */
+function venueDataQualityText(array $venue): string
+{
+    $quality = $venue['quality'] ?? [];
+    return (string)($quality['quality_note'] ?? 'データ未接続');
+}
+
+/** @param array<string,mixed> $venue */
+function venueDataCourseByNumber(array $venue, int $number): ?array
+{
+    foreach (($venue['courses'] ?? []) as $course) {
+        if (is_array($course) && (int)($course['course'] ?? 0) === $number) {
+            return $course;
+        }
+    }
+    return null;
+}
+
+/** @param array<string,mixed> $venue */
+function venueDataActualBars(array $venue): string
+{
+    $html = '<div class="chart-shell actual-chart" role="img" aria-label="実進入コース別の1着率グラフ" data-basic-chart>';
+    $html .= '<div class="chart-scale"><span>100%</span><span>50%</span><span>0%</span></div><div class="actual-bars">';
+    for ($course = 1; $course <= 6; $course++) {
+        $data = venueDataCourseByNumber($venue, $course) ?? [];
+        $metric = is_array($data['first'] ?? null) ? $data['first'] : [];
+        $rate = isset($metric['rate']) ? (float)$metric['rate'] : null;
+        $html .= '<div class="actual-bar" data-basic-bar data-course="' . $course . '"'
+            . ' data-first="' . venueDataEscape((string)($metric['rate'] ?? '')) . '"'
+            . ' data-top2="' . venueDataEscape((string)(($data['top2']['rate'] ?? ''))) . '"'
+            . ' data-top3="' . venueDataEscape((string)(($data['top3']['rate'] ?? ''))) . '">'
+            . '<i aria-hidden="true" style="--bar-value:' . venueDataEscape((string)(($rate ?? 0) * 100)) . '%"></i>'
+            . '<strong>' . $course . 'C</strong><small data-bar-value>' . venueDataEscape(venueDataPercent($rate)) . '</small></div>';
+    }
+    return $html . '</div><p class="chart-placeholder" data-basic-chart-caption>実進入コース別の1着率（確定結果の有効レースのみ）</p></div>';
+}
+
+function venueDataRender(array $request,?array $dataset): string {
+ob_start();
 $placeMap = require __DIR__ . '/../config/place_map.php';
 $venueNames = venueDataNames();
+$statsDataset = venueDataValidateDataset($dataset);
+$venueStatsByCode = [];
+if (is_array($statsDataset['venues'] ?? null)) {
+    foreach ($statsDataset['venues'] as $venue) {
+        if (is_array($venue) && is_string($venue['venue_code'] ?? null)) {
+            $venueStatsByCode[$venue['venue_code']] = $venue;
+        }
+    }
+}
 $tabs = [
     'basic' => '基本情報',
     'course' => 'コース分析',
@@ -59,7 +133,7 @@ $tabs = [
     'popularity' => '人気順位',
     'payout' => '配当分析',
 ];
-$stadiumRaw = $_GET['stadium'] ?? null;
+$stadiumRaw = $request['stadium'] ?? null;
 $selectedNumber = null;
 $selectedCode = null;
 $selectedName = null;
@@ -84,10 +158,11 @@ if ($stadiumRaw !== null) {
     }
 }
 
-$requestedTab = is_string($_GET['tab'] ?? null) ? $_GET['tab'] : 'basic';
+$requestedTab = is_string($request['tab'] ?? null) ? $request['tab'] : 'basic';
 $currentTab = isset($tabs[$requestedTab]) ? $requestedTab : 'basic';
 $isDetail = $selectedNumber !== null;
 $selectedNumberText = $selectedNumber === null ? '' : str_pad((string)$selectedNumber, 2, '0', STR_PAD_LEFT);
+$selectedVenueStats = $selectedCode === null ? null : ($venueStatsByCode[$selectedCode] ?? null);
 ?>
 <!doctype html>
 <html lang="ja">
@@ -96,8 +171,8 @@ $selectedNumberText = $selectedNumber === null ? '' : str_pad((string)$selectedN
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f4ecdf">
     <title><?= venueDataEscape($isDetail ? $selectedName . ' 場データ | BoatRace' : '全国24場データ | BoatRace') ?></title>
-    <link rel="stylesheet" href="/web/assets/css/venue_data.css?v=20261129-venue-dashboard-v2">
-    <script src="/web/assets/js/venue_data.js?v=20261129-venue-dashboard-v1" defer></script>
+    <link rel="stylesheet" href="/web/assets/css/venue_data.css?v=20261203-integrated-v1">
+    <script src="/web/assets/js/venue_data.js?v=20261203-integrated-v1" defer></script>
 </head>
 <body>
 <main class="venue-data-shell">
@@ -138,7 +213,14 @@ $selectedNumberText = $selectedNumber === null ? '' : str_pad((string)$selectedN
                 <article class="venue-index-card">
                     <p class="venue-index-code"><?= str_pad((string)$number, 2, '0', STR_PAD_LEFT) ?> / <?= venueDataEscape($code) ?></p>
                     <h2><?= venueDataEscape($name) ?></h2>
-                    <p class="venue-index-summary">コース成績：<strong>データ未接続</strong></p>
+                    <?php $venueStats = $venueStatsByCode[$code] ?? null; ?>
+                    <?php if (is_array($venueStats)): ?>
+                        <?php $course1 = venueDataCourseByNumber($venueStats, 1); $quality = $venueStats['quality'] ?? []; ?>
+                        <p class="venue-index-summary">実進入1C 1着率：<strong><?= venueDataEscape(venueDataPercent(isset($course1['first']['rate']) ? (float)$course1['first']['rate'] : null)) ?></strong><br><span><?= venueDataEscape(venueDataInteger((int)($quality['valid_races'] ?? 0))) ?> / <?= venueDataEscape((string)($venueStats['period']['start_date'] ?? '—')) ?>〜<?= venueDataEscape((string)($venueStats['period']['end_date'] ?? '—')) ?></span></p>
+                        <p class="venue-quality-tag<?= (($quality['valid_race_rate'] ?? 0) < 0.7) ? ' is-reference' : '' ?>"><?= venueDataEscape(venueDataQualityText($venueStats)) ?></p>
+                    <?php else: ?>
+                        <p class="venue-index-summary">コース成績：<strong>データ未接続</strong></p>
+                    <?php endif; ?>
                     <a class="venue-index-link" href="<?= venueDataEscape($url) ?>" aria-label="<?= venueDataEscape($name) ?>の場データを開く">ダッシュボードを見る <span aria-hidden="true">→</span></a>
                 </article>
             <?php endforeach; ?>
@@ -148,11 +230,16 @@ $selectedNumberText = $selectedNumber === null ? '' : str_pad((string)$selectedN
             <div>
                 <p class="venue-index-code"><?= venueDataEscape($selectedNumberText) ?> / <?= venueDataEscape($selectedCode) ?></p>
                 <h2><?= venueDataEscape($selectedName) ?></h2>
-                <p>実進入コースの統計を表示する予定です。枠番の成績とは混同しません。</p>
+                <p>確定結果を事前集計した実進入コースの統計です。枠番の成績とは混同しません。</p>
             </div>
             <dl class="dataset-meta">
-                <div><dt>集計対象期間</dt><dd>データ未接続</dd></div>
-                <div><dt>集計レース数</dt><dd>—</dd></div>
+                <?php if (is_array($selectedVenueStats)): ?>
+                    <div><dt>集計対象期間</dt><dd><?= venueDataEscape((string)$selectedVenueStats['period']['start_date']) ?>〜<?= venueDataEscape((string)$selectedVenueStats['period']['end_date']) ?></dd></div>
+                    <div><dt>有効レース数</dt><dd><?= venueDataEscape(venueDataInteger((int)$selectedVenueStats['quality']['valid_races'])) ?></dd></div>
+                <?php else: ?>
+                    <div><dt>集計対象期間</dt><dd>データ未接続</dd></div>
+                    <div><dt>集計レース数</dt><dd>—</dd></div>
+                <?php endif; ?>
             </dl>
         </section>
 
@@ -163,35 +250,51 @@ $selectedNumberText = $selectedNumber === null ? '' : str_pad((string)$selectedN
             <?php endforeach; ?>
         </nav>
 
-        <section class="dashboard-data-notice" aria-label="データ接続状況">
-            <strong>データ未接続</strong>
-            <span>レイアウト確認用の画面です。数値・グラフは事前集計データ接続後に表示します。</span>
+        <section class="dashboard-data-notice<?= is_array($selectedVenueStats) ? ' is-connected' : '' ?>" aria-label="データ接続状況">
+            <strong><?= is_array($selectedVenueStats) ? '実データ接続済み' : 'データ未接続' ?></strong>
+            <span><?= is_array($selectedVenueStats) ? '確定結果の事前集計JSONを表示しています。実進入コースに限った品質条件と注意表示を確認してください。' : 'レイアウト確認用の画面です。数値・グラフは事前集計データ接続後に表示します。' ?></span>
         </section>
 
         <div class="venue-tab-panels" data-venue-tab-panels>
             <section class="venue-tab-panel<?= $currentTab === 'basic' ? ' is-current' : '' ?>" data-venue-panel="basic"<?= $currentTab === 'basic' ? '' : ' hidden' ?> aria-labelledby="tab-basic-title">
                 <div class="panel-heading"><div><p class="section-kicker">基本情報</p><h2 id="tab-basic-title">コース別の基礎成績</h2></div><p>実進入1〜6コースの成績を比較します。</p></div>
-                <div class="metric-grid metric-grid-four">
-                    <?= venueDataMetricCard('1コース 1着率') ?>
-                    <?= venueDataMetricCard('1コース 2連対率') ?>
-                    <?= venueDataMetricCard('1コース 3連対率') ?>
-                    <?= venueDataMetricCard('対象レース数') ?>
-                </div>
-                <section class="dashboard-card">
-                    <div class="card-heading"><div><h3>コース別比較</h3><p>実進入コースごとの率を比較します。</p></div><div class="metric-toggle" aria-label="表示指標"><button type="button" disabled aria-pressed="true">1着率</button><button type="button" disabled>2連対率</button><button type="button" disabled>3連対率</button></div></div>
-                    <?= venueDataPlaceholderBars(['1C', '2C', '3C', '4C', '5C', '6C'], 'コース別成績グラフの表示領域') ?>
-                </section>
-                <section class="dashboard-card"><div class="card-heading"><div><h3>コース別成績表</h3><p>率の分母はコース別の対象レース数です。</p></div></div>
-                    <div class="data-table"><table><thead><tr><th>実進入コース</th><th>1着率</th><th>2連対率</th><th>3連対率</th><th>対象レース数</th></tr></thead><tbody><?php for ($course = 1; $course <= 6; $course++): ?><tr><th><?= $course ?>コース</th><td data-label="1着率">—</td><td data-label="2連対率">—</td><td data-label="3連対率">—</td><td data-label="対象レース数">—</td></tr><?php endfor; ?></tbody></table></div>
-                </section>
+                <?php if (is_array($selectedVenueStats)): ?>
+                    <?php $course1 = venueDataCourseByNumber($selectedVenueStats, 1); $quality = $selectedVenueStats['quality']; ?>
+                    <div class="metric-grid metric-grid-four">
+                        <?= venueDataMetricCard('1コース 1着率', venueDataPercent($course1['first']['rate']), venueDataCiText($course1['first'])) ?>
+                        <?= venueDataMetricCard('1コース 2連対率', venueDataPercent($course1['top2']['rate']), venueDataCiText($course1['top2'])) ?>
+                        <?= venueDataMetricCard('1コース 3連対率', venueDataPercent($course1['top3']['rate']), venueDataCiText($course1['top3'])) ?>
+                        <?= venueDataMetricCard('対象レース数', venueDataInteger((int)$quality['valid_races']), venueDataQualityText($selectedVenueStats)) ?>
+                    </div>
+                    <section class="dashboard-card">
+                        <div class="card-heading"><div><h3>コース別比較</h3><p>実進入コースごとの率を比較します。</p></div><div class="metric-toggle" aria-label="表示指標"><button type="button" data-basic-metric="first" aria-pressed="true">1着率</button><button type="button" data-basic-metric="top2">2連対率</button><button type="button" data-basic-metric="top3">3連対率</button></div></div>
+                        <?= venueDataActualBars($selectedVenueStats) ?>
+                    </section>
+                    <section class="dashboard-card"><div class="card-heading"><div><h3>コース別成績表</h3><p>率の分母は同じ品質条件を満たした有効レース数です。</p></div></div>
+                        <div class="data-table"><table><thead><tr><th>実進入コース</th><th>1着率</th><th>2連対率</th><th>3連対率</th><th>対象レース数</th></tr></thead><tbody><?php foreach ($selectedVenueStats['courses'] as $course): ?><tr><th><?= (int)$course['course'] ?>コース<?= !empty($course['reference_value']) ? ' <span class="reference-mark">参考</span>' : '' ?></th><td data-label="1着率"><?= venueDataEscape(venueDataPercent($course['first']['rate'])) ?></td><td data-label="2連対率"><?= venueDataEscape(venueDataPercent($course['top2']['rate'])) ?></td><td data-label="3連対率"><?= venueDataEscape(venueDataPercent($course['top3']['rate'])) ?></td><td data-label="対象レース数"><?= venueDataEscape(venueDataInteger((int)$course['races'])) ?></td></tr><?php endforeach; ?></tbody></table></div>
+                    </section>
+                <?php else: ?>
+                    <div class="metric-grid metric-grid-four"><?= venueDataMetricCard('1コース 1着率') ?><?= venueDataMetricCard('1コース 2連対率') ?><?= venueDataMetricCard('1コース 3連対率') ?><?= venueDataMetricCard('対象レース数') ?></div>
+                    <section class="dashboard-card"><div class="card-heading"><div><h3>コース別比較</h3><p>実進入コースごとの率を比較します。</p></div></div><?= venueDataPlaceholderBars(['1C', '2C', '3C', '4C', '5C', '6C'], 'コース別成績グラフの表示領域') ?></section>
+                <?php endif; ?>
             </section>
 
             <section class="venue-tab-panel<?= $currentTab === 'course' ? ' is-current' : '' ?>" data-venue-panel="course"<?= $currentTab === 'course' ? '' : ' hidden' ?> aria-labelledby="tab-course-title">
-                <div class="panel-heading"><div><p class="section-kicker">コース分析</p><h2 id="tab-course-title">選択コースの成績と決まり手</h2></div><p>データ接続後にコースを選択できます。</p></div>
-                <section class="dashboard-card"><div class="card-heading"><div><h3>実進入コース</h3><p>未接続のため選択は無効です。</p></div></div><div class="filter-group course-filter" aria-label="実進入コースを選択"><?php for ($course = 1; $course <= 6; $course++): ?><button type="button" disabled<?= $course === 1 ? ' class="is-selected"' : '' ?>><?= $course ?>コース</button><?php endfor; ?></div></section>
-                <div class="metric-grid metric-grid-four"><?= venueDataMetricCard('1コース 1着率') ?><?= venueDataMetricCard('1コース 2連対率') ?><?= venueDataMetricCard('1コース 3連対率') ?><?= venueDataMetricCard('対象レース数') ?></div>
-                <section class="dashboard-card"><div class="card-heading"><div><h3>決まり手構成比</h3><p>選択コースの1着時の決まり手を表示します。</p></div></div><?= venueDataPlaceholderBars(['逃げ', '差し', 'まくり', 'まくり差し', '抜き', '恵まれ'], '決まり手構成比グラフの表示領域') ?></section>
-                <section class="dashboard-card"><div class="data-table"><table><thead><tr><th>決まり手</th><th>件数</th><th>構成比</th><th>対象レース数</th></tr></thead><tbody><?php foreach (['逃げ', '差し', 'まくり', 'まくり差し', '抜き', '恵まれ'] as $method): ?><tr><th><?= venueDataEscape($method) ?></th><td data-label="件数">—</td><td data-label="構成比">—</td><td data-label="対象レース数">—</td></tr><?php endforeach; ?></tbody></table></div></section>
+                <div class="panel-heading"><div><p class="section-kicker">コース分析</p><h2 id="tab-course-title">選択コースの成績と決まり手</h2></div><p>決まり手はデータ定義を確認後に接続します。</p></div>
+                <?php if (is_array($selectedVenueStats)): ?>
+                    <section class="dashboard-card"><div class="card-heading"><div><h3>実進入コース</h3><p>コースを切り替えると成績と95%信頼区間が変わります。</p></div></div><div class="filter-group course-filter" aria-label="実進入コースを選択"><?php for ($course = 1; $course <= 6; $course++): ?><button type="button" data-course-select="<?= $course ?>"<?= $course === 1 ? ' class="is-selected" aria-pressed="true"' : ' aria-pressed="false"' ?>><?= $course ?>コース</button><?php endfor; ?></div></section>
+                    <div class="metric-grid metric-grid-four" data-course-metrics>
+                        <?= venueDataMetricCard('1コース 1着率', venueDataPercent($course1['first']['rate']), venueDataCiText($course1['first'])) ?>
+                        <?= venueDataMetricCard('1コース 2連対率', venueDataPercent($course1['top2']['rate']), venueDataCiText($course1['top2'])) ?>
+                        <?= venueDataMetricCard('1コース 3連対率', venueDataPercent($course1['top3']['rate']), venueDataCiText($course1['top3'])) ?>
+                        <?= venueDataMetricCard('対象レース数', venueDataInteger((int)$course1['races']), !empty($course1['reference_value']) ? '参考値（100R未満）' : '品質条件を満たす') ?>
+                    </div>
+                    <section class="data-status-card course-quality-card"><h2 data-course-quality-title>場全体との関係</h2><p data-course-quality>有効レース <?= venueDataEscape(venueDataInteger((int)$quality['valid_races'])) ?> / 結果レース <?= venueDataEscape(venueDataInteger((int)$quality['result_races'])) ?>。実進入・着順が揃う率は<?= venueDataEscape(venueDataPercent($quality['valid_race_rate'])) ?>です。<?= venueDataEscape(venueDataQualityText($selectedVenueStats)) ?></p></section>
+                    <section class="dashboard-card"><div class="card-heading"><div><h3>決まり手構成比</h3><p>決まり手の定義・集計条件は未接続です。架空の値は表示しません。</p></div></div><?= venueDataPlaceholderBars(['逃げ', '差し', 'まくり', 'まくり差し', '抜き', '恵まれ'], '決まり手構成比は未接続') ?></section>
+                <?php else: ?>
+                    <section class="dashboard-card"><div class="card-heading"><div><h3>実進入コース</h3><p>データ接続後にコースを選択できます。</p></div></div><div class="filter-group course-filter" aria-label="実進入コースを選択"><?php for ($course = 1; $course <= 6; $course++): ?><button type="button" disabled<?= $course === 1 ? ' class="is-selected"' : '' ?>><?= $course ?>コース</button><?php endfor; ?></div></section>
+                    <div class="metric-grid metric-grid-four"><?= venueDataMetricCard('1コース 1着率') ?><?= venueDataMetricCard('1コース 2連対率') ?><?= venueDataMetricCard('1コース 3連対率') ?><?= venueDataMetricCard('対象レース数') ?></div>
+                <?php endif; ?>
             </section>
 
             <section class="venue-tab-panel<?= $currentTab === 'wind' ? ' is-current' : '' ?>" data-venue-panel="wind"<?= $currentTab === 'wind' ? '' : ' hidden' ?> aria-labelledby="tab-wind-title">
@@ -222,7 +325,13 @@ $selectedNumberText = $selectedNumber === null ? '' : str_pad((string)$selectedN
                 <section class="dashboard-card"><div class="data-table"><table><thead><tr><th>R番号</th><th>平均3連単配当</th><th>中央値</th><th>万舟率</th><th>対象レース数</th></tr></thead><tbody><?php for ($raceNo = 1; $raceNo <= 12; $raceNo++): ?><tr><th><?= $raceNo ?>R</th><td data-label="平均3連単配当">—</td><td data-label="中央値">—</td><td data-label="万舟率">—</td><td data-label="対象レース数">—</td></tr><?php endfor; ?></tbody></table></div></section>
             </section>
         </div>
+        <?php if (is_array($selectedVenueStats)): ?><script id="venue-stats-data" type="application/json"><?= json_encode($selectedVenueStats, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script><?php endif; ?>
     <?php endif; ?>
 </main>
 </body>
 </html>
+
+<?php
+return (string)ob_get_clean();
+}
+if(realpath($_SERVER['SCRIPT_FILENAME']??'')===__FILE__)echo venueDataRender($_GET,venueDataLoadStats());

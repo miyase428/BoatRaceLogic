@@ -1,0 +1,11 @@
+# TEMPLATE ONLY. Never registered or enabled by the repository.
+[Unit]
+Description=BoatRace guarded daily reconciliation draft
+
+[Timer]
+OnBootSec=45s
+OnCalendar=*-*-* 00:15:00 Asia/Tokyo
+Persistent=true
+Unit=boatrace-dashboard-daily.service
+
+# No Install section. The service stays dry-run and runtime guards stay enabled.

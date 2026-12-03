@@ -1,0 +1,481 @@
+{
+  "tests_run": 101,
+  "passed": 101,
+  "fail": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_all_24_contract",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_kry_contract_and_wilson",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_missing_course_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_null_count_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_null_rate_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_required_key_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_sha_list_missing_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_sha_mismatch_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_wrong_database_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_zero_values_are_null_reference",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_bounded_multiple_days",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_delete",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_duplicate",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_insert_and_partial",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_mismatch",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_orphan",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_same",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_update",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_wrong_day",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_config_change_between_parent_and_child",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_config_replaced_after_stat",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_corrupt_snapshot_never_adopted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_distinct_parent_locks_no_deadlock",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_lock_double_peer_and_stale_file",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_lock_path_replacement",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_manifest_replaced_after_path_validation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_pending_corrupt_json_still_blocks_retry",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_snapshot_parent_replaced_after_check",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_full",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_interrupt",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_permissions",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_replace",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_detached_grandchild_reaped_by_product",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_error",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_keyboard_interrupt_cleanup",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_normal",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_sigterm_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_timeout",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_begin_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_commit_disconnect_no_apply",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_commit_response_lost",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_insert_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_normal",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_pending_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_post_connect_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_post_log_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_post_mismatch",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_pre_log_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_precommit_disconnect",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_precommit_mismatch",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_preflight_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_rollback_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_verified_rename_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_already_equal_does_not_apply",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_command_config_manifest_propagation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_dates_modes_and_ranges",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_duplicate_escaped_keys_and_no_fallback",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_file_mode_symlink_and_unknown_secret",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_fixture_plan_parity_and_partial_details",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_invalid_race_data",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_preflight_failure_stops_all_apply",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_provisional_and_identity_mismatch",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_python_php_settings_matrix",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_range_approved_reference_and_failure_stops_later_days",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_runtime_interlock_blocks_untested_adapters",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_snapshot_hash_manifest_and_pending",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_state_only_in_temp_and_no_import_side_effect",
+      "status": "PASS"
+    },
+    {
+      "id": "test_operational_drafts.OperationalDrafts.test_auth_helper_noninteractive_is_fail_closed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_operational_drafts.OperationalDrafts.test_auth_import_no_execution",
+      "status": "PASS"
+    },
+    {
+      "id": "test_operational_drafts.OperationalDrafts.test_service_is_only_guarded_draft",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_child_cleanup_precedes_lock_release",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_completed_receipt_is_validated_not_just_log",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_content_mutation_during_fd_read_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_failed_serialization_no_published_manifest",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_failure_after_receipt_publish_blocks_restart",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_incomplete_temp_rejected_on_restart",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_layered_lock_ownership_and_peer_exclusion",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_lock_directory_rename_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_orphan_receipt_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_php_duplex_pipes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_php_timeout_owns_artificial_tree",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_real_parent_sigint_cleanup",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_real_parent_sigterm_cleanup",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_start_storage_failure_never_connects",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_unknown_commit_blocks_all_entries_on_restart",
+      "status": "PASS"
+    },
+    {
+      "id": "test_transaction_simulation.AtomicitySimulation.test_failure_rolls_back_all_tables",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_24_venue_index",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_detail_and_six_tabs",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_invalid_stadium_safe",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_javascript_interactions_without_browser",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_missing_and_broken_safe",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_xss_escaped",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_zero_not_coerced_to_zero_percent",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_bad_values_and_no_secret_in_errors",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_each_required_setting",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_external_private_config_and_duplicate_keys",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_no_environment_or_dotenv_fallback",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_no_network_process_or_file_write_during_load",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_paths",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_reject_unknown_secrets",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_valid_and_derived_paths_without_creation",
+      "status": "PASS"
+    }
+  ],
+  "old_66_missing": [],
+  "old_13_comparison": [
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_config_change_between_parent_and_child",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_config_replaced_after_stat",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_lock_path_replacement",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_manifest_replaced_after_path_validation",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_snapshot_parent_replaced_after_check",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_full",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_interrupt",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_permissions",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_replace",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_detached_grandchild_reaped_by_product",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_keyboard_interrupt_cleanup",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_rollback_fail",
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_verified_rename_fail",
+      "before": "FAIL",
+      "after": "PASS"
+    }
+  ],
+  "scope": "Isolated product APIs and artificial process/data adapters only; guards retained"
+}

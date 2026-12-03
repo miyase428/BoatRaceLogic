@@ -40,3 +40,7 @@ __pycache__/
 *.sqlite
 *.sqlite3
 /backups/
+
+# Dashboard-only local runtime/configuration; fixtures and sources stay visible.
+/var/dashboard/
+/config/dashboard_settings.local.json

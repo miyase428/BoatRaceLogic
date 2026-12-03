@@ -1,0 +1,142 @@
+{
+  "files": [
+    {
+      "source": "analysis/dashboard_diff_engine.py",
+      "source_sha256": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+      "source_bytes": 2386,
+      "destination": "analysis/dashboard/dashboard_diff_engine.py",
+      "destination_sha256": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+      "destination_bytes": 2386,
+      "byte_identical": true,
+      "removed_lines": 0,
+      "added_lines": 0,
+      "classification": "unchanged copy"
+    },
+    {
+      "source": "analysis/dashboard_sync_prepare.php",
+      "source_sha256": "7ad6864fb567578bf23eff3d74e9e710be97bb716d11f5b3eff6fc3a067fb130",
+      "source_bytes": 8199,
+      "destination": "analysis/dashboard/dashboard_sync_prepare.php",
+      "destination_sha256": "e2e0e36431fbda81c897e5f164cf5716dd23490faab73f640d1196e8255237cf",
+      "destination_bytes": 8434,
+      "byte_identical": false,
+      "removed_lines": 23,
+      "added_lines": 42,
+      "classification": "configuration/dependency/safety migration; see dashboard_step6c2_migration.md"
+    },
+    {
+      "source": "analysis/dashboard_sync.php",
+      "source_sha256": "7ace982d1074b6f84788d675688d9e134131deba6e38ee3efeb173ac7fcbaaeb",
+      "source_bytes": 10197,
+      "destination": "analysis/dashboard/dashboard_sync.php",
+      "destination_sha256": "0016bfedcf36d09297cd0941e9045f898f86437121ad924464fadc364424cac4",
+      "destination_bytes": 9741,
+      "byte_identical": false,
+      "removed_lines": 16,
+      "added_lines": 26,
+      "classification": "configuration/dependency/safety migration; see dashboard_step6c2_migration.md"
+    },
+    {
+      "source": "analysis/dashboard_sync_range.py",
+      "source_sha256": "e298ca076fdf2eba45488ac482b9e2f51592ec9d6ae173a0f9a30b459aee206c",
+      "source_bytes": 8503,
+      "destination": "analysis/dashboard/dashboard_sync_range.py",
+      "destination_sha256": "ebb3af22d28c20429f9845d6f4b634eb61338206b16fe3fc8add07ca7aca9389",
+      "destination_bytes": 9889,
+      "byte_identical": false,
+      "removed_lines": 16,
+      "added_lines": 46,
+      "classification": "configuration/dependency/safety migration; see dashboard_step6c2_migration.md"
+    },
+    {
+      "source": "analysis/dashboard_daily_sync.py",
+      "source_sha256": "5e0054d337aa333de1d43c065ac01fe9b07cdabd6c89af48844893b5024d036f",
+      "source_bytes": 6267,
+      "destination": "analysis/dashboard/dashboard_daily_sync.py",
+      "destination_sha256": "a9b9c6c14d1411bf22f724d8c22df41da4782a2699b0b8640293d73afe61b4e7",
+      "destination_bytes": 6956,
+      "byte_identical": false,
+      "removed_lines": 9,
+      "added_lines": 32,
+      "classification": "configuration/dependency/safety migration; see dashboard_step6c2_migration.md"
+    },
+    {
+      "source": "analysis/dashboard_sync_calendar.py",
+      "source_sha256": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+      "source_bytes": 803,
+      "destination": "analysis/dashboard/dashboard_sync_calendar.py",
+      "destination_sha256": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+      "destination_bytes": 803,
+      "byte_identical": true,
+      "removed_lines": 0,
+      "added_lines": 0,
+      "classification": "unchanged copy"
+    },
+    {
+      "source": "analysis/dashboard_daily_probe.py",
+      "source_sha256": "8cbdd6ec6f74eccd2a257ff1b570e4b03c1d1a39a31c4129a99d2ec065ac0581",
+      "source_bytes": 3623,
+      "destination": "analysis/dashboard/dashboard_state.py",
+      "destination_sha256": "5bc8a8b9060c0031e06795965270bc7f177d0581cc4af9b67c8149ef3e0efb41",
+      "destination_bytes": 651,
+      "byte_identical": false,
+      "removed_lines": 69,
+      "added_lines": 7,
+      "classification": "writer extraction only; no old CLI"
+    },
+    {
+      "source": "analysis/test_dashboard_diff_engine.py",
+      "source_sha256": "1725920e85172ed6dd5dbb52392c20c5769d5282200a1cb9142cab8474204265",
+      "source_bytes": 2064,
+      "destination": "analysis/dashboard/tests/test_diff_regression.py",
+      "destination_sha256": "02f0c77b61afe0b4dc3baf2696e2ae6ed97f46272cfc895d7ba0f7130cbbf460",
+      "destination_bytes": 2161,
+      "byte_identical": false,
+      "removed_lines": 0,
+      "added_lines": 3,
+      "classification": "configuration/dependency/safety migration; see dashboard_step6c2_migration.md"
+    }
+  ],
+  "previous_eight_files": {
+    ".gitignore": {
+      "before_sha256": "28e87641eeaa5f4e7897f689a9d31c064a08d1aca1de9c316010f22947b8532b",
+      "after_sha256": "28e87641eeaa5f4e7897f689a9d31c064a08d1aca1de9c316010f22947b8532b",
+      "changed": false
+    },
+    "analysis/dashboard_settings.py": {
+      "before_sha256": "b25de89bd35958a1b11f5bf18721b5f543af0368d471247a8004ed03de18c948",
+      "after_sha256": "ed091595d4bbacf4c4f317fa203e4245a8e1bcc881103a7d1f1dc78971d30e48",
+      "changed": true
+    },
+    "analysis/test_dashboard_settings.py": {
+      "before_sha256": "9cf55f8d0a5ced3d9b4e45a6c02d9f7315d488826ceef749a8736993f5f2b668",
+      "after_sha256": "9cf55f8d0a5ced3d9b4e45a6c02d9f7315d488826ceef749a8736993f5f2b668",
+      "changed": false
+    },
+    "config/dashboard_settings.example.json": {
+      "before_sha256": "2711474068af7afd11bbd97f4244d52c49dfb8deb262e438745377de3c80b66c",
+      "after_sha256": "2711474068af7afd11bbd97f4244d52c49dfb8deb262e438745377de3c80b66c",
+      "changed": false
+    },
+    "docs/dashboard_environment_settings.md": {
+      "before_sha256": "574904348107d51f91878330e353a95f507f7707419ca47a427cca66f7c60eb5",
+      "after_sha256": "5667df0ce2db9561ace67f5e4a9c38232e1ad0db9fc72e2ba660dec6f048e2bb",
+      "changed": true
+    },
+    "docs/dashboard_integration_plan.md": {
+      "before_sha256": "0a2d365dac06eae3d0129b337ed7862834a9920e20a882ded70c2c97f4ae277b",
+      "after_sha256": "62a926836237abc11c296205babd39463daf8e53a33bbbeff712760fad4db39f",
+      "changed": true
+    },
+    "docs/dashboard_sync_safety_contract.md": {
+      "before_sha256": "4fd618cf741715085b6fe60bf884b6f3406eec675a0f56ac478fb66ded21be10",
+      "after_sha256": "2c2912e1da2dfb17d8b1e90ea0d0a5898bffa4cf1d9eeb89a13ec938d592c34f",
+      "changed": true
+    },
+    "docs/dashboard_step6c1_validation.md": {
+      "before_sha256": "ad7540f2178300b6a540be85aa59e8457dfefdac5ffad860358f94b8650203d3",
+      "after_sha256": "ad7540f2178300b6a540be85aa59e8457dfefdac5ffad860358f94b8650203d3",
+      "changed": false
+    }
+  }
+}

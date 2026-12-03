@@ -1,0 +1,275 @@
+{
+  "stage_results": {
+    "3": "PASS (isolated scope)",
+    "4": "PASS (isolated scope)",
+    "5": "PASS (isolated scope)",
+    "6": "PASS (isolated scope)",
+    "7": "PASS (isolated scope)"
+  },
+  "tests": {
+    "total": 101,
+    "passed": 101,
+    "fail": 0,
+    "old_66_missing": [],
+    "old_13_now_pass": true
+  },
+  "syntax": {
+    "python_files": 23,
+    "php_files": 15,
+    "javascript": "product and DOM fixture checked with existing Windows Node"
+  },
+  "preservation": {
+    "source_files": 150,
+    "source_sha256_unchanged": true,
+    "backup_and_existing_evidence_unchanged": true,
+    "common_four_unchanged": true,
+    "tracked_output_88_unchanged": true,
+    "models_unchanged": true,
+    "main_unchanged": true
+  },
+  "guard": "enabled, no runtime approval bypass",
+  "network_db_services": "no real DB/SSH/HTTP; no service/task/package changes",
+  "git": {
+    "branch": "codex/wsl-dashboard-integration",
+    "head": "2f34c323b71175979f34cafb45eb7dbf4551031c",
+    "staged": 0,
+    "commit_push_pr_merge": false
+  },
+  "diff_check": "passed; untracked trailing whitespace checked",
+  "secret_scan": {
+    "direct_formats": 0,
+    "actual_credentials": 0,
+    "synthetic_placeholder_candidates": 1,
+    "limit": "pattern scan and review; not an exhaustive proof"
+  },
+  "cleanup": {
+    "temporary_directories": [],
+    "fixture_processes": []
+  },
+  "changes": {
+    "modified_from_initial_32": [
+      "analysis/dashboard/dashboard_daily_sync.py",
+      "analysis/dashboard/dashboard_runtime.py",
+      "analysis/dashboard/dashboard_settings.php",
+      "analysis/dashboard/dashboard_state.py",
+      "analysis/dashboard/dashboard_sync.php",
+      "analysis/dashboard/dashboard_sync_prepare.php",
+      "analysis/dashboard/dashboard_sync_range.py",
+      "analysis/dashboard/tests/php_fixture_harness.php",
+      "analysis/dashboard/tests/php_transaction_faults.php",
+      "analysis/dashboard/tests/process_fixture.py",
+      "analysis/dashboard/tests/process_observer.py",
+      "analysis/dashboard/tests/test_fault_injection.py",
+      "analysis/dashboard/tests/test_migration.py",
+      "analysis/dashboard_settings.py",
+      "analysis/test_dashboard_settings.py"
+    ],
+    "newly_modified_tracked": [
+      "web/assets/css/venue_data.css",
+      "web/assets/js/venue_data.js",
+      "web/venue_data.php"
+    ],
+    "new_files_before_this_manifest": [
+      "analysis/dashboard/build_venue_actual_course_stats.php",
+      "analysis/dashboard/dashboard_io.php",
+      "analysis/dashboard/dashboard_process.php",
+      "analysis/dashboard/dashboard_process.py",
+      "analysis/dashboard/dashboard_transaction.php",
+      "analysis/dashboard/process_supervisor.py",
+      "analysis/dashboard/systemd-draft/boatrace-dashboard-daily.service.in",
+      "analysis/dashboard/systemd-draft/boatrace-dashboard-daily.timer.in",
+      "analysis/dashboard/tests/php_aggregation_fixture.php",
+      "analysis/dashboard/tests/php_process_fixture.php",
+      "analysis/dashboard/tests/php_web_fixture.php",
+      "analysis/dashboard/tests/process_owner_fixture.py",
+      "analysis/dashboard/tests/test_aggregation_migration.py",
+      "analysis/dashboard/tests/test_operational_drafts.py",
+      "analysis/dashboard/tests/test_revision_safety.py",
+      "analysis/dashboard/tests/test_web_interactions.js",
+      "analysis/dashboard/tests/test_web_migration.py",
+      "analysis/dashboard/unlock_dashboard_agent.py",
+      "analysis/dashboard/validate_venue_actual_course_stats.php",
+      "analysis/dashboard_files.py",
+      "docs/dashboard_integration_acceptance_tests.json",
+      "docs/dashboard_integration_completion.md",
+      "docs/dashboard_integration_final_preservation.json",
+      "docs/dashboard_integration_final_results.json",
+      "docs/dashboard_integration_release_review_results.json",
+      "docs/dashboard_integration_revision_provenance.json",
+      "docs/dashboard_safety_revision_baseline.json",
+      "docs/dashboard_safety_revision_c3_results.json",
+      "docs/dashboard_safety_revision_design.md",
+      "web/venue_data_dataset.php"
+    ]
+  },
+  "provenance": [
+    {
+      "source": "analysis/dashboard_diff_engine.py",
+      "source_sha256": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+      "source_bytes": 2386,
+      "destination": "analysis/dashboard/dashboard_diff_engine.py",
+      "destination_sha256": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/dashboard_sync_calendar.py",
+      "source_sha256": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+      "source_bytes": 803,
+      "destination": "analysis/dashboard/dashboard_sync_calendar.py",
+      "destination_sha256": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/dashboard_sync_prepare.php",
+      "source_sha256": "7ad6864fb567578bf23eff3d74e9e710be97bb716d11f5b3eff6fc3a067fb130",
+      "source_bytes": 8199,
+      "destination": "analysis/dashboard/dashboard_sync_prepare.php",
+      "destination_sha256": "c334b435463a213874b505e038ff38314e07889768744497a9c289b80a9a284d",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/dashboard_sync.php",
+      "source_sha256": "7ace982d1074b6f84788d675688d9e134131deba6e38ee3efeb173ac7fcbaaeb",
+      "source_bytes": 10197,
+      "destination": "analysis/dashboard/dashboard_sync.php",
+      "destination_sha256": "aad2e0fa2875c4b2dbd968554b1ec2887ee3c1ad393a23765735961746405aae",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/dashboard_sync_range.py",
+      "source_sha256": "e298ca076fdf2eba45488ac482b9e2f51592ec9d6ae173a0f9a30b459aee206c",
+      "source_bytes": 8503,
+      "destination": "analysis/dashboard/dashboard_sync_range.py",
+      "destination_sha256": "3026baefb5a894c98161c0be142f138e2e304bf50cff900dd88608acfcb9f007",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/dashboard_daily_sync.py",
+      "source_sha256": "5e0054d337aa333de1d43c065ac01fe9b07cdabd6c89af48844893b5024d036f",
+      "source_bytes": 6267,
+      "destination": "analysis/dashboard/dashboard_daily_sync.py",
+      "destination_sha256": "87d2544f1c9a0793191cb8826d2a5b2147ab71314ad86b2a47eb21afababab87",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/build_venue_actual_course_stats.php",
+      "source_sha256": "8198c8f6d1f503734880cd0b73329a6beaa1eda41a0489e9896145b7ea38a5c1",
+      "source_bytes": 17548,
+      "destination": "analysis/dashboard/build_venue_actual_course_stats.php",
+      "destination_sha256": "e4126503b5908a0c292d1223ec5c7133512ac13b65c9837957f7b63f285d3635",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/validate_venue_actual_course_stats.php",
+      "source_sha256": "b54bc21ae857b4b026be97e8e714df0b768180bf49ba6b76258d116f54105edf",
+      "source_bytes": 8569,
+      "destination": "analysis/dashboard/validate_venue_actual_course_stats.php",
+      "destination_sha256": "c6b57ca6abdd9e1770c95a335eb93c5cc060d59b0a28b69b37087936638da458",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "web/venue_data.php",
+      "source_sha256": "ff60f132175a90264caa8cc89bec441f9302d36bebc9d60e2215ebc34b4344c2",
+      "source_bytes": 28817,
+      "destination": "web/venue_data.php",
+      "destination_sha256": "6815c50b85166b271fce85d12f66cae613a9127ddd4b6264cbd6d57539f8fa03",
+      "reason": "merge actual JSON display with shared assets, schema boundary, pure render and null-safe display"
+    },
+    {
+      "source": "analysis/unlock_dashboard_agent.sh",
+      "source_sha256": "3497c2299a4e232b3ecf6591cafb9aa308831d9deba37e593df3016f0eb13eeb",
+      "source_bytes": 315,
+      "destination": null,
+      "reason": "original helper not copied; fixed-path setup/credential creation held, config-aware foreground unlock replaces only the opt-in unlock function"
+    },
+    {
+      "source": "analysis/setup_dashboard_auth.py",
+      "source_sha256": "c979eb906ca41b1d91fbcb7645f1fb9de23c70d7da91d07a2da40be2680cf7a7",
+      "source_bytes": 1820,
+      "destination": null,
+      "reason": "original helper not copied; fixed-path setup/credential creation held, config-aware foreground unlock replaces only the opt-in unlock function"
+    },
+    {
+      "source": "main:web/assets/css/venue_data.css",
+      "source_sha256": "ca510c4229fc340abec634f0c919c2e743dd143719e4ba9eca86561a92670450",
+      "destination": "web/assets/css/venue_data.css",
+      "destination_sha256": "49cc01d0cafbd05e26212f9310270ee0a2e70a010034d95b3ce567aa7bc644f7",
+      "reason": "CSS append only; JS retains tabs and adds data metric/course switching"
+    },
+    {
+      "source": "main:web/assets/js/venue_data.js",
+      "source_sha256": "05d5183c33653322f8674e5d2dafac367eec33ce71912baa1426612da788fba5",
+      "destination": "web/assets/js/venue_data.js",
+      "destination_sha256": "25ae8c0fbda4402934c8c2f2d637985bb953ec32d0c063716ef7653f41b48f87",
+      "reason": "CSS append only; JS retains tabs and adds data metric/course switching"
+    }
+  ],
+  "current_working_file_sha256": {
+    ".gitignore": "28e87641eeaa5f4e7897f689a9d31c064a08d1aca1de9c316010f22947b8532b",
+    "web/assets/css/venue_data.css": "49cc01d0cafbd05e26212f9310270ee0a2e70a010034d95b3ce567aa7bc644f7",
+    "web/assets/js/venue_data.js": "25ae8c0fbda4402934c8c2f2d637985bb953ec32d0c063716ef7653f41b48f87",
+    "web/venue_data.php": "6815c50b85166b271fce85d12f66cae613a9127ddd4b6264cbd6d57539f8fa03",
+    "analysis/dashboard/build_venue_actual_course_stats.php": "e4126503b5908a0c292d1223ec5c7133512ac13b65c9837957f7b63f285d3635",
+    "analysis/dashboard/dashboard_daily_sync.py": "87d2544f1c9a0793191cb8826d2a5b2147ab71314ad86b2a47eb21afababab87",
+    "analysis/dashboard/dashboard_diff_engine.py": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+    "analysis/dashboard/dashboard_io.php": "bb19278fe876f6707736c016fbde0f1ff311752fe23f1e15779bf43ebd49299b",
+    "analysis/dashboard/dashboard_process.php": "8cbc58cf5329c972858334bf2f3ffcc1e9c57966489ea2ae6200f4b74bb38445",
+    "analysis/dashboard/dashboard_process.py": "19a971ccb7251fa62081ecdb1fa9332228bb14745220a1733c9bb0b1714a38bb",
+    "analysis/dashboard/dashboard_runtime.py": "b3d6a6fab9e2ab4375b857e1b63375e8f972465e0e40797c8f42385a04b0277f",
+    "analysis/dashboard/dashboard_settings.php": "974fc33fae0de0738749d854e23b4560ab51324d26a9f83958ac11eaf3cabaac",
+    "analysis/dashboard/dashboard_state.py": "7c27643832b451f73b4b26c82a8fbb399a52ae2ec636d92345f2b577a190f0c3",
+    "analysis/dashboard/dashboard_sync.php": "aad2e0fa2875c4b2dbd968554b1ec2887ee3c1ad393a23765735961746405aae",
+    "analysis/dashboard/dashboard_sync_calendar.py": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+    "analysis/dashboard/dashboard_sync_prepare.php": "c334b435463a213874b505e038ff38314e07889768744497a9c289b80a9a284d",
+    "analysis/dashboard/dashboard_sync_range.py": "3026baefb5a894c98161c0be142f138e2e304bf50cff900dd88608acfcb9f007",
+    "analysis/dashboard/dashboard_transaction.php": "752c09ef7e3a7c74cad16cf8c5323614b1f89353f91b757beddaf8f924e190ee",
+    "analysis/dashboard/process_supervisor.py": "7fb5f57da142747291a077db3812e1a681b523cd8fc24bff500c9efe2a671315",
+    "analysis/dashboard/systemd-draft/boatrace-dashboard-daily.service.in": "a50db14dc439db94b55b04d1366a8946cff27e47be510c6a6bfd35beea9378a4",
+    "analysis/dashboard/systemd-draft/boatrace-dashboard-daily.timer.in": "fec6da7a341d7fc8f5af58deaed329053e5792ec645a2fa18c1890f22095439d",
+    "analysis/dashboard/tests/php_aggregation_fixture.php": "949c357a21dd13c5e4c1b4e4c637ac84049478279e79919eb76684a5b68323b5",
+    "analysis/dashboard/tests/php_fixture_harness.php": "963715bc74cf1c967228942052944169fd3b4f54c186de952cc9f20ae05ffa71",
+    "analysis/dashboard/tests/php_process_fixture.php": "aa1611f7f83d4fc7426ba46f8451368f918a51f2a33c8151d365bb67f1129e61",
+    "analysis/dashboard/tests/php_transaction_faults.php": "335d38051998ac2471b64878a24951d696837fb29f8b3991805305628deb39c1",
+    "analysis/dashboard/tests/php_web_fixture.php": "a462d8a6e56f96e2789747f81cd3c0b68105c736f29bf697754eded1f541060e",
+    "analysis/dashboard/tests/process_fixture.py": "ffb2d474ba3b1c60655c7b91325c6db4bd5e2e117a51e5e4b56d9b0f1c548c2c",
+    "analysis/dashboard/tests/process_observer.py": "e20064726929f797861d4fd65f9d636d8b916700800a40b3cb8fb9567833ac30",
+    "analysis/dashboard/tests/process_owner_fixture.py": "44bad460cd3390a6587e638f2e1dedd8d1ea2cd94f339398d5905d5a7123796d",
+    "analysis/dashboard/tests/test_aggregation_migration.py": "b5bbc61cc85928ec90b9246eef81b5fb95ae4b5812a8d062de27fb664035d60f",
+    "analysis/dashboard/tests/test_diff_regression.py": "02f0c77b61afe0b4dc3baf2696e2ae6ed97f46272cfc895d7ba0f7130cbbf460",
+    "analysis/dashboard/tests/test_fault_injection.py": "fd559fbe0a156ced38fa13bff01a2c6dac46000662ba0c2a407800c91f02b38d",
+    "analysis/dashboard/tests/test_migration.py": "658886fd381f12ba3b71ff53e3dc5603a10a8eb9d9da6e17e60b6ba2556b7393",
+    "analysis/dashboard/tests/test_operational_drafts.py": "66f11d1df58d177e429de6251ca06a805668101959a45af3bf9c9b3ed469fb6c",
+    "analysis/dashboard/tests/test_revision_safety.py": "77fa4446cb43457964573247e8754160cf92a41038bf019ed3b37989c3fa5a8d",
+    "analysis/dashboard/tests/test_transaction_simulation.py": "caa092bf434288c773f4fdbdfa7a9f6cbf01c0f08b2311721fc4ce545431cd40",
+    "analysis/dashboard/tests/test_web_interactions.js": "2dca53b4e465752ef9f744262938602ce29379d8cf55d381b04ac796bde294e8",
+    "analysis/dashboard/tests/test_web_migration.py": "429d20c435e411679e3dde5518cc8ece88ca2cd3832ea74a74f8d149c4d0edb2",
+    "analysis/dashboard/unlock_dashboard_agent.py": "4b2827eaad451bb9539e791e38b8ed2b31b59f2ca58cf7b5a31d82721f1dc610",
+    "analysis/dashboard/validate_venue_actual_course_stats.php": "c6b57ca6abdd9e1770c95a335eb93c5cc060d59b0a28b69b37087936638da458",
+    "analysis/dashboard_files.py": "9395444cca8390ebc61ea2a92d1217198409f5ad2cdb8a5071c6075d9e80634c",
+    "analysis/dashboard_settings.py": "8bd69cfef33c7bb6ffb165312f26ab47c45d227f4aecc62388ed7cd4aec375bb",
+    "analysis/test_dashboard_settings.py": "0ceeb6dab50647ce2578f021dfc8bf4dd677ea68419ea5ecb4f1c404ef7e729f",
+    "config/dashboard_settings.example.json": "2711474068af7afd11bbd97f4244d52c49dfb8deb262e438745377de3c80b66c",
+    "docs/dashboard_environment_settings.md": "5667df0ce2db9561ace67f5e4a9c38232e1ad0db9fc72e2ba660dec6f048e2bb",
+    "docs/dashboard_integration_acceptance_tests.json": "8444ce249ac22438646d4a7a369bec2328e8d972967efe2859d5bed0a7236463",
+    "docs/dashboard_integration_completion.md": "15ee8109e83132195f269e5657efd489d645b37526d83c0d0114cc2eba1eb60f",
+    "docs/dashboard_integration_final_preservation.json": "f1a82ed066dc7b82e35fcf9be08769587e1e0fa8a781ae144bf24dbab66ff539",
+    "docs/dashboard_integration_final_results.json": "e1425ff645b087833e088385b6c65ad33a3cbd3671083f396a50f326f6f5440b",
+    "docs/dashboard_integration_plan.md": "62a926836237abc11c296205babd39463daf8e53a33bbbeff712760fad4db39f",
+    "docs/dashboard_integration_release_review_results.json": "ec0c0e0a24acef2fd9d58e064cf4203bfacab0ad5a536b31d5e931844d20ca8c",
+    "docs/dashboard_integration_revision_provenance.json": "59a3390654d2d16b7cb83453514f4e21ea5792ba8b42d9ea66f841056c48bc76",
+    "docs/dashboard_safety_revision_baseline.json": "f6e2342251f3cdbdfcdc299a66ea999c02d13f2b89e17340d8a34afd3b2c1bca",
+    "docs/dashboard_safety_revision_c3_results.json": "a7a332734b1a6242d80d58d600e17f820a2553d67497f8300a47e0d7751222b1",
+    "docs/dashboard_safety_revision_design.md": "b534c0ba4275b479f60ab7c377c91cd511ff93b0538583ecf57000e4d2b15f1d",
+    "docs/dashboard_step6c1_validation.md": "ad7540f2178300b6a540be85aa59e8457dfefdac5ffad860358f94b8650203d3",
+    "docs/dashboard_step6c2_baseline.json": "898c7b09cdb8af5abc9aba01867b4c951c340068a3944f6b8ce0beb8faa6372b",
+    "docs/dashboard_step6c2_migration.md": "9cf28e9f0e3438d1e8dd864c4b5f5081c3f383ff35f40bc48ed9aa1ddb6bb65a",
+    "docs/dashboard_step6c2_provenance.json": "31b1bcd9c1615dee3d1a7eb16bac214dee6e4cb49a350fb509f78148a7cf21a2",
+    "docs/dashboard_step6c3_baseline.json": "0cb0e108020e272694f5e50d261759882185847bdf2943c0af6eb8d334942bf8",
+    "docs/dashboard_step6c3_preservation.json": "3b4bf673833c4fbc42f5047e9308b227bfd831665cdbd99487118a319623727f",
+    "docs/dashboard_step6c3_results.json": "1086330720640c4abcf06279d564fcc8a19c82246ff20b4e27111b5e31862739",
+    "docs/dashboard_step6c3_validation.md": "6005d4479c4bf66c3fd53a66220112a268799b579cd266ab81378204132377ae",
+    "docs/dashboard_sync_safety_contract.md": "2c2912e1da2dfb17d8b1e90ea0d0a5898bffa4cf1d9eeb89a13ec938d592c34f",
+    "web/venue_data_dataset.php": "98e82a07d24ec451424c41af7a1e8b042b5b179b12286d9dee82df69f898d4a7"
+  },
+  "self_hash_excluded": true
+}
