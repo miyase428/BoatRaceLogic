@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "runtime_root": "/srv/example-dashboard-runtime",
+  "analysis": {
+    "socket_dir": "/run/postgresql",
+    "port": 5432,
+    "database": "fixture_analysis",
+    "user": "fixture_local"
+  },
+  "source": {
+    "host": "127.0.0.1",
+    "port": 25432,
+    "database": "fixture_source",
+    "user": "fixture_reader",
+    "pgpass_file": "/srv/example-private/pgpass"
+  },
+  "ssh": {
+    "host": "ssh.example.invalid",
+    "user": "fixture_tunnel",
+    "identity_file": "/srv/example-private/identity",
+    "agent_socket": null,
+    "known_hosts_file": "/srv/example-private/known_hosts",
+    "remote_host": "127.0.0.1",
+    "remote_port": 5432
+  },
+  "timeouts": {
+    "connect_seconds": 8,
+    "statement_seconds": 30,
+    "lock_seconds": 3,
+    "child_seconds": 120
+  },
+  "timezone": "Asia/Tokyo",
+  "executables": {
+    "python": "/opt/example-tools/bin/python",
+    "php": "/opt/example-tools/bin/php",
+    "ssh": "/opt/example-tools/bin/ssh"
+  }
+}
