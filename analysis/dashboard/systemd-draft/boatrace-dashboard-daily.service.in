@@ -1,0 +1,19 @@
+# TEMPLATE ONLY. Do not install or enable during STEP 6-C.
+[Unit]
+Description=BoatRace dashboard reconciliation (guarded)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@RELEASE_ROOT@
+ExecStart=@PYTHON@ @RELEASE_ROOT@/analysis/dashboard/dashboard_daily_sync.py --config @CONFIG_PATH@ --dry-run
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+KillMode=control-group
+TimeoutStartSec=65min
+TimeoutStopSec=10s
+SendSIGKILL=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+# No Install section: manual review and separate approval are required.

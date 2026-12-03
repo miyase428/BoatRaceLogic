@@ -1,0 +1,31 @@
+{
+  "previous_23_files_unchanged": true,
+  "source_files": 150,
+  "source_sha256_unchanged": true,
+  "backup_and_evidence_unchanged": true,
+  "shared_four_files_unchanged": true,
+  "tracked_output_files": 88,
+  "tracked_modifications_unchanged": [
+    ".gitignore"
+  ],
+  "branch": "codex/wsl-dashboard-integration",
+  "head": "2f34c323b71175979f34cafb45eb7dbf4551031c",
+  "staged": 0,
+  "secret_pattern_matches": 0,
+  "temporary_directories": [],
+  "fixture_processes": [],
+  "guard": "unchanged and enabled",
+  "new_files": {
+    "analysis/dashboard/tests/php_transaction_faults.php": "74a2d1ad9f47306cef065eaf521d25641964492cd9f3ee902d602dca8e0b21ed",
+    "analysis/dashboard/tests/process_fixture.py": "2115250cbfa4af49d6d5a84952eba82c8d3599a66a74eef0749339e57fc80cd2",
+    "analysis/dashboard/tests/process_observer.py": "9f5e9ceef7e2a4a8f0209020e75119df00677f36b2439aa2360fd50b0dd9cf37",
+    "analysis/dashboard/tests/test_fault_injection.py": "48297959ee29a18c71769e0a7332db25a600de036c2f255142c8776262d2bec3",
+    "analysis/dashboard/tests/test_transaction_simulation.py": "caa092bf434288c773f4fdbdfa7a9f6cbf01c0f08b2311721fc4ce545431cd40",
+    "docs/dashboard_step6c3_baseline.json": "0cb0e108020e272694f5e50d261759882185847bdf2943c0af6eb8d334942bf8",
+    "docs/dashboard_step6c3_results.json": "1086330720640c4abcf06279d564fcc8a19c82246ff20b4e27111b5e31862739",
+    "docs/dashboard_step6c3_validation.md": "6005d4479c4bf66c3fd53a66220112a268799b579cd266ab81378204132377ae"
+  },
+  "syntax": "Python and PHP passed",
+  "diff_check": "passed",
+  "db_ssh_http": "not connected"
+}

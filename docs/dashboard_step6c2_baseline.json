@@ -1,0 +1,50 @@
+{
+  "previous_files": {
+    ".gitignore": "28e87641eeaa5f4e7897f689a9d31c064a08d1aca1de9c316010f22947b8532b",
+    "analysis/dashboard_settings.py": "b25de89bd35958a1b11f5bf18721b5f543af0368d471247a8004ed03de18c948",
+    "analysis/test_dashboard_settings.py": "9cf55f8d0a5ced3d9b4e45a6c02d9f7315d488826ceef749a8736993f5f2b668",
+    "config/dashboard_settings.example.json": "2711474068af7afd11bbd97f4244d52c49dfb8deb262e438745377de3c80b66c",
+    "docs/dashboard_environment_settings.md": "574904348107d51f91878330e353a95f507f7707419ca47a427cca66f7c60eb5",
+    "docs/dashboard_integration_plan.md": "0a2d365dac06eae3d0129b337ed7862834a9920e20a882ded70c2c97f4ae277b",
+    "docs/dashboard_sync_safety_contract.md": "4fd618cf741715085b6fe60bf884b6f3406eec675a0f56ac478fb66ded21be10",
+    "docs/dashboard_step6c1_validation.md": "ad7540f2178300b6a540be85aa59e8457dfefdac5ffad860358f94b8650203d3"
+  },
+  "backup_files": {
+    "verification-classification-20261203T151423.json": "d0552d09f5bbfc915865739fb4857b615d0c46b39b9914dc02c9bb0f7b4f992f",
+    "verification.json": "75db19e0f3481123b97238f8540a7393e1181446be653162b380b7d7eaf06104",
+    "dashboard.tar.gz": "efbb9d475158d3b43ca8bd1efe8579ef9538d76acb72037db8d1b4893cc98390",
+    "verification-extra-20261203T151246.json": "eda13470c0a7ef5cddf5cf2e106f9041093a1fddeb338fad8e518d098916ed2f",
+    "README.txt": "9c2fc56bfcc1ce220e33fa09a86f04e77694501deadb887431ef87b44ad4cfcf",
+    "manifest.json": "a66dea79b04dac2220ba88fccf3180f30a3f5da7390e6e93a96320bd88082502"
+  },
+  "source": {
+    "dashboard_diff_engine.py": {
+      "sha256": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+      "size": 2386
+    },
+    "dashboard_sync_prepare.php": {
+      "sha256": "7ad6864fb567578bf23eff3d74e9e710be97bb716d11f5b3eff6fc3a067fb130",
+      "size": 8199
+    },
+    "dashboard_sync.php": {
+      "sha256": "7ace982d1074b6f84788d675688d9e134131deba6e38ee3efeb173ac7fcbaaeb",
+      "size": 10197
+    },
+    "dashboard_sync_range.py": {
+      "sha256": "e298ca076fdf2eba45488ac482b9e2f51592ec9d6ae173a0f9a30b459aee206c",
+      "size": 8503
+    },
+    "dashboard_daily_sync.py": {
+      "sha256": "5e0054d337aa333de1d43c065ac01fe9b07cdabd6c89af48844893b5024d036f",
+      "size": 6267
+    },
+    "dashboard_daily_probe.py": {
+      "sha256": "8cbdd6ec6f74eccd2a257ff1b570e4b03c1d1a39a31c4129a99d2ec065ac0581",
+      "size": 3623
+    },
+    "dashboard_sync_calendar.py": {
+      "sha256": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+      "size": 803
+    }
+  }
+}

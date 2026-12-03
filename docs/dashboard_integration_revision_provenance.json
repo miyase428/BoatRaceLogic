@@ -1,0 +1,268 @@
+{
+  "migrations": [
+    {
+      "source": "analysis/dashboard_diff_engine.py",
+      "source_sha256": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+      "source_bytes": 2386,
+      "destination": "analysis/dashboard/dashboard_diff_engine.py",
+      "destination_sha256": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/dashboard_sync_calendar.py",
+      "source_sha256": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+      "source_bytes": 803,
+      "destination": "analysis/dashboard/dashboard_sync_calendar.py",
+      "destination_sha256": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/dashboard_sync_prepare.php",
+      "source_sha256": "7ad6864fb567578bf23eff3d74e9e710be97bb716d11f5b3eff6fc3a067fb130",
+      "source_bytes": 8199,
+      "destination": "analysis/dashboard/dashboard_sync_prepare.php",
+      "destination_sha256": "a0f2ddf6289a8d6dbbc60048714d85761696691a2b108a8db9b746089d9872dd",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/dashboard_sync.php",
+      "source_sha256": "7ace982d1074b6f84788d675688d9e134131deba6e38ee3efeb173ac7fcbaaeb",
+      "source_bytes": 10197,
+      "destination": "analysis/dashboard/dashboard_sync.php",
+      "destination_sha256": "95c96db9ca859f99e33d5df0b8ded56eb6a4f790886245e41ef1ce56263f21f3",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/dashboard_sync_range.py",
+      "source_sha256": "e298ca076fdf2eba45488ac482b9e2f51592ec9d6ae173a0f9a30b459aee206c",
+      "source_bytes": 8503,
+      "destination": "analysis/dashboard/dashboard_sync_range.py",
+      "destination_sha256": "f62aa67964e9dd7cad2ecafa4a0aa39352417647e3fc40cf41807240194cb5db",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/dashboard_daily_sync.py",
+      "source_sha256": "5e0054d337aa333de1d43c065ac01fe9b07cdabd6c89af48844893b5024d036f",
+      "source_bytes": 6267,
+      "destination": "analysis/dashboard/dashboard_daily_sync.py",
+      "destination_sha256": "87d2544f1c9a0793191cb8826d2a5b2147ab71314ad86b2a47eb21afababab87",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/build_venue_actual_course_stats.php",
+      "source_sha256": "8198c8f6d1f503734880cd0b73329a6beaa1eda41a0489e9896145b7ea38a5c1",
+      "source_bytes": 17548,
+      "destination": "analysis/dashboard/build_venue_actual_course_stats.php",
+      "destination_sha256": "38c81d6d9019a4779832f3471b713e5149d76945ee32abe946cc0090ca85a479",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "analysis/validate_venue_actual_course_stats.php",
+      "source_sha256": "b54bc21ae857b4b026be97e8e714df0b768180bf49ba6b76258d116f54105edf",
+      "source_bytes": 8569,
+      "destination": "analysis/dashboard/validate_venue_actual_course_stats.php",
+      "destination_sha256": "c6b57ca6abdd9e1770c95a335eb93c5cc060d59b0a28b69b37087936638da458",
+      "reason": "configuration, isolated adapters and safety changes; calculations/SQL preserved where applicable"
+    },
+    {
+      "source": "web/venue_data.php",
+      "source_sha256": "ff60f132175a90264caa8cc89bec441f9302d36bebc9d60e2215ebc34b4344c2",
+      "source_bytes": 28817,
+      "destination": "web/venue_data.php",
+      "destination_sha256": "6815c50b85166b271fce85d12f66cae613a9127ddd4b6264cbd6d57539f8fa03",
+      "reason": "merge actual JSON display with shared assets, schema boundary, pure render and null-safe display"
+    },
+    {
+      "source": "analysis/unlock_dashboard_agent.sh",
+      "source_sha256": "3497c2299a4e232b3ecf6591cafb9aa308831d9deba37e593df3016f0eb13eeb",
+      "source_bytes": 315,
+      "destination": null,
+      "reason": "original helper not copied; fixed-path setup/credential creation held, config-aware foreground unlock replaces only the opt-in unlock function"
+    },
+    {
+      "source": "analysis/setup_dashboard_auth.py",
+      "source_sha256": "c979eb906ca41b1d91fbcb7645f1fb9de23c70d7da91d07a2da40be2680cf7a7",
+      "source_bytes": 1820,
+      "destination": null,
+      "reason": "original helper not copied; fixed-path setup/credential creation held, config-aware foreground unlock replaces only the opt-in unlock function"
+    },
+    {
+      "source": "main:web/assets/css/venue_data.css",
+      "source_sha256": "ca510c4229fc340abec634f0c919c2e743dd143719e4ba9eca86561a92670450",
+      "destination": "web/assets/css/venue_data.css",
+      "destination_sha256": "49cc01d0cafbd05e26212f9310270ee0a2e70a010034d95b3ce567aa7bc644f7",
+      "reason": "CSS append only; JS retains tabs and adds data metric/course switching"
+    },
+    {
+      "source": "main:web/assets/js/venue_data.js",
+      "source_sha256": "05d5183c33653322f8674e5d2dafac367eec33ce71912baa1426612da788fba5",
+      "destination": "web/assets/js/venue_data.js",
+      "destination_sha256": "25ae8c0fbda4402934c8c2f2d637985bb953ec32d0c063716ef7653f41b48f87",
+      "reason": "CSS append only; JS retains tabs and adds data metric/course switching"
+    }
+  ],
+  "initial_32_comparison": {
+    ".gitignore": {
+      "before": "28e87641eeaa5f4e7897f689a9d31c064a08d1aca1de9c316010f22947b8532b",
+      "after": "28e87641eeaa5f4e7897f689a9d31c064a08d1aca1de9c316010f22947b8532b",
+      "changed": false
+    },
+    "analysis/dashboard/dashboard_daily_sync.py": {
+      "before": "a9b9c6c14d1411bf22f724d8c22df41da4782a2699b0b8640293d73afe61b4e7",
+      "after": "87d2544f1c9a0793191cb8826d2a5b2147ab71314ad86b2a47eb21afababab87",
+      "changed": true
+    },
+    "analysis/dashboard/dashboard_diff_engine.py": {
+      "before": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+      "after": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+      "changed": false
+    },
+    "analysis/dashboard/dashboard_runtime.py": {
+      "before": "3a472a144f2778185d21dc3b9bd6502102779ab124e6765f62b6a2ab3efd1cdc",
+      "after": "41b1f60b1c54f18fb091a1ea10538b5f4b4b079c49568d96eb5b659e44614c0c",
+      "changed": true
+    },
+    "analysis/dashboard/dashboard_settings.php": {
+      "before": "583640e299a123be397ac956fbdcf171577e92cb1aa9955cc0eda2c504de437c",
+      "after": "3e65e5979f8f89c4b7d11fcb1b3dd6149c5ab588b669534c4f47fca2bfff6494",
+      "changed": true
+    },
+    "analysis/dashboard/dashboard_state.py": {
+      "before": "5bc8a8b9060c0031e06795965270bc7f177d0581cc4af9b67c8149ef3e0efb41",
+      "after": "7c27643832b451f73b4b26c82a8fbb399a52ae2ec636d92345f2b577a190f0c3",
+      "changed": true
+    },
+    "analysis/dashboard/dashboard_sync.php": {
+      "before": "0016bfedcf36d09297cd0941e9045f898f86437121ad924464fadc364424cac4",
+      "after": "95c96db9ca859f99e33d5df0b8ded56eb6a4f790886245e41ef1ce56263f21f3",
+      "changed": true
+    },
+    "analysis/dashboard/dashboard_sync_calendar.py": {
+      "before": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+      "after": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+      "changed": false
+    },
+    "analysis/dashboard/dashboard_sync_prepare.php": {
+      "before": "e2e0e36431fbda81c897e5f164cf5716dd23490faab73f640d1196e8255237cf",
+      "after": "a0f2ddf6289a8d6dbbc60048714d85761696691a2b108a8db9b746089d9872dd",
+      "changed": true
+    },
+    "analysis/dashboard/dashboard_sync_range.py": {
+      "before": "ebb3af22d28c20429f9845d6f4b634eb61338206b16fe3fc8add07ca7aca9389",
+      "after": "f62aa67964e9dd7cad2ecafa4a0aa39352417647e3fc40cf41807240194cb5db",
+      "changed": true
+    },
+    "analysis/dashboard/tests/php_fixture_harness.php": {
+      "before": "09ad05b5fbb22b995bf885573fd5cce9c3fd292c45ab271a3ed3e7964d640cac",
+      "after": "09ad05b5fbb22b995bf885573fd5cce9c3fd292c45ab271a3ed3e7964d640cac",
+      "changed": false
+    },
+    "analysis/dashboard/tests/php_transaction_faults.php": {
+      "before": "74a2d1ad9f47306cef065eaf521d25641964492cd9f3ee902d602dca8e0b21ed",
+      "after": "335d38051998ac2471b64878a24951d696837fb29f8b3991805305628deb39c1",
+      "changed": true
+    },
+    "analysis/dashboard/tests/process_fixture.py": {
+      "before": "2115250cbfa4af49d6d5a84952eba82c8d3599a66a74eef0749339e57fc80cd2",
+      "after": "ffb2d474ba3b1c60655c7b91325c6db4bd5e2e117a51e5e4b56d9b0f1c548c2c",
+      "changed": true
+    },
+    "analysis/dashboard/tests/process_observer.py": {
+      "before": "9f5e9ceef7e2a4a8f0209020e75119df00677f36b2439aa2360fd50b0dd9cf37",
+      "after": "0db2a69d24cddc2e7a88f900a4de0c79a322a8f49a20a134888d9c5b3301f110",
+      "changed": true
+    },
+    "analysis/dashboard/tests/test_diff_regression.py": {
+      "before": "02f0c77b61afe0b4dc3baf2696e2ae6ed97f46272cfc895d7ba0f7130cbbf460",
+      "after": "02f0c77b61afe0b4dc3baf2696e2ae6ed97f46272cfc895d7ba0f7130cbbf460",
+      "changed": false
+    },
+    "analysis/dashboard/tests/test_fault_injection.py": {
+      "before": "48297959ee29a18c71769e0a7332db25a600de036c2f255142c8776262d2bec3",
+      "after": "fd559fbe0a156ced38fa13bff01a2c6dac46000662ba0c2a407800c91f02b38d",
+      "changed": true
+    },
+    "analysis/dashboard/tests/test_migration.py": {
+      "before": "aa3ee4d4580f354b3b555fb62c0b0e5ff4187877dd8704a1cac63be7ffaadff7",
+      "after": "c4c0a5becf1d5cd78c6fa2cc8690d9466c49b9d707d42208003a453f14efb4a8",
+      "changed": true
+    },
+    "analysis/dashboard/tests/test_transaction_simulation.py": {
+      "before": "caa092bf434288c773f4fdbdfa7a9f6cbf01c0f08b2311721fc4ce545431cd40",
+      "after": "caa092bf434288c773f4fdbdfa7a9f6cbf01c0f08b2311721fc4ce545431cd40",
+      "changed": false
+    },
+    "analysis/dashboard_settings.py": {
+      "before": "ed091595d4bbacf4c4f317fa203e4245a8e1bcc881103a7d1f1dc78971d30e48",
+      "after": "8bd69cfef33c7bb6ffb165312f26ab47c45d227f4aecc62388ed7cd4aec375bb",
+      "changed": true
+    },
+    "analysis/test_dashboard_settings.py": {
+      "before": "9cf55f8d0a5ced3d9b4e45a6c02d9f7315d488826ceef749a8736993f5f2b668",
+      "after": "0ceeb6dab50647ce2578f021dfc8bf4dd677ea68419ea5ecb4f1c404ef7e729f",
+      "changed": true
+    },
+    "config/dashboard_settings.example.json": {
+      "before": "2711474068af7afd11bbd97f4244d52c49dfb8deb262e438745377de3c80b66c",
+      "after": "2711474068af7afd11bbd97f4244d52c49dfb8deb262e438745377de3c80b66c",
+      "changed": false
+    },
+    "docs/dashboard_environment_settings.md": {
+      "before": "5667df0ce2db9561ace67f5e4a9c38232e1ad0db9fc72e2ba660dec6f048e2bb",
+      "after": "5667df0ce2db9561ace67f5e4a9c38232e1ad0db9fc72e2ba660dec6f048e2bb",
+      "changed": false
+    },
+    "docs/dashboard_integration_plan.md": {
+      "before": "62a926836237abc11c296205babd39463daf8e53a33bbbeff712760fad4db39f",
+      "after": "62a926836237abc11c296205babd39463daf8e53a33bbbeff712760fad4db39f",
+      "changed": false
+    },
+    "docs/dashboard_step6c1_validation.md": {
+      "before": "ad7540f2178300b6a540be85aa59e8457dfefdac5ffad860358f94b8650203d3",
+      "after": "ad7540f2178300b6a540be85aa59e8457dfefdac5ffad860358f94b8650203d3",
+      "changed": false
+    },
+    "docs/dashboard_step6c2_baseline.json": {
+      "before": "898c7b09cdb8af5abc9aba01867b4c951c340068a3944f6b8ce0beb8faa6372b",
+      "after": "898c7b09cdb8af5abc9aba01867b4c951c340068a3944f6b8ce0beb8faa6372b",
+      "changed": false
+    },
+    "docs/dashboard_step6c2_migration.md": {
+      "before": "9cf28e9f0e3438d1e8dd864c4b5f5081c3f383ff35f40bc48ed9aa1ddb6bb65a",
+      "after": "9cf28e9f0e3438d1e8dd864c4b5f5081c3f383ff35f40bc48ed9aa1ddb6bb65a",
+      "changed": false
+    },
+    "docs/dashboard_step6c2_provenance.json": {
+      "before": "31b1bcd9c1615dee3d1a7eb16bac214dee6e4cb49a350fb509f78148a7cf21a2",
+      "after": "31b1bcd9c1615dee3d1a7eb16bac214dee6e4cb49a350fb509f78148a7cf21a2",
+      "changed": false
+    },
+    "docs/dashboard_step6c3_baseline.json": {
+      "before": "0cb0e108020e272694f5e50d261759882185847bdf2943c0af6eb8d334942bf8",
+      "after": "0cb0e108020e272694f5e50d261759882185847bdf2943c0af6eb8d334942bf8",
+      "changed": false
+    },
+    "docs/dashboard_step6c3_preservation.json": {
+      "before": "3b4bf673833c4fbc42f5047e9308b227bfd831665cdbd99487118a319623727f",
+      "after": "3b4bf673833c4fbc42f5047e9308b227bfd831665cdbd99487118a319623727f",
+      "changed": false
+    },
+    "docs/dashboard_step6c3_results.json": {
+      "before": "1086330720640c4abcf06279d564fcc8a19c82246ff20b4e27111b5e31862739",
+      "after": "1086330720640c4abcf06279d564fcc8a19c82246ff20b4e27111b5e31862739",
+      "changed": false
+    },
+    "docs/dashboard_step6c3_validation.md": {
+      "before": "6005d4479c4bf66c3fd53a66220112a268799b579cd266ab81378204132377ae",
+      "after": "6005d4479c4bf66c3fd53a66220112a268799b579cd266ab81378204132377ae",
+      "changed": false
+    },
+    "docs/dashboard_sync_safety_contract.md": {
+      "before": "2c2912e1da2dfb17d8b1e90ea0d0a5898bffa4cf1d9eeb89a13ec938d592c34f",
+      "after": "2c2912e1da2dfb17d8b1e90ea0d0a5898bffa4cf1d9eeb89a13ec938d592c34f",
+      "changed": false
+    }
+  },
+  "sql_and_wilson": "byte-identical",
+  "formal_php_four_core_functions": "byte-identical"
+}

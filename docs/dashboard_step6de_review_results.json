@@ -1,0 +1,525 @@
+{
+  "stage": "STEP 6-D final isolated review",
+  "tests_run": 101,
+  "passed": 101,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 11.65,
+  "same_test_ids_as_acceptance": true,
+  "cases": [
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_all_24_contract",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_kry_contract_and_wilson",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_missing_course_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_null_count_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_null_rate_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_required_key_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_sha_list_missing_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_sha_mismatch_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_wrong_database_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_aggregation_migration.AggregateMigration.test_zero_values_are_null_reference",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_bounded_multiple_days",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_delete",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_duplicate",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_insert_and_partial",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_mismatch",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_orphan",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_same",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_update",
+      "status": "PASS"
+    },
+    {
+      "id": "test_diff_regression.PlanTests.test_wrong_day",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_config_change_between_parent_and_child",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_config_replaced_after_stat",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_corrupt_snapshot_never_adopted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_distinct_parent_locks_no_deadlock",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_lock_double_peer_and_stale_file",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_lock_path_replacement",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_manifest_replaced_after_path_validation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_pending_corrupt_json_still_blocks_retry",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_snapshot_parent_replaced_after_check",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_full",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_interrupt",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_permissions",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.FileAndLockTests.test_state_write_replace",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_detached_grandchild_reaped_by_product",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_error",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_keyboard_interrupt_cleanup",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_normal",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_sigterm_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.ProcessTests.test_timeout",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_begin_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_commit_disconnect_no_apply",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_commit_response_lost",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_insert_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_normal",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_pending_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_post_connect_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_post_log_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_post_mismatch",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_pre_log_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_precommit_disconnect",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_precommit_mismatch",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_preflight_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_rollback_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_fault_injection.TransactionTests.test_verified_rename_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_already_equal_does_not_apply",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_command_config_manifest_propagation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_dates_modes_and_ranges",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_duplicate_escaped_keys_and_no_fallback",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_file_mode_symlink_and_unknown_secret",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_fixture_plan_parity_and_partial_details",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_invalid_race_data",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_preflight_failure_stops_all_apply",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_provisional_and_identity_mismatch",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_python_php_settings_matrix",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_range_approved_reference_and_failure_stops_later_days",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_runtime_interlock_blocks_untested_adapters",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_snapshot_hash_manifest_and_pending",
+      "status": "PASS"
+    },
+    {
+      "id": "test_migration.MigrationTests.test_state_only_in_temp_and_no_import_side_effect",
+      "status": "PASS"
+    },
+    {
+      "id": "test_operational_drafts.OperationalDrafts.test_auth_helper_noninteractive_is_fail_closed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_operational_drafts.OperationalDrafts.test_auth_import_no_execution",
+      "status": "PASS"
+    },
+    {
+      "id": "test_operational_drafts.OperationalDrafts.test_service_is_only_guarded_draft",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_child_cleanup_precedes_lock_release",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_completed_receipt_is_validated_not_just_log",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_content_mutation_during_fd_read_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_failed_serialization_no_published_manifest",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_failure_after_receipt_publish_blocks_restart",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_incomplete_temp_rejected_on_restart",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_layered_lock_ownership_and_peer_exclusion",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_lock_directory_rename_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_orphan_receipt_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_php_duplex_pipes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_php_timeout_owns_artificial_tree",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_real_parent_sigint_cleanup",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_real_parent_sigterm_cleanup",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_start_storage_failure_never_connects",
+      "status": "PASS"
+    },
+    {
+      "id": "test_revision_safety.RevisionSafety.test_unknown_commit_blocks_all_entries_on_restart",
+      "status": "PASS"
+    },
+    {
+      "id": "test_transaction_simulation.AtomicitySimulation.test_failure_rolls_back_all_tables",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_24_venue_index",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_detail_and_six_tabs",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_invalid_stadium_safe",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_javascript_interactions_without_browser",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_missing_and_broken_safe",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_xss_escaped",
+      "status": "PASS"
+    },
+    {
+      "id": "test_web_migration.WebMigration.test_zero_not_coerced_to_zero_percent",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_bad_values_and_no_secret_in_errors",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_each_required_setting",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_external_private_config_and_duplicate_keys",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_no_environment_or_dotenv_fallback",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_no_network_process_or_file_write_during_load",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_paths",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_reject_unknown_secrets",
+      "status": "PASS"
+    },
+    {
+      "id": "c3_original_settings_tests.SettingsTests.test_valid_and_derived_paths_without_creation",
+      "status": "PASS"
+    }
+  ],
+  "syntax": {
+    "python": 23,
+    "php": 15,
+    "javascript": 2
+  },
+  "secret_scan": {
+    "files": 66,
+    "candidates": 1,
+    "synthetic_false_positive": 1,
+    "actual_secrets": 0
+  },
+  "preservation": {
+    "runtime_files": 150,
+    "runtime_sha256_equal": true,
+    "backup_files": 6,
+    "backup_equal": true,
+    "shared_files": [
+      ".env.example",
+      "common/db_connect.php",
+      "common/db_env.php",
+      "config/place_map.php"
+    ],
+    "tracked_output_files": 88
+  },
+  "cleanup": {
+    "remaining_artificial_processes": [],
+    "temporary_directories": []
+  },
+  "runtime_guard": "active",
+  "real_db_ssh_web": "NOT_TESTED",
+  "files": {
+    ".gitignore": "28e87641eeaa5f4e7897f689a9d31c064a08d1aca1de9c316010f22947b8532b",
+    "analysis/dashboard/build_venue_actual_course_stats.php": "e4126503b5908a0c292d1223ec5c7133512ac13b65c9837957f7b63f285d3635",
+    "analysis/dashboard/dashboard_daily_sync.py": "87d2544f1c9a0793191cb8826d2a5b2147ab71314ad86b2a47eb21afababab87",
+    "analysis/dashboard/dashboard_diff_engine.py": "d4e437ee63581acbc4913b6c0a15d006846cbed90282d1522b7b79f5df5c7dc6",
+    "analysis/dashboard/dashboard_io.php": "bb19278fe876f6707736c016fbde0f1ff311752fe23f1e15779bf43ebd49299b",
+    "analysis/dashboard/dashboard_process.php": "8cbc58cf5329c972858334bf2f3ffcc1e9c57966489ea2ae6200f4b74bb38445",
+    "analysis/dashboard/dashboard_process.py": "19a971ccb7251fa62081ecdb1fa9332228bb14745220a1733c9bb0b1714a38bb",
+    "analysis/dashboard/dashboard_runtime.py": "b3d6a6fab9e2ab4375b857e1b63375e8f972465e0e40797c8f42385a04b0277f",
+    "analysis/dashboard/dashboard_settings.php": "974fc33fae0de0738749d854e23b4560ab51324d26a9f83958ac11eaf3cabaac",
+    "analysis/dashboard/dashboard_state.py": "7c27643832b451f73b4b26c82a8fbb399a52ae2ec636d92345f2b577a190f0c3",
+    "analysis/dashboard/dashboard_sync.php": "aad2e0fa2875c4b2dbd968554b1ec2887ee3c1ad393a23765735961746405aae",
+    "analysis/dashboard/dashboard_sync_calendar.py": "3ad89de2940f2d4801544f451ac83460dad10116d70d1bd5574312b62d204eec",
+    "analysis/dashboard/dashboard_sync_prepare.php": "c334b435463a213874b505e038ff38314e07889768744497a9c289b80a9a284d",
+    "analysis/dashboard/dashboard_sync_range.py": "3026baefb5a894c98161c0be142f138e2e304bf50cff900dd88608acfcb9f007",
+    "analysis/dashboard/dashboard_transaction.php": "752c09ef7e3a7c74cad16cf8c5323614b1f89353f91b757beddaf8f924e190ee",
+    "analysis/dashboard/process_supervisor.py": "7fb5f57da142747291a077db3812e1a681b523cd8fc24bff500c9efe2a671315",
+    "analysis/dashboard/systemd-draft/boatrace-dashboard-daily.service.in": "a50db14dc439db94b55b04d1366a8946cff27e47be510c6a6bfd35beea9378a4",
+    "analysis/dashboard/systemd-draft/boatrace-dashboard-daily.timer.in": "fec6da7a341d7fc8f5af58deaed329053e5792ec645a2fa18c1890f22095439d",
+    "analysis/dashboard/tests/php_aggregation_fixture.php": "949c357a21dd13c5e4c1b4e4c637ac84049478279e79919eb76684a5b68323b5",
+    "analysis/dashboard/tests/php_fixture_harness.php": "963715bc74cf1c967228942052944169fd3b4f54c186de952cc9f20ae05ffa71",
+    "analysis/dashboard/tests/php_process_fixture.php": "aa1611f7f83d4fc7426ba46f8451368f918a51f2a33c8151d365bb67f1129e61",
+    "analysis/dashboard/tests/php_transaction_faults.php": "335d38051998ac2471b64878a24951d696837fb29f8b3991805305628deb39c1",
+    "analysis/dashboard/tests/php_web_fixture.php": "a462d8a6e56f96e2789747f81cd3c0b68105c736f29bf697754eded1f541060e",
+    "analysis/dashboard/tests/process_fixture.py": "ffb2d474ba3b1c60655c7b91325c6db4bd5e2e117a51e5e4b56d9b0f1c548c2c",
+    "analysis/dashboard/tests/process_observer.py": "e20064726929f797861d4fd65f9d636d8b916700800a40b3cb8fb9567833ac30",
+    "analysis/dashboard/tests/process_owner_fixture.py": "44bad460cd3390a6587e638f2e1dedd8d1ea2cd94f339398d5905d5a7123796d",
+    "analysis/dashboard/tests/test_aggregation_migration.py": "b5bbc61cc85928ec90b9246eef81b5fb95ae4b5812a8d062de27fb664035d60f",
+    "analysis/dashboard/tests/test_diff_regression.py": "02f0c77b61afe0b4dc3baf2696e2ae6ed97f46272cfc895d7ba0f7130cbbf460",
+    "analysis/dashboard/tests/test_fault_injection.py": "fd559fbe0a156ced38fa13bff01a2c6dac46000662ba0c2a407800c91f02b38d",
+    "analysis/dashboard/tests/test_migration.py": "658886fd381f12ba3b71ff53e3dc5603a10a8eb9d9da6e17e60b6ba2556b7393",
+    "analysis/dashboard/tests/test_operational_drafts.py": "66f11d1df58d177e429de6251ca06a805668101959a45af3bf9c9b3ed469fb6c",
+    "analysis/dashboard/tests/test_revision_safety.py": "77fa4446cb43457964573247e8754160cf92a41038bf019ed3b37989c3fa5a8d",
+    "analysis/dashboard/tests/test_transaction_simulation.py": "caa092bf434288c773f4fdbdfa7a9f6cbf01c0f08b2311721fc4ce545431cd40",
+    "analysis/dashboard/tests/test_web_interactions.js": "2dca53b4e465752ef9f744262938602ce29379d8cf55d381b04ac796bde294e8",
+    "analysis/dashboard/tests/test_web_migration.py": "429d20c435e411679e3dde5518cc8ece88ca2cd3832ea74a74f8d149c4d0edb2",
+    "analysis/dashboard/unlock_dashboard_agent.py": "4b2827eaad451bb9539e791e38b8ed2b31b59f2ca58cf7b5a31d82721f1dc610",
+    "analysis/dashboard/validate_venue_actual_course_stats.php": "c6b57ca6abdd9e1770c95a335eb93c5cc060d59b0a28b69b37087936638da458",
+    "analysis/dashboard_files.py": "9395444cca8390ebc61ea2a92d1217198409f5ad2cdb8a5071c6075d9e80634c",
+    "analysis/dashboard_settings.py": "8bd69cfef33c7bb6ffb165312f26ab47c45d227f4aecc62388ed7cd4aec375bb",
+    "analysis/test_dashboard_settings.py": "0ceeb6dab50647ce2578f021dfc8bf4dd677ea68419ea5ecb4f1c404ef7e729f",
+    "config/dashboard_settings.example.json": "2711474068af7afd11bbd97f4244d52c49dfb8deb262e438745377de3c80b66c",
+    "docs/dashboard_environment_settings.md": "5667df0ce2db9561ace67f5e4a9c38232e1ad0db9fc72e2ba660dec6f048e2bb",
+    "docs/dashboard_integration_acceptance_manifest.json": "e3ec7420c75db04f130e923da95ec292ed6781487c8b060ca6724dbf52a1df6e",
+    "docs/dashboard_integration_acceptance_tests.json": "8444ce249ac22438646d4a7a369bec2328e8d972967efe2859d5bed0a7236463",
+    "docs/dashboard_integration_completion.md": "15ee8109e83132195f269e5657efd489d645b37526d83c0d0114cc2eba1eb60f",
+    "docs/dashboard_integration_final_preservation.json": "f1a82ed066dc7b82e35fcf9be08769587e1e0fa8a781ae144bf24dbab66ff539",
+    "docs/dashboard_integration_final_results.json": "e1425ff645b087833e088385b6c65ad33a3cbd3671083f396a50f326f6f5440b",
+    "docs/dashboard_integration_plan.md": "62a926836237abc11c296205babd39463daf8e53a33bbbeff712760fad4db39f",
+    "docs/dashboard_integration_release_review_results.json": "ec0c0e0a24acef2fd9d58e064cf4203bfacab0ad5a536b31d5e931844d20ca8c",
+    "docs/dashboard_integration_revision_provenance.json": "59a3390654d2d16b7cb83453514f4e21ea5792ba8b42d9ea66f841056c48bc76",
+    "docs/dashboard_safety_revision_baseline.json": "f6e2342251f3cdbdfcdc299a66ea999c02d13f2b89e17340d8a34afd3b2c1bca",
+    "docs/dashboard_safety_revision_c3_results.json": "a7a332734b1a6242d80d58d600e17f820a2553d67497f8300a47e0d7751222b1",
+    "docs/dashboard_safety_revision_design.md": "b534c0ba4275b479f60ab7c377c91cd511ff93b0538583ecf57000e4d2b15f1d",
+    "docs/dashboard_step6c1_validation.md": "ad7540f2178300b6a540be85aa59e8457dfefdac5ffad860358f94b8650203d3",
+    "docs/dashboard_step6c2_baseline.json": "898c7b09cdb8af5abc9aba01867b4c951c340068a3944f6b8ce0beb8faa6372b",
+    "docs/dashboard_step6c2_migration.md": "9cf28e9f0e3438d1e8dd864c4b5f5081c3f383ff35f40bc48ed9aa1ddb6bb65a",
+    "docs/dashboard_step6c2_provenance.json": "31b1bcd9c1615dee3d1a7eb16bac214dee6e4cb49a350fb509f78148a7cf21a2",
+    "docs/dashboard_step6c3_baseline.json": "0cb0e108020e272694f5e50d261759882185847bdf2943c0af6eb8d334942bf8",
+    "docs/dashboard_step6c3_preservation.json": "3b4bf673833c4fbc42f5047e9308b227bfd831665cdbd99487118a319623727f",
+    "docs/dashboard_step6c3_results.json": "1086330720640c4abcf06279d564fcc8a19c82246ff20b4e27111b5e31862739",
+    "docs/dashboard_step6c3_validation.md": "6005d4479c4bf66c3fd53a66220112a268799b579cd266ab81378204132377ae",
+    "docs/dashboard_sync_safety_contract.md": "2c2912e1da2dfb17d8b1e90ea0d0a5898bffa4cf1d9eeb89a13ec938d592c34f",
+    "web/assets/css/venue_data.css": "49cc01d0cafbd05e26212f9310270ee0a2e70a010034d95b3ce567aa7bc644f7",
+    "web/assets/js/venue_data.js": "25ae8c0fbda4402934c8c2f2d637985bb953ec32d0c063716ef7653f41b48f87",
+    "web/venue_data.php": "6815c50b85166b271fce85d12f66cae613a9127ddd4b6264cbd6d57539f8fa03",
+    "web/venue_data_dataset.php": "98e82a07d24ec451424c41af7a1e8b042b5b179b12286d9dee82df69f898d4a7"
+  },
+  "diff_check": {
+    "trailing_whitespace": 0,
+    "nul": 0,
+    "accepted_format_warning": [
+      {
+        "path": "analysis/dashboard/dashboard_sync_prepare.php",
+        "line": 92,
+        "category": "blank_line_at_eof",
+        "reason": "Preserve accepted source SHA256; no functional impact"
+      }
+    ]
+  }
+}
