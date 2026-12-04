@@ -37,6 +37,16 @@ function dashboardExecutionSession(array $cfg,string $role,string $day,string $m
  $attempt=json_decode(dashboardStableRead($cfg['runtime_root'].'/state/execution-attempt-'.$id.'.json',true),true,64,JSON_THROW_ON_ERROR);
  if(($attempt['approval_id']??null)!==$id||($attempt['mode']??null)!==$p['mode']||($attempt['permit_sha256']??null)!==$lease['permit_sha256'])throw new RuntimeException('Approval is not claimed');
  if(file_exists($cfg['runtime_root'].'/state/execution-receipt-'.$id.'.json'))throw new RuntimeException('Approval already completed');
+ if(isset($p['policy_authority'])){
+  $authority=$p['policy_authority'];
+  foreach(['policy','completion','signature','run_attempt'] as $which){
+   $item=$authority[$which];if(!hash_equals($item['sha256'],hash('sha256',dashboardStableRead($item['path'],true))))throw new RuntimeException('Policy authority changed');
+  }
+  $policy=json_decode(dashboardStableRead($authority['policy']['path'],true),true,64,JSON_THROW_ON_ERROR);
+  $run=json_decode(dashboardStableRead($authority['run_attempt']['path'],true),true,64,JSON_THROW_ON_ERROR);if(($run['supervisor_pid']??null)!==$pid||($run['supervisor_start']??null)!==$start)throw new RuntimeException('Policy supervisor changed');
+  if(($policy['format']??null)!=='dashboard-continuous-policy/v1'||time()>=$policy['expires_at']||time()<$policy['not_before']||$day<$policy['window']['audit_from']||$day>$policy['window']['through'])throw new RuntimeException('Policy scope expired or changed');
+  if($p['mode']==='apply'&&(!in_array('insert',$policy['actions'],true)||$day<$policy['window']['insert_from']))throw new RuntimeException('Policy cannot authorize INSERT');
+ }
  $phase=$lease['phase']??'';
  $allowed=($role==='sync'&&$mode==='dry-run'&&(($p['mode']==='dry-run'&&$phase==='dry-run')||($p['mode']==='apply'&&$phase==='apply-recheck')))||
           ($role==='prepare'&&$mode==='prepare'&&in_array($phase,['dry-run','apply-recheck'],true))||
@@ -51,6 +61,7 @@ function dashboardExecutionSession(array $cfg,string $role,string $day,string $m
  $required=[];
  foreach(['daily-state/daily.lock','dashboard-sync-range.lock','dashboard-sync.lock'] as $rel)$required[]=$p['legacy']['root'].'/output/sync-trial/'.$rel;
  foreach(['daily','range','single'] as $kind)$required[]=$cfg['runtime_root'].'/locks/'.$kind;
+ foreach($p['legacy']['guarded_runtime_roots']??[] as $rootPath)foreach(['daily','range','single'] as $kind)$required[]=$rootPath.'/locks/'.$kind;
  $seen=[];
  foreach($lease['locks']??[] as $lock){
   $f=$lock['path'];dashboardPath($f);clearstatcache(true,$f);$st=@lstat($f);

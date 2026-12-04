@@ -1,0 +1,71 @@
+{
+  "format": "dashboard-continuous-policy-proposal/v1",
+  "policy_id": "REQUIRES_EXPLICIT_USER_APPROVAL",
+  "not_before": 0,
+  "expires_at": 0,
+  "release": {
+    "root": "/opt/boatrace/releases/APPROVED_COMMIT",
+    "commit": "REPLACE",
+    "tree": "REPLACE",
+    "manifest_sha256": "REPLACE"
+  },
+  "config": {
+    "path": "/opt/boatrace/settings.json",
+    "sha256": "REPLACE"
+  },
+  "identity": {
+    "analysis": {
+      "socket_dir": "/run/postgresql",
+      "port": 5432,
+      "database": "boatrace_analysis",
+      "user": "REVIEW_REQUIRED"
+    },
+    "source": {
+      "host": "127.0.0.1",
+      "port": 15432,
+      "database": "devdb",
+      "user": "boatrace_dashboard_ro"
+    },
+    "ssh": {
+      "host": "REVIEW_REQUIRED",
+      "user": "boatrace_sync_ssh",
+      "remote_host": "127.0.0.1",
+      "remote_port": 5432
+    }
+  },
+  "legacy": {
+    "root": "/opt/boatrace/legacy",
+    "files": {},
+    "exclusive_manual_boundary": false,
+    "guarded_runtime_roots": []
+  },
+  "actions": [
+    "audit"
+  ],
+  "window": {
+    "audit_from": "2026-11-02",
+    "insert_from": "2026-11-28",
+    "through": "2026-12-31",
+    "bootstrap_through": "2026-12-02",
+    "lookback_days": 30,
+    "max_catchup_days": 7,
+    "max_scan_days": 31,
+    "max_insert_days": 7,
+    "max_rows_per_day": 5000,
+    "max_rows_per_run": 20000,
+    "min_interval_seconds": 0.2,
+    "completion_max_age_seconds": 21600
+  },
+  "bootstrap": {
+    "path": "/opt/boatrace/runtime/state/receipt-BOOTSTRAP.json",
+    "sha256": "REPLACE"
+  },
+  "signer": {
+    "allowed_signers": "/opt/boatrace/acquisition_allowed_signers",
+    "sha256": "REPLACE",
+    "identity": "acquisition-producer",
+    "namespace": "dashboard-acquisition",
+    "producer": "pi815",
+    "source_host": "REVIEW_REQUIRED"
+  }
+}
