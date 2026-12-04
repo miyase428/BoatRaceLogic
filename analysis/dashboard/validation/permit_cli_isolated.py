@@ -171,7 +171,10 @@ def main():
   policy={k:binding[k] for k in ('release','config','identity','legacy')};policy.update(format='dashboard-continuous-policy/v1',policy_id='b'*32,not_before=now-5,expires_at=now+1800,actions=['audit','insert'],window={'audit_from':'2020-01-01','insert_from':'2020-01-01','through':'2020-01-01','bootstrap_through':'2020-01-01','lookback_days':30,'max_catchup_days':7,'max_scan_days':31,'max_insert_days':7,'max_rows_per_day':500,'max_rows_per_run':1000,'min_interval_seconds':.1,'completion_max_age_seconds':21600},bootstrap={'path':str(normal_product_receipt),'sha256':hashlib.sha256(normal_product_receipt.read_bytes()).hexdigest()},signer={'allowed_signers':str(allowed),'sha256':hashlib.sha256(allowed.read_bytes()).hexdigest(),'identity':'fixture-producer','namespace':'dashboard-acquisition','producer':'pi815','source_host':'fixture.invalid'})
   policypath=root/'approved-fixture-policy.json';policypath.write_text(json.dumps(policy));policypath.chmod(0o600)
   sql("INSERT INTO boat_race.race_result_detail(race_code,lane_number,rank,entry_course) VALUES('20200101KRY01',3,'3',3);",'devdb')
+  policy_sequence=0
   def run_policy(mode,ok=True):
+   nonlocal policy_sequence
+   policy_sequence+=1
    args=[sys.executable,'-B',str(release/'source/analysis/dashboard/dashboard_daily_policy.py'),'--policy',str(policypath),'--completion',str(eventpath),'--signature',str(signature),mode];out=subprocess.run(args,env=env,capture_output=True,text=True,timeout=60)
    (audit/('policy-'+str(policy_sequence)+'-'+mode.strip('-')+'-'+event['event_id']+'.json')).write_text(json.dumps({'exit':out.returncode,'stdout':out.stdout,'stderr':out.stderr}))
    if ok and out.returncode:raise RuntimeError('Policy CLI stopped: '+out.stderr[-1200:])
@@ -179,6 +182,7 @@ def main():
   audit_result,_=run_policy('--dry-run');record('policy_cli_signed_audit_9lock_readonly',audit_result['status']=='audit_pass' and sql('SELECT count(*) FROM boat_race.race_result_detail;','boatrace_analysis').strip()=='2')
   applied_policy,_=run_policy('--apply');record('policy_cli_late_detail_insert_private_fixture',applied_policy['status']=='reconciled' and sum(d['inserted'] for d in applied_policy['days'])==1 and sql('SELECT count(*) FROM boat_race.race_result_detail;','boatrace_analysis').strip()=='3')
   duplicate,_=run_policy('--apply');record('policy_cli_duplicate_completion_ignored',duplicate['status']=='duplicate_ignored')
+  event.update(event_id='e'*32);sign_event();equal,_=run_policy('--apply');record('policy_cli_next_event_rechecks_equal_after_commit',equal['status']=='reconciled' and equal['analysis_ready'] is True and sum(d['inserted'] for d in equal['days'])==0)
   event.update(event_id='d'*32,status='failed',exit_code=1);sign_event();_,rc=run_policy('--apply',False);record('policy_cli_failed_acquisition_no_sync',rc!=0 and sql('SELECT count(*) FROM boat_race.race_result_detail;','boatrace_analysis').strip()=='3')
   # Through the real permit entry, hide the actual server COMMIT acknowledgement.
   sql('TRUNCATE boat_race.race_result_detail,boat_race.race_payouts,boat_race.race_master;','boatrace_analysis')
