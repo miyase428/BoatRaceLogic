@@ -36,15 +36,15 @@ try {
  $today=(new DateTimeImmutable('today',new DateTimeZone($CFG['timezone'])))->format('Y-m-d');
  dashboardValidateDay($day,isset($opts['dry-run']),isset($opts['apply']),isset($opts['include-today']),$today);
  if(isset($opts['apply'])&&(!isset($opts['snapshot'],$opts['sha256'],$opts['manifest'])))fail('Explicit manifest, snapshot and SHA256 required');
- dashboardRuntimeGuard();
+ dashboardRuntimeGuard($CFG,'sync',$day,isset($opts['apply'])?'apply':'dry-run',$opts);
  dashboardAssertLiveProfile($CFG);
 } catch(Throwable $e) {fwrite(STDERR,$e->getMessage()."\n");exit(1);}
 umask(0077);
 $dir=$PATHS['snapshots'];
 $lockPath=$PATHS['locks'].'/dashboard-sync.lock';
 if(!is_dir($dir)||is_link($dir))fail('Invalid snapshots directory');
-$lock=dashboardLock($PATHS['locks'],'single');$GLOBALS['DASHBOARD_LOCK_HANDLE']=$lock;
-if(!$lock||!flock($lock,LOCK_EX|LOCK_NB)){fwrite(STDERR,"同期処理が実行中です\n");exit(2);}
+// The verified supervisor continuously owns all six legacy/new locks.
+$lock=null;dashboardExecutionCheckpoint();
 $db=null;$committed=false;$commitAttempted=false;$pending=$PATHS['state'].'/commit-pending-'.$day.'.json';
 try {
  audit('start',['date'=>$day,'mode'=>isset($opts['dry-run'])?'dry-run':'apply']);
@@ -60,9 +60,9 @@ try {
  $hasConflict=false;foreach($counts as $c)if($c['changed']||$c['destination_only'])$hasConflict=true;
  if(isset($opts['dry-run'])){$result=['status'=>$hasConflict?'conflict_review':'dry_run_pass','date'=>$day,'provisional'=>($snap['provisional']??false),'counts'=>$counts,'under_6'=>$snap['under_6'],'snapshot'=>$resolved,'sha256'=>$hash];audit($result['status'],$result);echo json_encode($result,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n";if($hasConflict)exit(3);exit(0);}
  if($hasConflict)fail('更新・削除候補があるため停止');
- dashboardAssertLock($lock,$PATHS['locks'],'single');
+ dashboardExecutionCheckpoint();
  $result=dashboardApplyTransaction($day,$hash,$PATHS,[
- 'audit'=>fn($event,$fields)=>audit($event,$fields),
+ 'audit'=>function($event,$fields){dashboardExecutionCheckpoint();audit($event,$fields);},
  'connect'=>fn()=>new PDO(dashboardDsn($CFG,false),$CFG['analysis']['user'],null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]),
  'begin'=>function($db)use($CFG){
   $db->exec('BEGIN ISOLATION LEVEL SERIALIZABLE READ WRITE');
@@ -71,12 +71,14 @@ try {
   dashboardAssertAnalysisIdentity($db,$CFG,false);
  },
  'preflight'=>function($db)use($snap,$day,$counts,$resolved,$hash){
+  dashboardExecutionCheckpoint();
   $actual=readLocal($db,$day,$snap['columns']);
   [$current,$unused]=buildPlan($snap['tables'],$actual,$day,$snap['columns']);
   if($current!==$counts||!hash_equals($hash,hash('sha256',dashboardStableRead($resolved,true))))fail('Preflight mismatch');
  },
  'insert'=>fn($db)=>insertPlanned($db,$adds,$snap['columns']),
  'verify'=>function($db,$post)use($snap,$day,$CFG){
+  dashboardExecutionCheckpoint();
   if($post)$db->exec('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
   dashboardAssertAnalysisIdentity($db,$CFG,$post);
   $final=readLocal($db,$day,$snap['columns']);
@@ -86,5 +88,5 @@ try {
  }]);
  echo json_encode($result+['counts'=>$counts],JSON_THROW_ON_ERROR)."\n";
 
-}catch(Throwable $e){$state=$committed?'postcommit_failure':($commitAttempted?'commit_result_unknown':'failure');try{audit($state,['date'=>$day,'reason'=>get_class($e)]);}catch(Throwable $ignored){}fwrite(STDERR,strtoupper($state).': '.get_class($e)."\n");exit(1);}finally{flock($lock,LOCK_UN);fclose($lock);}
+}catch(Throwable $e){$state=$committed?'postcommit_failure':($commitAttempted?'commit_result_unknown':'failure');try{audit($state,['date'=>$day,'reason'=>get_class($e)]);}catch(Throwable $ignored){}fwrite(STDERR,strtoupper($state).': '.get_class($e)."\n");exit(1);}finally{if(is_resource($lock)){flock($lock,LOCK_UN);fclose($lock);}}
 }

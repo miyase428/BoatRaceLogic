@@ -2,10 +2,11 @@
 from pathlib import Path
 import subprocess
 import sys
+import time
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 from dashboard_files import held_lock_fds
 
-def run_owned(command,timeout,*,python=None):
+def run_owned(command,timeout,*,python=None,checkpoint=None):
     supervisor=Path(__file__).with_name("process_supervisor.py")
     proc=subprocess.Popen([python or sys.executable,str(supervisor),
                            "--timeout",str(timeout),"--watch-stdin","--",*command],
@@ -13,7 +14,16 @@ def run_owned(command,timeout,*,python=None):
     control=proc.stdin
     proc.stdin=None  # keep the ownership channel open while communicate drains output
     try:
-        stdout,stderr=proc.communicate(timeout=timeout+5)
+        deadline=time.monotonic()+timeout+5
+        while True:
+            if checkpoint:checkpoint()
+            remaining=deadline-time.monotonic()
+            if remaining<=0:raise RuntimeError("Owned process timed out")
+            try:
+                stdout,stderr=proc.communicate(timeout=min(.1,remaining))
+                break
+            except subprocess.TimeoutExpired:
+                continue
         if proc.returncode==124:raise RuntimeError("Owned process timed out")
         return proc.returncode,stdout,stderr
     except BaseException:

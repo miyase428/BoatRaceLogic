@@ -17,8 +17,8 @@ def configure(path,expected_digest=None):
     return d, paths, str(_path(str(path)))
 
 def runtime_guard():
-    """Remove only after C3 validates process ownership/commit boundaries."""
-    raise RuntimeError("Migration is disabled pending STEP 6-C3 process and transaction validation")
+    """Python daily/range/aggregate entrypoints remain closed; use the single-day permit supervisor."""
+    raise RuntimeError("Migration is disabled without a verified execution permit")
 
 def manifest_path(path, paths):
     p = _path(str(path))

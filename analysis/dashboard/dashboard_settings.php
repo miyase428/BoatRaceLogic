@@ -95,10 +95,13 @@ function dashboardLoadSyncSettings(string $path,?string $digest=null,?string &$g
     if($t['connect_seconds']>8||$t['statement_seconds']>30||$t['lock_seconds']>3)dashboardSettingsError();
     return $d;
 }
-function dashboardRuntimeGuard(): never {
-    // Deliberate deployment interlock, not a CLI bypass switch.
-    throw new RuntimeException('Migration is disabled pending STEP 6-C3 process and transaction validation');
+function dashboardRuntimeGuard(?array $config=null,?string $role=null,?string $day=null,?string $mode=null,array $opts=[]): void {
+    if($config===null||$role===null||$day===null||$mode===null)
+        throw new RuntimeException('Migration is disabled without a verified execution permit');
+    require_once __DIR__.'/dashboard_authorization.php';
+    $GLOBALS['DASHBOARD_EXECUTION_CONTEXT']=dashboardExecutionSession($config,$role,$day,$mode,$opts);
 }
+
 function dashboardDsn(array $d,bool $source): string {
     $c=$source?$d['source']:$d['analysis'];$host=$source?$c['host']:$c['socket_dir'];
     return 'pgsql:host='.$host.';port='.$c['port'].';dbname='.$c['database'].';connect_timeout='.$d['timeouts']['connect_seconds'];
