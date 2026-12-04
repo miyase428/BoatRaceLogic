@@ -1,0 +1,580 @@
+{
+  "head": "d8f6ef2f3a6661aee7f1cce39d78ed298d27a2c3",
+  "tree": "51f3766e168d74fb974ae8602f6c9b2986c16dad",
+  "branch": "codex/wsl-dashboard-integration-validation",
+  "evidence": "/home/miyazaki/boatrace-dashboard-validation/20261204T090719+0900-f6-12ca37",
+  "f6_checks": [
+    {
+      "name": "isolated_cluster_identity",
+      "status": "PASS",
+      "data_directory": "/tmp/boat-pg-f6-73ff103e1d78/pgdata",
+      "tcp_listen": false,
+      "system_identifier": "7715233748262773181"
+    },
+    {
+      "name": "fixture_schema_and_seed",
+      "status": "PASS",
+      "canonical_columns": "contract-derived",
+      "production_ddl_compatibility": "NOT_TESTED",
+      "source_counts": [
+        115,
+        483,
+        115
+      ],
+      "source_days": 3,
+      "includes_null": true,
+      "partial_and_zero_details": true
+    },
+    {
+      "name": "live_database_names_rejected_before_connect",
+      "status": "PASS"
+    },
+    {
+      "name": "real_duplicate_primary_key_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "real_foreign_key_orphan_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "source_insert_denied",
+      "status": "PASS"
+    },
+    {
+      "name": "source_update_denied",
+      "status": "PASS"
+    },
+    {
+      "name": "source_delete_denied",
+      "status": "PASS"
+    },
+    {
+      "name": "target_update_denied",
+      "status": "PASS"
+    },
+    {
+      "name": "target_delete_denied",
+      "status": "PASS"
+    },
+    {
+      "name": "target_ddl_denied",
+      "status": "PASS"
+    },
+    {
+      "name": "target_schema_denied",
+      "status": "PASS"
+    },
+    {
+      "name": "target_other_database_connect_denied",
+      "status": "PASS"
+    },
+    {
+      "name": "source_three_table_read_only_snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "source_snapshot_excludes_concurrent_three_table_commit",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_date_code_mismatch_stops",
+      "status": "PASS"
+    },
+    {
+      "name": "real_product_insert_and_full_column_verify",
+      "status": "PASS",
+      "details": {
+        "counts": {
+          "race_master": {
+            "source": 69,
+            "destination": 0,
+            "insert": 69,
+            "changed": 0,
+            "destination_only": 0,
+            "same": 0
+          },
+          "race_result_detail": {
+            "source": 207,
+            "destination": 0,
+            "insert": 207,
+            "changed": 0,
+            "destination_only": 0,
+            "same": 0
+          },
+          "race_payouts": {
+            "source": 69,
+            "destination": 0,
+            "insert": 69,
+            "changed": 0,
+            "destination_only": 0,
+            "same": 0
+          }
+        },
+        "under_6": 46,
+        "source_identity": {
+          "iso": "repeatable read",
+          "ro": "on"
+        },
+        "same_snapshot": true,
+        "retry_connected": 0,
+        "status": "sync_success",
+        "fault_class": null,
+        "connected": 1,
+        "restart_blocked": false,
+        "receipt_count": 1,
+        "actual_counts": {
+          "race_master": 69,
+          "race_result_detail": 207,
+          "race_payouts": 69
+        },
+        "actual_equal": true,
+        "metrics": {
+          "connect_source_ms": 3.374512,
+          "fetch_ms": 3.666146,
+          "connect_target_ms": 3.37659,
+          "diff_ms": 0.479494,
+          "insert_ms": 59.468092,
+          "preverify_ms": 10.477204,
+          "postverify_ms": 9.37189
+        },
+        "elapsed_ms": 192.7280990057625
+      }
+    },
+    {
+      "name": "same_day_no_duplicates",
+      "status": "PASS"
+    },
+    {
+      "name": "same_day_transaction_reverify",
+      "status": "PASS"
+    },
+    {
+      "name": "late_detail_insert_candidate",
+      "status": "PASS"
+    },
+    {
+      "name": "late_detail_real_insert",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_candidate_detected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_candidate_stops_before_write",
+      "status": "PASS"
+    },
+    {
+      "name": "destination_only_detected",
+      "status": "PASS"
+    },
+    {
+      "name": "destination_only_stops_before_write",
+      "status": "PASS"
+    },
+    {
+      "name": "zero_day_preserved_not_daily_final",
+      "status": "PASS"
+    },
+    {
+      "name": "insert_middle_fail",
+      "status": "PASS",
+      "status_observed": "failure",
+      "blocked": true,
+      "connected": 1
+    },
+    {
+      "name": "insert_middle_fail_restart_blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "constraint_failure",
+      "status": "PASS",
+      "status_observed": "failure",
+      "blocked": true,
+      "connected": 1
+    },
+    {
+      "name": "constraint_failure_restart_blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "precommit_mismatch",
+      "status": "PASS",
+      "status_observed": "failure",
+      "blocked": true,
+      "connected": 1
+    },
+    {
+      "name": "precommit_mismatch_restart_blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "audit_pre_fail",
+      "status": "PASS",
+      "status_observed": "failure",
+      "blocked": true,
+      "connected": 1
+    },
+    {
+      "name": "audit_pre_fail_restart_blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "rollback_failure",
+      "status": "PASS",
+      "status_observed": "rollback_result_unknown",
+      "blocked": true,
+      "connected": 1
+    },
+    {
+      "name": "rollback_failure_restart_blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "connection_disconnect",
+      "status": "PASS",
+      "status_observed": "rollback_result_unknown",
+      "blocked": true,
+      "connected": 1
+    },
+    {
+      "name": "connection_disconnect_restart_blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "permission_fail",
+      "status": "PASS",
+      "status_observed": "failure",
+      "blocked": true,
+      "connected": 1
+    },
+    {
+      "name": "permission_fail_restart_blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "start_storage_fail",
+      "status": "PASS",
+      "status_observed": "Injected start persistence failure",
+      "blocked": false,
+      "connected": 0
+    },
+    {
+      "name": "durable_start_failure_connects_zero_times",
+      "status": "PASS"
+    },
+    {
+      "name": "real_primary_key_collision_atomicity",
+      "status": "PASS",
+      "competitor_row_preserved": true
+    },
+    {
+      "name": "postcommit_mismatch",
+      "status": "PASS",
+      "committed": true,
+      "automatic_retry": false
+    },
+    {
+      "name": "audit_post_fail",
+      "status": "PASS",
+      "committed": true,
+      "automatic_retry": false
+    },
+    {
+      "name": "receipt_storage_fail",
+      "status": "PASS",
+      "committed": true,
+      "automatic_retry": false
+    },
+    {
+      "name": "real_pgwire_commit_response_lost",
+      "status": "PASS",
+      "retry_connected": 0,
+      "fault_method": "Actual server COMMIT CommandComplete consumed by Unix proxy before delivery",
+      "committed_confirmed_by_independent_connection": true,
+      "adapter_simulation": false
+    },
+    {
+      "name": "real_cross_process_lock_contention",
+      "status": "PASS"
+    },
+    {
+      "name": "range_real_transactions_stop_later_day",
+      "status": "PASS",
+      "orchestration_preflight": "Injected isolated preparation adapter",
+      "committed_days": [
+        "2020-01-01"
+      ]
+    },
+    {
+      "name": "final_multiday_2020-01-01",
+      "status": "PASS"
+    },
+    {
+      "name": "final_multiday_2020-01-02",
+      "status": "PASS"
+    },
+    {
+      "name": "final_multiday_2020-01-03",
+      "status": "PASS"
+    },
+    {
+      "name": "real_sql_kry_six_courses",
+      "status": "PASS",
+      "details": {
+        "build": {
+          "json": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-kry/run-20261204GMT000726-772871f38c17a51a/trial_kry_actual_course_stats_v1.json",
+          "quality_csv": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-kry/run-20261204GMT000726-772871f38c17a51a/venue_actual_course_quality_audit.csv",
+          "stats_csv": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-kry/run-20261204GMT000726-772871f38c17a51a/venue_actual_course_rates.csv",
+          "manifest": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-kry/run-20261204GMT000726-772871f38c17a51a/venue_actual_course_stats_v1.sha256.json",
+          "venues": 1,
+          "quality_sql_seconds": 0.003133542,
+          "course_sql_seconds": 0.001067669,
+          "total_ms": 33.955413
+        },
+        "validated": {
+          "venues": 1,
+          "courses": 6
+        },
+        "quality": {
+          "KRY": {
+            "result_races": 5,
+            "detail_available_races": 4,
+            "complete_entry_course_races": 3,
+            "valid_races": 3,
+            "valid_race_rate": 0.6,
+            "cancelled_pattern_races": 1,
+            "incomplete_or_inconsistent_races": 1,
+            "quality_note": "参考値（有効レース100未満）"
+          }
+        }
+      }
+    },
+    {
+      "name": "real_sql_all_venues_and_web",
+      "status": "PASS",
+      "quality_kry": {
+        "result_races": 5,
+        "detail_available_races": 4,
+        "complete_entry_course_races": 3,
+        "valid_races": 3,
+        "valid_race_rate": 0.6,
+        "cancelled_pattern_races": 1,
+        "incomplete_or_inconsistent_races": 1,
+        "quality_note": "参考値（有効レース100未満）"
+      },
+      "quality_omr": {
+        "result_races": 0,
+        "detail_available_races": 0,
+        "complete_entry_course_races": 0,
+        "valid_races": 0,
+        "valid_race_rate": null,
+        "cancelled_pattern_races": 0,
+        "incomplete_or_inconsistent_races": 0,
+        "quality_note": "データ不足"
+      },
+      "metrics": {
+        "json": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-all/run-20261204GMT000726-de5500ee58b7f09e/venue_actual_course_stats_v1.json",
+        "quality_csv": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-all/run-20261204GMT000726-de5500ee58b7f09e/venue_actual_course_quality_audit.csv",
+        "stats_csv": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-all/run-20261204GMT000726-de5500ee58b7f09e/venue_actual_course_rates.csv",
+        "manifest": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-all/run-20261204GMT000726-de5500ee58b7f09e/venue_actual_course_stats_v1.sha256.json",
+        "venues": 24,
+        "quality_sql_seconds": 0.003839277,
+        "course_sql_seconds": 0.002467234,
+        "total_ms": 36.852095
+      },
+      "web_read_ms": 1.773079
+    },
+    {
+      "name": "real_pg_output_product_javascript_offline_dom",
+      "status": "PASS",
+      "browser_pixels": "NOT_TESTED"
+    },
+    {
+      "name": "missing_payout_join_mismatch_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "disposable_database_backup_restore_all_columns",
+      "status": "PASS",
+      "rows": [
+        116,
+        490,
+        115
+      ],
+      "dump_sha256": "434e46a6a270b590d8e0ae0c393b020a811b5b7a1b9d29931bb1fdde2a9c643e"
+    },
+    {
+      "name": "committed_release_atomic_switch",
+      "status": "PASS",
+      "files": 43,
+      "commit": "d8f6ef2f3a6661aee7f1cce39d78ed298d27a2c3",
+      "tree": "51f3766e168d74fb974ae8602f6c9b2986c16dad"
+    },
+    {
+      "name": "corrupt_release_refused",
+      "status": "PASS"
+    },
+    {
+      "name": "incomplete_release_refused",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid_release_manifest_refused",
+      "status": "PASS"
+    },
+    {
+      "name": "incompatible_settings_state_refused",
+      "status": "PASS"
+    },
+    {
+      "name": "incompatible_state_manifest_refused",
+      "status": "PASS"
+    },
+    {
+      "name": "release_rollback_preserves_audit_pending_and_database",
+      "status": "PASS"
+    }
+  ],
+  "cleanup": {
+    "root": "/tmp/boat-pg-f6-73ff103e1d78",
+    "stopped": true,
+    "removed": true
+  },
+  "metrics": {
+    "normal_sync": {
+      "connect_source_ms": 3.374512,
+      "fetch_ms": 3.666146,
+      "connect_target_ms": 3.37659,
+      "diff_ms": 0.479494,
+      "insert_ms": 59.468092,
+      "preverify_ms": 10.477204,
+      "postverify_ms": 9.37189
+    },
+    "aggregate": {
+      "json": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-all/run-20261204GMT000726-de5500ee58b7f09e/venue_actual_course_stats_v1.json",
+      "quality_csv": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-all/run-20261204GMT000726-de5500ee58b7f09e/venue_actual_course_quality_audit.csv",
+      "stats_csv": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-all/run-20261204GMT000726-de5500ee58b7f09e/venue_actual_course_rates.csv",
+      "manifest": "/tmp/boat-pg-f6-73ff103e1d78/runtime/aggregate/output/trial-all/run-20261204GMT000726-de5500ee58b7f09e/venue_actual_course_stats_v1.sha256.json",
+      "venues": 24,
+      "quality_sql_seconds": 0.003839277,
+      "course_sql_seconds": 0.002467234,
+      "total_ms": 36.852095
+    },
+    "web_read_ms": 1.773079,
+    "json_generation_write_ms": 4.659099,
+    "csv_generation_write_ms": 4.180223
+  },
+  "regression": {
+    "tests_run": 101,
+    "passed": 101,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 11.475,
+    "same_ids": true
+  },
+  "preservation": {
+    "runtime_files": 150,
+    "backup_files": 6,
+    "all_accepted_files_hash_equal": true,
+    "shared_files": 4,
+    "tracked_output_files": 88,
+    "existing_db": "NO CONNECTION OR OPERATION; content not queried"
+  },
+  "syntax": {
+    "python": 24,
+    "php": 18,
+    "javascript": 3
+  },
+  "run_history": [
+    {
+      "directory": "/home/miyazaki/boatrace-dashboard-validation/20261204T085824+0900-f6-5e72e7",
+      "passed": 11,
+      "failures": 1,
+      "cleanup": {
+        "root": "/tmp/boat-pg-f6-c38079f7043b",
+        "stopped": true,
+        "removed": true
+      }
+    },
+    {
+      "directory": "/home/miyazaki/boatrace-dashboard-validation/20261204T085840+0900-f6-52f501",
+      "passed": 42,
+      "failures": 1,
+      "cleanup": {
+        "root": "/tmp/boat-pg-f6-06178c69a3d1",
+        "stopped": true,
+        "removed": true
+      }
+    },
+    {
+      "directory": "/home/miyazaki/boatrace-dashboard-validation/20261204T085949+0900-f6-6d57d0",
+      "passed": 50,
+      "failures": 1,
+      "cleanup": {
+        "root": "/tmp/boat-pg-f6-4830c57bd827",
+        "stopped": true,
+        "removed": true
+      }
+    },
+    {
+      "directory": "/home/miyazaki/boatrace-dashboard-validation/20261204T090044+0900-f6-a580f7",
+      "passed": 58,
+      "failures": 0,
+      "cleanup": {
+        "root": "/tmp/boat-pg-f6-8da2281aca1d",
+        "stopped": true,
+        "removed": true
+      }
+    },
+    {
+      "directory": "/home/miyazaki/boatrace-dashboard-validation/20261204T090342+0900-f6-5ee094",
+      "passed": 64,
+      "failures": 0,
+      "cleanup": {
+        "root": "/tmp/boat-pg-f6-f6544b84a4b1",
+        "stopped": true,
+        "removed": true
+      }
+    },
+    {
+      "directory": "/home/miyazaki/boatrace-dashboard-validation/20261204T090719+0900-f6-12ca37",
+      "passed": 64,
+      "failures": 0,
+      "cleanup": {
+        "root": "/tmp/boat-pg-f6-73ff103e1d78",
+        "stopped": true,
+        "removed": true
+      }
+    }
+  ],
+  "production_code_changes": 0,
+  "service_observation": "No existing service commands. Journal shows stop/start during WSL lifecycle; uninterrupted running NOT guaranteed. Configuration mtimes predate task.",
+  "not_tested": [
+    "production schema/types/constraints",
+    "production SSH/HBA/role permissions",
+    "real database/schema/application migration",
+    "product live CLI guard removal",
+    "physical power/storage failure",
+    "historically different release versions",
+    "real browser/device rendering",
+    "real operating load",
+    "systemd/Windows automation"
+  ],
+  "final_review": {
+    "new_files_scanned": 9,
+    "secret_candidates": [],
+    "actual_secrets": 0,
+    "artifacts_in_git": false,
+    "new_file_diff_check": "PASS",
+    "index_count": 0,
+    "tracked_diff_count": 0,
+    "guard": "active",
+    "temporary_roots": [],
+    "dedicated_socket": false,
+    "artificial_processes": [],
+    "evidence_modes": "0700 directories / 0600 files"
+  }
+}
