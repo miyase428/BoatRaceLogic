@@ -49,6 +49,8 @@ class PermitFixture(unittest.TestCase):
 
 class PermitValidation(PermitFixture):
     def test_valid_dry(self):self.assertEqual(self.validate()[1]['mode'],'dry-run')
+    def test_owned_legacy755_allowed(self):self.legacy.chmod(0o755);self.assertEqual(self.validate()[1]['mode'],'dry-run')
+    def test_writable_legacy_rejected(self):self.legacy.chmod(0o777);self.assertRaises(ValueError,self.validate)
     def test_missing(self):self.path.unlink();self.assertRaises(ValueError,self.validate)
     def test_corrupt(self):self.path.write_text('{');self.assertRaises(ValueError,self.validate)
     def test_expired(self):self.permit['expires_at']=int(time.time())-1;self.reject()

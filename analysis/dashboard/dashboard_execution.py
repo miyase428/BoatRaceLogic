@@ -70,7 +70,10 @@ def validate_permit(path,*,now=None,code_root=None):
     if identities(cfg)!=p['identity']:raise ValueError('Connection identity mismatch')
     exact(p['legacy'],('root','files','exclusive_manual_boundary'))
     if p['legacy']['exclusive_manual_boundary'] is not True or set(p['legacy']['files'])!=set(LEGACY_ENTRIES):raise ValueError('Legacy launch boundary not acknowledged')
-    legacy=Path(p['legacy']['root']);private_directory(legacy)
+    legacy=Path(p['legacy']['root'])
+    with _chain(legacy/'anchor') as (_,fd,names):
+        st=os.fstat(fd);_check_chain(names)
+        if st.st_uid!=os.getuid() or not stat.S_ISDIR(st.st_mode) or st.st_mode&0o022:raise ValueError('Unsafe legacy root')
     for name,h in p['legacy']['files'].items():
         if digest(secure_read(legacy/'analysis'/name))!=h:raise ValueError('Legacy entry changed')
     if p['mode']=='dry-run':

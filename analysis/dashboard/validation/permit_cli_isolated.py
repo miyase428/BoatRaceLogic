@@ -85,7 +85,7 @@ def main():
   for rel,data in blobs.items():
    p=release/'source'/rel;p.parent.mkdir(parents=True,exist_ok=True,mode=0o700);p.write_bytes(data);p.chmod(0o644);entries[rel]={'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'mode':0o644}
   manifest={'commit':a.source_commit,'tree':subprocess.check_output(['git','rev-parse',a.source_commit+'^{tree}'],cwd=REPO,text=True).strip(),'product_files':entries};mf=release/'metadata/product-manifest.json';mf.write_text(json.dumps(manifest));mf.chmod(0o600)
-  legacy=root/'legacy';(legacy/'analysis').mkdir(mode=0o700);old=legacy/'output/sync-trial';old.mkdir(parents=True,mode=0o700);(old/'daily-state').mkdir(mode=0o700)
+  legacy=root/'legacy';legacy.chmod(0o755);(legacy/'analysis').mkdir(mode=0o700);old=legacy/'output/sync-trial';old.mkdir(parents=True,mode=0o700);(old/'daily-state').mkdir(mode=0o700)
   names=('dashboard_daily_sync.py','dashboard_sync_range.py','dashboard_sync.php','dashboard_sync_20261128.php','test_dashboard_pg_rollback.php')
   for name in names:(legacy/'analysis'/name).write_text('# inert legacy fixture')
   for name in ('dashboard-sync.lock','dashboard-sync-range.lock','daily-state/daily.lock'):(old/name).touch(mode=0o600)

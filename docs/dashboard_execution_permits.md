@@ -16,6 +16,9 @@ Apply additionally binds one snapshot hash, one manifest hash and three exact IN
 The file may be created only following explicit user approval for that mode. This task creates
 real dry-run permits only. An apply proposal is not an execution permit and is not accepted.
 
+The existing legacy code root may be0755, but must be caller-owned, symlink-free and not
+group/world writable. No legacy chmod is performed. Secrets/permits/new runtime remain0600/0700.
+
 All modes reject today/future dates, unsupported roles, hash/content/mode changes, expired or
 malformed approvals, and unresolved product/execution attempts. The supervisor consumes the ID
 with O_EXCL+fsync BEFORE SSH/DB activity. Reuse is denied even after a successful dry-run.
