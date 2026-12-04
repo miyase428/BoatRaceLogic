@@ -44,6 +44,30 @@ CREATE TABLE boat_race.race_payouts (
  trio_payout integer, exacta_combination text, exacta_payout integer,
  quinella_combination text, quinella_payout integer);
 """
+def verify_pinned_sources():
+    """Allow a descendant harness commit only while every original product dependency is exact."""
+    subprocess.run(["git", "merge-base", "--is-ancestor", BASE, "HEAD"], cwd=REPO, check=True, capture_output=True)
+    paths = ["analysis/dashboard", "analysis/dashboard_settings.py", "analysis/dashboard_files.py",
+             "config/place_map.php", "web/venue_data.php", "web/venue_data_dataset.php",
+             "web/assets/css/venue_data.css", "web/assets/js/venue_data.js"]
+    raw = subprocess.check_output(["git", "ls-tree", "-rz", BASE, "--", *paths], cwd=REPO)
+    checked = []
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        header, name = entry.split(b"\t", 1)
+        mode, kind, oid = header.split()
+        path = REPO / name.decode()
+        if kind != b"blob" or mode not in (b"100644", b"100755") or path.is_symlink() or not path.is_file():
+            raise RuntimeError("Pinned dependency type mismatch")
+        expected = subprocess.check_output(["git", "cat-file", "blob", oid.decode()], cwd=REPO)
+        if path.read_bytes() != expected or bool(path.stat().st_mode & 0o111) != (mode == b"100755"):
+            raise RuntimeError("Pinned product dependency changed: " + name.decode())
+        checked.append(name.decode())
+    if len(checked) != 43:
+        raise RuntimeError("Unexpected pinned dependency set")
+    return checked
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -134,8 +158,7 @@ def main():
     a = parser.parse_args()
     if not a.run_isolated:
         parser.error("Explicit --run-isolated required; not part of default test discovery")
-    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip() != BASE:
-        raise RuntimeError("Unexpected starting commit")
+    verify_pinned_sources()
     if os.getuid() == 0:
         raise RuntimeError("Run as the WSL user, never root")
     os.umask(0o077)

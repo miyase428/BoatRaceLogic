@@ -7,7 +7,9 @@ Run from Windows Codex through WSL2 as miyazaki:
 wsl.exe -d Ubuntu-24.04 -- python3 -B /home/miyazaki/src/BoatRaceLogic/analysis/dashboard/validation/pg_isolated_rehearsal.py --run-isolated
 ```
 
-The driver requires the reviewed HEAD d8f6ef2f3a6661aee7f1cce39d78ed298d27a2c3.
+The driver pins product dependencies to d8f6ef2f3a6661aee7f1cce39d78ed298d27a2c3.
+A descendant harness commit is allowed only after all 43 original dependency paths,
+contents and executable modes match that commit exactly; changes are rejected before initdb.
 It creates a fresh /tmp/boat-pg-f6-* cluster using existing PostgreSQL 17 binaries, port 25479,
 a private Unix socket, listen_addresses='', and artificial fixture-only roles/databases.
 PG environment defaults are removed. No SSH, tunnel, live database, live credentials,
