@@ -45,13 +45,25 @@ def identities(cfg):
             'source':{k:cfg['source'][k] for k in ('host','port','database','user')},
             'ssh':{k:cfg['ssh'][k] for k in ('host','user','remote_host','remote_port')}}
 
-def validate_permit(path,*,now=None,code_root=None):
-    pin=PinnedFile(path,private=True);p=unique(pin.read_bytes());now=int(time.time()) if now is None else now
-    exact(p,('format','approval_id','mode','date','not_before','expires_at','release','config','identity','legacy','snapshot','manifest','insert_counts'))
-    if p['format']!=FORMAT or not re.fullmatch('[a-f0-9]{32}',p['approval_id']) or p['mode'] not in ('dry-run','apply'):raise ValueError('Invalid approval')
-    if any(type(p[k]) is not int for k in ('not_before','expires_at')) or not p['not_before']<=now<p['expires_at'] or not 0<p['expires_at']-p['not_before']<=3600:raise ValueError('Expired or invalid approval')
-    day=date.fromisoformat(p['date']);today=datetime.fromtimestamp(now,ZoneInfo('Asia/Tokyo')).date()
-    if day.isoformat()!=p['date'] or day>=today:raise ValueError('Only a past single day is allowed')
+def guarded_roots(legacy,cfg,*,code_root=None):
+    roots=legacy.get('guarded_runtime_roots',[])
+    if not isinstance(roots,list) or len(roots)>4 or roots!=sorted(set(roots)):raise ValueError('Invalid guarded runtime roots')
+    from dashboard_settings import _path
+    for raw in roots:
+        root=_path(raw);private_directory(root)
+        if root==Path(cfg['runtime_root']) or root==(CODE_ROOT if code_root is None else Path(code_root)):raise ValueError('Overlapping guarded root')
+        for name in ('state','locks'):private_directory(root/name)
+        registry=unique(secure_read(root/'locks/.lock-identities.json',private=True))
+        if set(registry)!={'daily','range','single'}:raise ValueError('Guarded root locks must already be registered')
+    return [Path(x) for x in roots]
+
+
+def assert_all_clear(paths,roots,allowed_policy_attempt=None):
+    assert_execution_clear(paths,allowed_policy_attempt=allowed_policy_attempt)
+    for root in roots:assert_execution_clear({'state':root/'state'})
+
+
+def validate_binding(p,*,code_root=None):
     exact(p['release'],('root','commit','tree','manifest_sha256'));exact(p['config'],('path','sha256'))
     root=Path(p['release']['root']);private_directory(root)
     if root/'source'!=(CODE_ROOT if code_root is None else Path(code_root)):raise ValueError('Wrong release executable')
@@ -68,7 +80,8 @@ def validate_permit(path,*,now=None,code_root=None):
     if cfgpin.digest!=p['config']['sha256']:raise ValueError('Config mismatch')
     cfg,paths,_=configure(p['config']['path'],expected_digest=cfgpin.digest);assert_live_profile(cfg)
     if identities(cfg)!=p['identity']:raise ValueError('Connection identity mismatch')
-    exact(p['legacy'],('root','files','exclusive_manual_boundary'))
+    exact(p['legacy'],('root','files','exclusive_manual_boundary')+ (('guarded_runtime_roots',) if 'guarded_runtime_roots' in p['legacy'] else ()))
+    guarded_roots(p['legacy'],cfg,code_root=code_root)
     if p['legacy']['exclusive_manual_boundary'] is not True or set(p['legacy']['files'])!=set(LEGACY_ENTRIES):raise ValueError('Legacy launch boundary not acknowledged')
     legacy=Path(p['legacy']['root'])
     with _chain(legacy/'anchor') as (_,fd,names):
@@ -76,6 +89,17 @@ def validate_permit(path,*,now=None,code_root=None):
         if st.st_uid!=os.getuid() or not stat.S_ISDIR(st.st_mode) or st.st_mode&0o022:raise ValueError('Unsafe legacy root')
     for name,h in p['legacy']['files'].items():
         if digest(secure_read(legacy/'analysis'/name))!=h:raise ValueError('Legacy entry changed')
+    return cfg,paths
+
+
+def validate_permit(path,*,now=None,code_root=None):
+    pin=PinnedFile(path,private=True);p=unique(pin.read_bytes());now=int(time.time()) if now is None else now
+    exact(p,('format','approval_id','mode','date','not_before','expires_at','release','config','identity','legacy','snapshot','manifest','insert_counts')+ (('policy_authority',) if 'policy_authority' in p else ()))
+    if p['format']!=FORMAT or not re.fullmatch('[a-f0-9]{32}',p['approval_id']) or p['mode'] not in ('dry-run','apply'):raise ValueError('Invalid approval')
+    if any(type(p[k]) is not int for k in ('not_before','expires_at')) or not p['not_before']<=now<p['expires_at'] or not 0<p['expires_at']-p['not_before']<=3600:raise ValueError('Expired or invalid approval')
+    day=date.fromisoformat(p['date']);today=datetime.fromtimestamp(now,ZoneInfo('Asia/Tokyo')).date()
+    if day.isoformat()!=p['date'] or day>=today:raise ValueError('Only a past single day is allowed')
+    cfg,paths=validate_binding(p,code_root=code_root)
     if p['mode']=='dry-run':
         if any(p[k] is not None for k in ('snapshot','manifest','insert_counts')):raise ValueError('Dry-run cannot authorize apply')
     else:
@@ -94,6 +118,9 @@ def validate_permit(path,*,now=None,code_root=None):
         for t in TABLES:
             counts=snap['counts'][t]
             if counts['changed'] or counts['destination_only'] or counts['insert']!=p['insert_counts'][t]:raise ValueError('Conflicting snapshot')
+    if 'policy_authority' in p:
+        from dashboard_daily_policy import verify_authority
+        verify_authority(p,now=now,code_root=code_root)
     return pin,p,cfg,paths
 
 
@@ -113,7 +140,7 @@ def verify_fresh(permit,result):
     if fresh.digest!=permit['snapshot']['sha256'] or {t:result['counts'][t]['insert'] for t in TABLES}!=permit['insert_counts']:raise RuntimeError('Source/target changed after approval')
 
 
-def assert_execution_clear(paths):
+def assert_execution_clear(paths,allowed_policy_attempt=None):
     assert_clear(paths)
     for path in paths['state'].glob('execution-attempt-*.json'):
         started=unique(secure_read(path,private=True));rid=started['approval_id'];done=paths['state']/('execution-receipt-'+rid+'.json')
@@ -121,10 +148,25 @@ def assert_execution_clear(paths):
         receipt=unique(secure_read(done,private=True))
         if receipt.get('approval_id')!=rid or receipt.get('permit_sha256')!=started['permit_sha256'] or receipt.get('status') not in ('dry_run_pass','sync_success'):raise RuntimeError('Invalid execution receipt')
     if list(paths['state'].glob('execution-session-*.json')):raise RuntimeError('Stale active session requires review')
+    ledger=paths['state']/'policy-ledger'
+    if ledger.exists():
+        private_directory(ledger)
+        for attempt in ledger.glob('policy-attempt-*.json'):
+            receipt=ledger/attempt.name.replace('policy-attempt-','policy-receipt-',1)
+            if attempt==allowed_policy_attempt and not receipt.exists():
+                identity=(ledger.stat().st_dev,ledger.stat().st_ino)
+                if not any((os.fstat(fd).st_dev,os.fstat(fd).st_ino)==identity for fd in held_lock_fds):raise RuntimeError('Policy parent lock is not held')
+                continue
+            if not receipt.is_file():raise RuntimeError('Unresolved policy run; no automatic retry')
+            started=unique(secure_read(attempt,private=True));done=unique(secure_read(receipt,private=True))
+            if any(started.get(k)!=done.get(k) for k in ('policy_id','policy_sha256','completion_sha256','mode')) or done.get('status') not in ('audit_pass','reconciled'):raise RuntimeError('Invalid policy completion')
+        for receipt in ledger.glob('policy-receipt-*.json'):
+            if not (ledger/receipt.name.replace('policy-receipt-','policy-attempt-',1)).is_file():raise RuntimeError('Orphan policy receipt')
+
 
 
 @contextlib.contextmanager
-def fence(legacy,paths):
+def fence(legacy,paths,guarded=()):
     with contextlib.ExitStack() as stack:
         old=Path(legacy)/'output/sync-trial';records=[]
         # Existing old order is daily -> range -> single. Never create/chmod legacy files.
@@ -138,6 +180,13 @@ def fence(legacy,paths):
             records.append((path,fd,(before.st_dev,before.st_ino),parents))
         newchecks=[stack.enter_context(entry_lock(paths['locks'],kind)) for kind in ('daily','range','single')]
         newids=unique(secure_read(paths['locks']/'.lock-identities.json',private=True))
+        extra_ids=[]
+        for root in guarded:
+            lockdir=Path(root)/'locks'
+            registered=unique(secure_read(lockdir/'.lock-identities.json',private=True))
+            if set(registered)!={'daily','range','single'}:raise ValueError('Missing prior lock registration')
+            for kind in ('daily','range','single'):newchecks.append(stack.enter_context(entry_lock(lockdir,kind)))
+            extra_ids.append((lockdir,registered))
         def check():
             for path,fd,identity,parents in records:
                 _check_chain(parents)
@@ -145,9 +194,13 @@ def fence(legacy,paths):
                 if (a.st_dev,a.st_ino)!=identity or (b.st_dev,b.st_ino)!=identity or not stat.S_ISREG(b.st_mode):raise RuntimeError('Legacy lock replaced')
             for fn in newchecks:fn()
             if unique(secure_read(paths['locks']/'.lock-identities.json',private=True))!=newids:raise RuntimeError('New lock registry changed')
+            for lockdir,ids in extra_ids:
+                if unique(secure_read(lockdir/'.lock-identities.json',private=True))!=ids:raise RuntimeError('Prior lock registry changed')
         check()
         locks=[{'path':str(path),'dev':identity[0],'ino':identity[1]} for path,fd,identity,parents in records]
         locks += [{'path':str(paths['locks']/kind),'dev':identity[0],'ino':identity[1]} for kind,identity in newids.items()]
+        for lockdir,ids in extra_ids:
+            locks += [{'path':str(lockdir/k),'dev':v[0],'ino':v[1]} for k,v in ids.items()]
         yield check,locks
 
 
@@ -168,12 +221,12 @@ def pid_start(pid):
 
 
 def execute(permit_path):
-    pin,p,cfg,paths=validate_permit(permit_path);assert_execution_clear(paths)
+    pin,p,cfg,paths=validate_permit(permit_path);roots=guarded_roots(p['legacy'],cfg);allowed=Path(p['policy_authority']['run_attempt']['path']) if 'policy_authority' in p else None;assert_all_clear(paths,roots,allowed)
     # Observation checks state only; locks below supply continuous exclusion for cooperating writers.
     observed=observe(p['legacy']['root'],cfg['runtime_root'])
     if observed['issues']:raise RuntimeError('Legacy/new transition blocked')
-    with fence(p['legacy']['root'],paths) as (lockcheck,locks):
-        assert_execution_clear(paths);assert_legacy_clear(p['legacy']['root'])
+    with fence(p['legacy']['root'],paths,roots) as (lockcheck,locks):
+        assert_all_clear(paths,roots,allowed);assert_legacy_clear(p['legacy']['root'])
         aid=p['approval_id'];attempt=paths['state']/('execution-attempt-'+aid+'.json')
         if attempt.exists() or (paths['state']/('execution-receipt-'+aid+'.json')).exists():raise RuntimeError('Approval already used')
         # O_EXCL claim is durable BEFORE any SSH/DB action. Never clear on failure.

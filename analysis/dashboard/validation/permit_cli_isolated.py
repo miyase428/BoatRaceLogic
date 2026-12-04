@@ -16,6 +16,9 @@ import socket
 import subprocess
 import sys
 import time
+import threading
+import select
+import struct
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -48,13 +51,55 @@ while True:
  client,_=listener.accept();threading.Thread(target=relay,args=(client,),daemon=True).start()
 """
 
+class CommitLossRelay:
+ def __init__(self,root):self.root=root;self.directory=root/'target-proxy';self.stop=threading.Event();self.workers=[];self.sockets=[];self.connections=0;self.dropped=False
+ def __enter__(self):
+  self.directory.mkdir(mode=0o700);self.path=self.directory/'.s.PGSQL.25489';self.listener=socket.socket(socket.AF_UNIX);self.listener.bind(str(self.path));self.listener.listen(10);self.listener.settimeout(.1);self.thread=threading.Thread(target=self.accept,daemon=True);self.thread.start();return self
+ def accept(self):
+  while not self.stop.is_set():
+   try:client,_=self.listener.accept()
+   except socket.timeout:continue
+   except OSError:break
+   self.connections+=1;t=threading.Thread(target=self.relay,args=(client,),daemon=True);self.workers.append(t);t.start()
+ def relay(self,client):
+  upstream=socket.socket(socket.AF_UNIX);upstream.connect(str(self.root/'socket/.s.PGSQL.25489'));self.sockets.extend([client,upstream]);buf=b''
+  try:
+   while not self.stop.is_set():
+    ready,_,_=select.select([client,upstream],[],[],.1)
+    for stream in ready:
+     data=stream.recv(65536)
+     if not data:return
+     if stream is client:upstream.sendall(data);continue
+     buf+=data
+     while len(buf)>=5:
+      size=struct.unpack('!I',buf[1:5])[0]
+      if not 4<=size<=16777216:raise RuntimeError('Invalid pgwire frame')
+      if len(buf)<size+1:break
+      frame,buf=buf[:size+1],buf[size+1:]
+      if frame[:1]==b'C' and frame[5:]==b'COMMIT\0':self.dropped=True;return
+      client.sendall(frame)
+  except (OSError,ValueError):pass
+  finally:
+   for conn in (client,upstream):
+    with contextlib.suppress(OSError):conn.shutdown(socket.SHUT_RDWR)
+    conn.close()
+ def __exit__(self,*exc):
+  self.stop.set();self.listener.close()
+  for conn in self.sockets:
+   with contextlib.suppress(OSError):conn.shutdown(socket.SHUT_RDWR)
+  self.thread.join(2)
+  for worker in self.workers:worker.join(2)
+  if self.thread.is_alive() or any(x.is_alive() for x in self.workers):raise RuntimeError('pgwire relay not reaped')
+  self.path.unlink(missing_ok=True)
+
+
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--run-isolated',action='store_true');parser.add_argument('--source-commit',required=True);a=parser.parse_args()
  if not a.run_isolated or not re.fullmatch('[a-f0-9]{40}',a.source_commit) or os.getuid()==0:parser.error('Explicit non-root fixture run required')
  subprocess.run(['git','merge-base','--is-ancestor',a.source_commit,'HEAD'],cwd=REPO,check=True)
  tracked=subprocess.check_output(['git','ls-tree','-r','--name-only',a.source_commit,'--','analysis/dashboard'],cwd=REPO,text=True).splitlines()
  product=sorted([p for p in tracked if not any(x in Path(p).parts for x in ('tests','validation')) and Path(p).suffix in ('.php','.py')]+['analysis/dashboard_files.py','analysis/dashboard_settings.py','config/place_map.php','web/venue_data.php','web/venue_data_dataset.php','web/assets/css/venue_data.css','web/assets/js/venue_data.js'])
- if len(product)!=27:raise RuntimeError('Unexpected product inventory')
+ if len(product)!=28:raise RuntimeError('Unexpected product inventory')
  blobs={}
  for rel in product:
   blob=subprocess.check_output(['git','show',a.source_commit+':'+rel],cwd=REPO)
@@ -110,8 +155,47 @@ def main():
   cfg,cp,runtime=setup('normal');dry,rc=run(permit(cfg,cp));result=dry['result'];record('full_product_cli_dry_readonly',rc==0 and [result['counts'][t]['insert'] for t in ('race_master','race_result_detail','race_payouts')]==[1,2,1],ssh='local fixture proxy only')
   pp=permit(cfg,cp,'apply',result);done,rc=run(pp);record('full_product_cli_apply_private_fixture',rc==0 and done['status']=='sync_success' and sql('SELECT count(*) FROM boat_race.race_result_detail;','boatrace_analysis').strip()=='2')
   _,rc=run(pp,False);record('full_cli_consumed_apply_rejected',rc!=0)
+  normal_product_receipt=root/'runtime-normal/state'/('receipt-'+done['result']['attempt_id']+'.json')
   for case,db,mutation,undo in [('source-change','devdb',"UPDATE boat_race.race_master SET stadium_name='changed';","UPDATE boat_race.race_master SET stadium_name='人工';"),('target-change','boatrace_analysis',"UPDATE boat_race.race_master SET stadium_name='changed';","UPDATE boat_race.race_master SET stadium_name='人工';")]:
    cfg,cp,runtime=setup(case);dry,_=run(permit(cfg,cp));pp=permit(cfg,cp,'apply',dry['result']);sql(mutation,db);_,rc=run(pp,False);record('full_cli_'+case+'_stops',rc!=0 and not list((runtime/'state').glob('receipt-*.json')));sql(undo,db)
+  # Approved-policy path on artificial data; no real policy/key is provisioned.
+  cfg,cp,policy_runtime=setup('policy');cfg['runtime_root']=str(policy_runtime);cp.write_text(json.dumps(cfg));cp.chmod(0o600)
+  signing=root/'auth/acquisition-fixture';cmd(['ssh-keygen','-q','-t','ed25519','-N','','-f',str(signing)])
+  allowed=root/'auth/allowed_signers';allowed.write_text('fixture-producer '+Path(str(signing)+'.pub').read_text());allowed.chmod(0o600)
+  now=int(time.time());today=datetime.now(ZoneInfo('Asia/Tokyo')).date();from datetime import timedelta
+  eventpath=root/'completion.json';signature=Path(str(eventpath)+'.sig')
+  event={'format':'dashboard-acquisition-completion/v1','event_id':'c'*32,'producer':'pi815','source_host':'fixture.invalid','database':'devdb','run_day':str(today),'finished_at':now,'covers_through':str(today-timedelta(days=1)),'status':'success','exit_code':0,'tables':{t:'success' for t in ('race_master','race_result_detail','race_payouts')}}
+  def sign_event():
+   eventpath.write_text(json.dumps(event));eventpath.chmod(0o600);signature.unlink(missing_ok=True);cmd(['ssh-keygen','-Y','sign','-f',str(signing),'-n','dashboard-acquisition',str(eventpath)]);signature.chmod(0o600)
+  sign_event();binding=json.loads(permit(cfg,cp).read_text());binding['legacy']['guarded_runtime_roots']=[str(root/'runtime-normal')]
+  policy={k:binding[k] for k in ('release','config','identity','legacy')};policy.update(format='dashboard-continuous-policy/v1',policy_id='b'*32,not_before=now-5,expires_at=now+1800,actions=['audit','insert'],window={'audit_from':'2020-01-01','insert_from':'2020-01-01','through':'2020-01-01','bootstrap_through':'2020-01-01','lookback_days':30,'max_catchup_days':7,'max_scan_days':31,'max_insert_days':7,'max_rows_per_day':500,'max_rows_per_run':1000,'min_interval_seconds':.1,'completion_max_age_seconds':21600},bootstrap={'path':str(normal_product_receipt),'sha256':hashlib.sha256(normal_product_receipt.read_bytes()).hexdigest()},signer={'allowed_signers':str(allowed),'sha256':hashlib.sha256(allowed.read_bytes()).hexdigest(),'identity':'fixture-producer','namespace':'dashboard-acquisition','producer':'pi815','source_host':'fixture.invalid'})
+  policypath=root/'approved-fixture-policy.json';policypath.write_text(json.dumps(policy));policypath.chmod(0o600)
+  sql("INSERT INTO boat_race.race_result_detail(race_code,lane_number,rank,entry_course) VALUES('20200101KRY01',3,'3',3);",'devdb')
+  policy_sequence=0
+  def run_policy(mode,ok=True):
+   nonlocal policy_sequence
+   policy_sequence+=1
+   args=[sys.executable,'-B',str(release/'source/analysis/dashboard/dashboard_daily_policy.py'),'--policy',str(policypath),'--completion',str(eventpath),'--signature',str(signature),mode];out=subprocess.run(args,env=env,capture_output=True,text=True,timeout=60)
+   (audit/('policy-'+str(policy_sequence)+'-'+mode.strip('-')+'-'+event['event_id']+'.json')).write_text(json.dumps({'exit':out.returncode,'stdout':out.stdout,'stderr':out.stderr}))
+   if ok and out.returncode:raise RuntimeError('Policy CLI stopped: '+out.stderr[-1200:])
+   return json.loads(out.stdout) if out.returncode==0 else None,out.returncode
+  audit_result,_=run_policy('--dry-run');record('policy_cli_signed_audit_9lock_readonly',audit_result['status']=='audit_pass' and sql('SELECT count(*) FROM boat_race.race_result_detail;','boatrace_analysis').strip()=='2')
+  applied_policy,_=run_policy('--apply');record('policy_cli_late_detail_insert_private_fixture',applied_policy['status']=='reconciled' and sum(d['inserted'] for d in applied_policy['days'])==1 and sql('SELECT count(*) FROM boat_race.race_result_detail;','boatrace_analysis').strip()=='3')
+  duplicate,_=run_policy('--apply');record('policy_cli_duplicate_completion_ignored',duplicate['status']=='duplicate_ignored')
+  event.update(event_id='e'*32);sign_event();equal,_=run_policy('--apply');record('policy_cli_next_event_rechecks_equal_after_commit',equal['status']=='reconciled' and equal['analysis_ready'] is True and sum(d['inserted'] for d in equal['days'])==0)
+  event.update(event_id='d'*32,status='failed',exit_code=1);sign_event();_,rc=run_policy('--apply',False);record('policy_cli_failed_acquisition_no_sync',rc!=0 and sql('SELECT count(*) FROM boat_race.race_result_detail;','boatrace_analysis').strip()=='3')
+  # Through the real permit entry, hide the actual server COMMIT acknowledgement.
+  sql('TRUNCATE boat_race.race_result_detail,boat_race.race_payouts,boat_race.race_master;','boatrace_analysis')
+  with CommitLossRelay(root) as relay:
+   cfg,cp,lost_runtime=setup('commit-loss');cfg['analysis']['socket_dir']=str(relay.directory);cp.write_text(json.dumps(cfg));cp.chmod(0o600)
+   dry,_=run(permit(cfg,cp));pp=permit(cfg,cp,'apply',dry['result']);_,rc=run(pp,False)
+   def table_values(db):
+    return ''.join(sql('SELECT row_to_json(t)::text FROM (SELECT * FROM boat_race.'+t+' ORDER BY race_code'+(',lane_number' if t=='race_result_detail' else '')+')t;',db) for t in ('race_master','race_result_detail','race_payouts'))
+   committed=table_values('devdb')==table_values('boatrace_analysis');pending=list((lost_runtime/'state').glob('attempt-*'));no_receipt=not list((lost_runtime/'state').glob('receipt-*'))
+   record('permit_entry_real_commit_reply_loss_pending',rc!=0 and relay.dropped and committed and bool(pending) and no_receipt,committed_independently_confirmed=committed,simulated_adapter=False)
+   before=relay.connections;_,rc=run(pp,False);record('permit_entry_unknown_commit_retry_no_connection',rc!=0 and relay.connections==before)
+  shutil.copytree(lost_runtime,audit/'commit-loss-artificial-state')
+  shutil.copytree(policy_runtime,audit/'policy-artificial-state')
   shutil.copytree(root/'runtime-normal',audit/'artificial-runtime')
   record('real_database_connections','fixture.invalid' in proxy.read_text(),scope='ALL data/DDL/DML confined to newly initialized cluster; no live SSH/DB/auth')
  except Exception as exc:
