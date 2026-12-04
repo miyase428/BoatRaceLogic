@@ -11,6 +11,21 @@ try {
   $rejected=0;foreach(['boatrace_analysis','devdb','unapproved_database'] as $name)try{fixtureConnect($m,$name);}catch(Throwable $e){$rejected++;}
   if($rejected!==3)throw new RuntimeException('Guard failed');echo json_encode(['rejected_before_connect'=>$rejected]);exit;
  }
+ if($action==='identity'){
+  $db=fixtureConnect($m,'fixture_target_f6','fixture_writer');
+  $cfg=['analysis'=>['socket_dir'=>$m['root'].'/socket','database'=>'fixture_target_f6','user'=>'fixture_writer']];
+  $db->exec('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+  $normal=dashboardAssertAnalysisIdentity($db,$cfg,true);$rejected=[];
+  foreach(['database'=>'fixture_source_f6','user'=>'fixture_reader','socket_dir'=>'localhost'] as $key=>$value){
+   $bad=$cfg;$bad['analysis'][$key]=$value;$reject=false;
+   try{dashboardAssertAnalysisIdentity($db,$bad,true);}catch(Throwable $e){$reject=true;}
+   $rejected[$key]=$reject;
+  }
+  $db->rollBack();$db->exec('BEGIN READ WRITE');$reject=false;
+  try{dashboardAssertAnalysisIdentity($db,$cfg,true);}catch(Throwable $e){$reject=true;}
+  $rejected['read_only']=$reject;dashboardAssertAnalysisIdentity($db,$cfg,false);$db->rollBack();
+  echo json_encode(['normal'=>$normal,'rejected'=>$rejected,'writes'=>0]);exit;
+ }
  $source=$measure('connect_source_ms',fn()=>fixtureConnect($m,'fixture_source_f6','fixture_reader'));
  $source->exec("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY");
  $source->exec("SET LOCAL statement_timeout='5s'; SET LOCAL max_parallel_workers_per_gather=0");
@@ -28,6 +43,7 @@ try {
  $source->rollBack();
  $dest=$measure('connect_target_ms',fn()=>fixtureConnect($m,'fixture_target_f6','fixture_writer'));
  $dest->exec('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+ dashboardAssertAnalysisIdentity($dest,['analysis'=>['socket_dir'=>$m['root'].'/socket','database'=>'fixture_target_f6','user'=>'fixture_writer']],true);
  $existing=readLocal($dest,$day,$columns);$dest->rollBack();
  [$counts,$adds]=$measure('diff_ms',fn()=>buildPlan($rows,$existing,$day,$columns));
  $under=array_fill_keys(array_column($rows['race_master'],'race_code'),0);
@@ -53,7 +69,7 @@ try {
     audit($event,$fields);
    },
    'connect'=>function()use($m,$scenario,&$connected){$connected++;return fixtureConnect($m,'fixture_target_f6',$scenario==='permission_fail'?'fixture_denied':'fixture_writer',$scenario==='commit_response_lost');},
-   'begin'=>function($db){$db->exec("BEGIN ISOLATION LEVEL SERIALIZABLE READ WRITE");$db->exec("SET LOCAL statement_timeout='5s'; SET LOCAL lock_timeout='1s'");},
+   'begin'=>function($db)use($m,$scenario){$db->exec("BEGIN ISOLATION LEVEL SERIALIZABLE READ WRITE");$db->exec("SET LOCAL statement_timeout='5s'; SET LOCAL lock_timeout='1s'");dashboardAssertAnalysisIdentity($db,['analysis'=>['socket_dir'=>$m['root'].'/socket','database'=>'fixture_target_f6','user'=>$scenario==='permission_fail'?'fixture_denied':'fixture_writer']],false);},
    'preflight'=>function($db)use($rows,$columns,$day,$counts,$snapPath,$hash,$scenario,$m){
     [$now,$unused]=buildPlan($rows,readLocal($db,$day,$columns),$day,$columns);
     if($now!==$counts||!hash_equals($hash,hash('sha256',dashboardStableRead($snapPath,true))))fail('Preflight mismatch');
@@ -75,9 +91,10 @@ try {
      }
     }));
    },
-   'verify'=>function($db,$post)use($rows,$day,$columns,$scenario,$measure){
-    $measure($post?'postverify_ms':'preverify_ms',function()use($db,$post,$rows,$day,$columns,$scenario){
+   'verify'=>function($db,$post)use($rows,$day,$columns,$scenario,$measure,$m){
+    $measure($post?'postverify_ms':'preverify_ms',function()use($db,$post,$rows,$day,$columns,$scenario,$m){
      if($post)$db->exec('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+     dashboardAssertAnalysisIdentity($db,['analysis'=>['socket_dir'=>$m['root'].'/socket','database'=>'fixture_target_f6','user'=>'fixture_writer']],$post);
      [$c,$unused]=buildPlan($rows,readLocal($db,$day,$columns),$day,$columns);
      foreach($c as $count)if($count['insert']||$count['changed']||$count['destination_only'])fail('Verification mismatch');
      if($post)$db->rollBack();

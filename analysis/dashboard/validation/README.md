@@ -7,8 +7,8 @@ Run from Windows Codex through WSL2 as miyazaki:
 wsl.exe -d Ubuntu-24.04 -- python3 -B /home/miyazaki/src/BoatRaceLogic/analysis/dashboard/validation/pg_isolated_rehearsal.py --run-isolated
 ```
 
-The driver pins product dependencies to d8f6ef2f3a6661aee7f1cce39d78ed298d27a2c3.
-A descendant harness commit is allowed only after all 43 original dependency paths,
+The driver pins product dependencies to 4a23e38f4833c66b2feff11b9905cde797c9939e.
+A descendant harness commit is allowed only after all 46 reviewed dependency paths,
 contents and executable modes match that commit exactly; changes are rejected before initdb.
 It creates a fresh /tmp/boat-pg-f6-* cluster using existing PostgreSQL 17 binaries, port 25479,
 a private Unix socket, listen_addresses='', and artificial fixture-only roles/databases.
@@ -34,7 +34,7 @@ constraint, collation or schema compatibility. Source writer activity is perform
 the fixture administrator to simulate concurrent commits/corrections/late details.
 The sync writer itself has only SELECT/INSERT on the fixture target tables.
 
-Release rehearsal exports 43 committed files through git archive at the pinned commit.
+Release rehearsal exports 46 committed dependency files through git archive at the pinned commit.
 Uncommitted harnesses are not represented as a fixed release. Two independent slots use
 the SAME pinned version; this proves switch/integrity/rollback mechanics, not compatibility
 between two historically different application releases.
@@ -49,3 +49,15 @@ than deleting it. Each successful run stops the server and removes its own /tmp 
 Inspect results.json, metrics.json and release-*-manifest.json. A failed run is retained as
 FAIL evidence; do not treat it as success. No automatic pending-state repair or retry exists.
 Neither the sample dump nor trial runtime belongs in Git.
+
+## Identity-safety baseline revision
+
+The reviewed source checkpoint is 4a23e38f4833c66b2feff11b9905cde797c9939e (tree aefe7708247ab24836d9183b61822d6f636062d0).
+The original 43 dependency files plus three new transition/identity fixture files are now 46.
+The semantic changes are the shared analysis identity check, its three PDO call sites,
+updated aggregation adapter, and identity/legacy-state regression fixtures. The 101 original
+cases and 19 new cases pass (120 total). Hashes are not substituted for these behavioral tests.
+The harness invokes the product identity helper on real isolated PostgreSQL connections and
+checks wrong expected database/user/socket/read-only mode; no live fault injection is used.
+Only the committed dependency set is exported; validation tooling is excluded from that set.
+The product guards remain active; the live-profile guard is never disabled in this harness.

@@ -45,8 +45,7 @@ try {
     if($id!==['db'=>$CFG['source']['database'],'usr'=>$CFG['source']['user'],'ro'=>'on']) throw new RuntimeException('Unexpected source identity');
     $local=new PDO(dashboardDsn($CFG,false),$CFG['analysis']['user'],null,$opts);
     $local->exec('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY'); $local->exec("SET LOCAL statement_timeout='".$CFG['timeouts']['statement_seconds']."s'");
-    $target=$local->query("SELECT current_database() db,inet_server_addr() addr,current_setting('transaction_read_only') ro")->fetch();
-    if($target['db']!==$CFG['analysis']['database'] || $target['addr']!==null || $target['ro']!=='on') throw new RuntimeException('Unexpected destination identity');
+    $target=dashboardAssertAnalysisIdentity($local,$CFG,true);
     $tables=['race_master','race_result_detail','race_payouts']; $keys=['race_master'=>['race_code'],'race_result_detail'=>['race_code','lane_number'],'race_payouts'=>['race_code']];
     $columns=[];
     foreach($tables as $t) {

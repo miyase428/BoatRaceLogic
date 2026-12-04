@@ -68,8 +68,7 @@ try {
   $db->exec('BEGIN ISOLATION LEVEL SERIALIZABLE READ WRITE');
   $db->exec("SET LOCAL statement_timeout='".$CFG['timeouts']['statement_seconds']."s'");
   $db->exec("SET LOCAL lock_timeout='".$CFG['timeouts']['lock_seconds']."s'");
-  $id=$db->query('SELECT current_database() db,inet_server_addr() addr')->fetch();
-  if($id['db']!==$CFG['analysis']['database']||$id['addr']!==null)fail('Invalid analysis identity');
+  dashboardAssertAnalysisIdentity($db,$CFG,false);
  },
  'preflight'=>function($db)use($snap,$day,$counts,$resolved,$hash){
   $actual=readLocal($db,$day,$snap['columns']);
@@ -77,8 +76,9 @@ try {
   if($current!==$counts||!hash_equals($hash,hash('sha256',dashboardStableRead($resolved,true))))fail('Preflight mismatch');
  },
  'insert'=>fn($db)=>insertPlanned($db,$adds,$snap['columns']),
- 'verify'=>function($db,$post)use($snap,$day){
+ 'verify'=>function($db,$post)use($snap,$day,$CFG){
   if($post)$db->exec('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+  dashboardAssertAnalysisIdentity($db,$CFG,$post);
   $final=readLocal($db,$day,$snap['columns']);
   [$check,$unused]=buildPlan($snap['tables'],$final,$day,$snap['columns']);
   foreach($check as $c)if($c['insert']||$c['changed']||$c['destination_only'])fail('Verification mismatch');

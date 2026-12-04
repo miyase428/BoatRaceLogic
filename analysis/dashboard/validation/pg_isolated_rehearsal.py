@@ -21,8 +21,8 @@ from zoneinfo import ZoneInfo
 REPO = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 PG = Path("/usr/lib/postgresql/17/bin")
-BASE = "d8f6ef2f3a6661aee7f1cce39d78ed298d27a2c3"
-TREE = "51f3766e168d74fb974ae8602f6c9b2986c16dad"
+BASE = "4a23e38f4833c66b2feff11b9905cde797c9939e"
+TREE = "aefe7708247ab24836d9183b61822d6f636062d0"
 PORT = 25479
 TABLES = ("race_master", "race_result_detail", "race_payouts")
 CODES = "KRY TDA EDG HWJ TMG HMN GMG TKN TSU MKN BWK SME AMG NRT MRG KJM MYJ TKY SMS WKM ASY FKO KRT".split()
@@ -45,7 +45,7 @@ CREATE TABLE boat_race.race_payouts (
  quinella_combination text, quinella_payout integer);
 """
 def verify_pinned_sources():
-    """Allow a descendant harness commit only while every original product dependency is exact."""
+    """Pin reviewed identity-safety source commit, including regression fixtures, before initdb."""
     subprocess.run(["git", "merge-base", "--is-ancestor", BASE, "HEAD"], cwd=REPO, check=True, capture_output=True)
     paths = ["analysis/dashboard", "analysis/dashboard_settings.py", "analysis/dashboard_files.py",
              "config/place_map.php", "web/venue_data.php", "web/venue_data_dataset.php",
@@ -57,6 +57,8 @@ def verify_pinned_sources():
             continue
         header, name = entry.split(b"\t", 1)
         mode, kind, oid = header.split()
+        if name.decode().startswith("analysis/dashboard/validation/"):
+            continue
         path = REPO / name.decode()
         if kind != b"blob" or mode not in (b"100644", b"100755") or path.is_symlink() or not path.is_file():
             raise RuntimeError("Pinned dependency type mismatch")
@@ -64,7 +66,7 @@ def verify_pinned_sources():
         if path.read_bytes() != expected or bool(path.stat().st_mode & 0o111) != (mode == b"100755"):
             raise RuntimeError("Pinned product dependency changed: " + name.decode())
         checked.append(name.decode())
-    if len(checked) != 43:
+    if len(checked) != 46:
         raise RuntimeError("Unexpected pinned dependency set")
     return checked
 
@@ -158,7 +160,7 @@ def main():
     a = parser.parse_args()
     if not a.run_isolated:
         parser.error("Explicit --run-isolated required; not part of default test discovery")
-    verify_pinned_sources()
+    checked_sources = verify_pinned_sources()
     if os.getuid() == 0:
         raise RuntimeError("Run as the WSL user, never root")
     os.umask(0o077)
@@ -267,6 +269,8 @@ def main():
         record("fixture_schema_and_seed", True, canonical_columns="contract-derived", production_ddl_compatibility="NOT_TESTED",
                source_counts=[115, 483, 115], source_days=3, includes_null=True, partial_and_zero_details=True)
         record("live_database_names_rejected_before_connect", php("guard")["rejected_before_connect"] == 3)
+        identity_probe = php("identity")
+        record("product_analysis_identity_real_postgresql", identity_probe["normal"]["usr"] == "fixture_writer" and all(identity_probe["rejected"].values()) and identity_probe["writes"] == 0, details=identity_probe)
         def conflict_stops(case):
             p = subprocess.run(["php", "-n", "-d", "extension=pdo", "-d", "extension=pdo_pgsql",
                                 "-d", "extension=posix", str(HERE / "pg_sync_fixture.php")],
@@ -463,7 +467,7 @@ def main():
         release_paths = ["analysis/dashboard", "analysis/dashboard_settings.py", "analysis/dashboard_files.py",
                          "config/place_map.php", "web/venue_data.php", "web/venue_data_dataset.php",
                          "web/assets/css/venue_data.css", "web/assets/js/venue_data.js"]
-        archive = command(["git", "archive", "--format=tar", BASE, *release_paths], cwd=REPO).stdout
+        archive = command(["git", "archive", "--format=tar", BASE, *checked_sources], cwd=REPO).stdout
         manifests = {}
         for version in ("previous", "candidate"):
             dest = root / "releases" / version
@@ -485,7 +489,7 @@ def main():
                        for p in dest.rglob("*") if p.is_file()}
             manifests[version] = {"commit": BASE, "tree": TREE, "files": entries, "settings_schema": 1,
                                   "state_contract": "durable-attempt-receipt/v1", "requirements": "PHP8.3 PDO_PGSQL/posix; Python3.12 Linux pidfd; Node test-only",
-                                  "test_result": "101 previous isolated cases plus explicit F6 disposable tests",
+                                  "test_result": "120 isolated cases (original101 preserved) plus explicit F6 disposable tests",
                                   "kind": "committed-source-rehearsal-only"}
         expected = manifests["previous"]["files"]
         def validate_release(path, manifest):
