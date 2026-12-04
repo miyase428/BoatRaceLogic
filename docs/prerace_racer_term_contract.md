@@ -57,7 +57,7 @@ Evidence and archive references are single basenames under an explicit local ass
 path escapes, hash/size mismatches, duplicate JSON/PK keys, missing columns, NULL violations and
 non-lossless values are rejected. Numeric database decimals must be lossless strings, not JSON
 floating-point numbers. Every supplied column participates in the row hash; fixtures intentionally
-use a small artificial schema rather than claiming all187 real columns have been transferred.
+use a small artificial schema rather than claiming all144 real columns have been transferred.
 The comparison bundle is capped at16MiB, each opaque archive64MiB, each dataset20000 rows.
 
 A date-only publication record cannot prove intraday availability on that day. It is usable after
