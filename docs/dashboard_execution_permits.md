@@ -33,7 +33,7 @@ deadlock against their supervisor. Other new writer entrypoints still deny autho
 
 Legacy dashboard_sync_20261128.php does not use locks: it is fixed to 2026-11-28 and rejects any
 existing target data before INSERT. Its hash is pinned; it is included in running-process checks.
-It must not be manually launched during the operational window. All old launchers and schedulers
+The old real-PG rollback test is also a non-locking temporary-DB writer and is pinned/blocked while running. Neither may be manually launched during the operational window. All old launchers and schedulers
 must be reviewed and no uncontrolled writer may remain. An advisory lock cannot prevent an
 arbitrary same-user direct SQL/script; if the operational boundary cannot be ensured, apply NO-GO.
 No legacy file, state, scheduler or permission is modified to establish the fence.

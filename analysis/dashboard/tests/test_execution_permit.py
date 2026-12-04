@@ -164,3 +164,31 @@ class AdditionalFailureSafety(PermitFixture):
         def fail_after(directory,filename,obj):atomic_json(directory,filename,obj);raise OSError('Injected persistence failure')
         with patch.object(ex,'atomic_json',fail_after):self.assertRaises(OSError,ex.finalize_execution,state,name,{'status':'dry_run_pass'})
         self.assertFalse((state/name).exists());self.assertTrue(list(state.glob('execution-incomplete-*')))
+
+class ParentDeathFence(PermitFixture):
+    def test_sigkill_parent_inherited_fence_lasts_until_child_cleanup(self):
+        childfile=self.root/'owned-child.pid';child=self.root/'owned.py'
+        child.write_text("import signal,time,os\nfrom pathlib import Path\nsignal.signal(signal.SIGTERM,signal.SIG_IGN)\nPath("+repr(str(childfile))+").write_text(str(os.getpid()))\ntime.sleep(20)\n")
+        owner=self.root/'owner.py';owner.write_text("import sys\nfrom pathlib import Path\nsys.path.insert(0,"+repr(str(Path(__file__).resolve().parents[1]))+")\nfrom dashboard_execution import fence\nfrom dashboard_process import run_owned\nwith fence("+repr(str(self.legacy))+",{'locks':Path("+repr(str(self.runtime/'locks'))+")}):\n run_owned([sys.executable,'-B',"+repr(str(child))+"],10)\n")
+        proc=subprocess.Popen([sys.executable,'-B',str(owner)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        try:
+            deadline=time.monotonic()+4
+            while not childfile.exists() and time.monotonic()<deadline:time.sleep(.01)
+            self.assertTrue(childfile.exists());pid=int(childfile.read_text());proc.kill();proc.wait(timeout=2)
+            fd=os.open(self.old/'dashboard-sync.lock',os.O_RDONLY)
+            try:
+                self.assertRaises(BlockingIOError,ex.fcntl.flock,fd,ex.fcntl.LOCK_EX|ex.fcntl.LOCK_NB)
+                deadline=time.monotonic()+5
+                while Path('/proc',str(pid)).exists() and time.monotonic()<deadline:time.sleep(.02)
+                self.assertFalse(Path('/proc',str(pid)).exists())
+                # The subreaper closes inherited lock FDs only after wait/reap and output draining.
+                deadline=time.monotonic()+3
+                while True:
+                    try:ex.fcntl.flock(fd,ex.fcntl.LOCK_EX|ex.fcntl.LOCK_NB);break
+                    except BlockingIOError:
+                        if time.monotonic()>=deadline:raise
+                        time.sleep(.02)
+                ex.fcntl.flock(fd,ex.fcntl.LOCK_UN)
+            finally:os.close(fd)
+        finally:
+            if proc.poll() is None:proc.terminate();proc.wait(timeout=3)

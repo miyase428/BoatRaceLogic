@@ -23,7 +23,7 @@ from dashboard_transition_check import observe
 
 CODE_ROOT=Path(__file__).resolve().parents[2]
 TABLES=('race_master','race_result_detail','race_payouts')
-LEGACY_ENTRIES=('dashboard_daily_sync.py','dashboard_sync_range.py','dashboard_sync.php','dashboard_sync_20261128.php')
+LEGACY_ENTRIES=('dashboard_daily_sync.py','dashboard_sync_range.py','dashboard_sync.php','dashboard_sync_20261128.php','test_dashboard_pg_rollback.php')
 FORMAT='dashboard-execution-permit/v1'
 
 

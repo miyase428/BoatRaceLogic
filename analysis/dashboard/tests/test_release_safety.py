@@ -29,7 +29,7 @@ class IdentitySafety(unittest.TestCase):
 class TransitionSafety(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory(prefix="dashboard-transition-");self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name)
-        self.old=self.base/"legacy";self.audit=self.old/"output/sync-trial";self.audit.mkdir(parents=True)
+        self.old=self.base/"legacy";self.audit=self.old/"output/sync-trial";self.audit.mkdir(parents=True,mode=0o700)
         (self.audit/"daily-state").mkdir()
         for n in ("dashboard-sync.lock","dashboard-sync-range.lock","daily-state/daily.lock"):(self.audit/n).touch(mode=0o600)
         self.runtime=self.base/"runtime";self.runtime.mkdir(mode=0o700)

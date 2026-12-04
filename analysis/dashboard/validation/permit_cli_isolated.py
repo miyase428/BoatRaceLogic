@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 
 REPO=Path(__file__).resolve().parents[3]
 PG=Path('/usr/lib/postgresql/17/bin')
-PRODUCT_BASE=Path('/home/miyazaki/boatrace-dashboard-releases/1eee180fe718ff666ba9b13ec70cb1080e5362de-release/metadata/product-manifest.json')
+
 
 PROXY = r"""#!/usr/bin/python3
 import os,socket,sys,threading,select
@@ -52,7 +52,9 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--run-isolated',action='store_true');parser.add_argument('--source-commit',required=True);a=parser.parse_args()
  if not a.run_isolated or not re.fullmatch('[a-f0-9]{40}',a.source_commit) or os.getuid()==0:parser.error('Explicit non-root fixture run required')
  subprocess.run(['git','merge-base','--is-ancestor',a.source_commit,'HEAD'],cwd=REPO,check=True)
- product=sorted([*json.loads(PRODUCT_BASE.read_text())['product_files'],'analysis/dashboard/dashboard_execution.py','analysis/dashboard/dashboard_authorization.php'])
+ tracked=subprocess.check_output(['git','ls-tree','-r','--name-only',a.source_commit,'--','analysis/dashboard'],cwd=REPO,text=True).splitlines()
+ product=sorted([p for p in tracked if not any(x in Path(p).parts for x in ('tests','validation')) and Path(p).suffix in ('.php','.py')]+['analysis/dashboard_files.py','analysis/dashboard_settings.py','config/place_map.php','web/venue_data.php','web/venue_data_dataset.php','web/assets/css/venue_data.css','web/assets/js/venue_data.js'])
+ if len(product)!=27:raise RuntimeError('Unexpected product inventory')
  blobs={}
  for rel in product:
   blob=subprocess.check_output(['git','show',a.source_commit+':'+rel],cwd=REPO)
@@ -84,7 +86,7 @@ def main():
    p=release/'source'/rel;p.parent.mkdir(parents=True,exist_ok=True,mode=0o700);p.write_bytes(data);p.chmod(0o644);entries[rel]={'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'mode':0o644}
   manifest={'commit':a.source_commit,'tree':subprocess.check_output(['git','rev-parse',a.source_commit+'^{tree}'],cwd=REPO,text=True).strip(),'product_files':entries};mf=release/'metadata/product-manifest.json';mf.write_text(json.dumps(manifest));mf.chmod(0o600)
   legacy=root/'legacy';(legacy/'analysis').mkdir(mode=0o700);old=legacy/'output/sync-trial';old.mkdir(parents=True,mode=0o700);(old/'daily-state').mkdir(mode=0o700)
-  names=('dashboard_daily_sync.py','dashboard_sync_range.py','dashboard_sync.php','dashboard_sync_20261128.php')
+  names=('dashboard_daily_sync.py','dashboard_sync_range.py','dashboard_sync.php','dashboard_sync_20261128.php','test_dashboard_pg_rollback.php')
   for name in names:(legacy/'analysis'/name).write_text('# inert legacy fixture')
   for name in ('dashboard-sync.lock','dashboard-sync-range.lock','daily-state/daily.lock'):(old/name).touch(mode=0o600)
   for name in ('key','pgpass','known_hosts'):(root/'auth'/name).write_text('');(root/'auth'/name).chmod(0o600)
