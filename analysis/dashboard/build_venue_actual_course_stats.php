@@ -70,9 +70,7 @@ $pdo->exec("SET LOCAL statement_timeout = '".$settings['timeouts']['statement_se
 $pdo->exec("SET LOCAL lock_timeout = '".$settings['timeouts']['lock_seconds']."s'");
 $pdo->exec("SET LOCAL idle_in_transaction_session_timeout = '120s'");
 $pdo->exec('SET LOCAL max_parallel_workers_per_gather = 0');
-if($pdo->query('SHOW transaction_read_only')->fetchColumn()!=='on')fail('読取り専用でありません');
-$connection=$pdo->query('SELECT current_database() AS db, inet_server_addr() AS addr')->fetch(PDO::FETCH_ASSOC);
-if($connection['db']!==$settings['analysis']['database']||$connection['addr']!==null)fail('分析DBのローカル接続ではありません');
+$connection=dashboardAssertAnalysisIdentity($pdo,$settings,true);
 $database=$connection['db'];
 $codeList = implode(',', array_map(static fn(string $code): string => "'{$code}'", array_values($selectedCodes)));
 $perRace = <<<SQL

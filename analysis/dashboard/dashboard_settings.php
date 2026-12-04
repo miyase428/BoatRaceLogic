@@ -145,3 +145,15 @@ function dashboardAssertLiveProfile(array $config): void {
        ($config['source']['user']??null)!=='boatrace_dashboard_ro')
         throw new RuntimeException('Unexpected live database profile');
 }
+
+/** Fail before consuming data or writing rows; config is already structurally validated. */
+function dashboardAssertAnalysisIdentity(PDO $db,array $config,bool $readOnly): array {
+    $analysis=$config['analysis'];
+    dashboardPath($analysis['socket_dir']);
+    $id=$db->query("SELECT current_database() db,current_user usr,inet_server_addr() addr,current_setting('transaction_read_only') ro")->fetch(PDO::FETCH_ASSOC);
+    if(!is_array($id)||($id['db']??null)!==$analysis['database']||
+       ($id['usr']??null)!==$analysis['user']||!array_key_exists('addr',$id)||$id['addr']!==null||
+       ($id['ro']??null)!==($readOnly?'on':'off'))
+        throw new RuntimeException('Unexpected analysis connection identity');
+    return $id;
+}

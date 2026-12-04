@@ -14,7 +14,7 @@ class PDO {
 class AggregateFixtureStatement {
  function __construct(private string $sql){}
  function fetchColumn(){return 'on';}
- function fetch($mode=null){global $settings,$case;return ['db'=>$case==='wrong-db'?'fixture_wrong':$settings['analysis']['database'],'addr'=>null];}
+ function fetch($mode=null){global $settings,$case;return ['db'=>$case==='wrong-db'?'fixture_wrong':$settings['analysis']['database'],'usr'=>$case==='wrong-user'?'unexpected_user':$settings['analysis']['user'],'addr'=>$case==='wrong-host'?'127.0.0.1':null,'ro'=>$case==='read-write'?'off':'on'];}
  function fetchAll($mode=null){
   global $all,$case;$out=[];
   if($case==='zero')return [];

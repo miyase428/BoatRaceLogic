@@ -40,3 +40,7 @@ class AggregateMigration(unittest.TestCase):
     def test_sha_mismatch_rejected(self):self.assertNotEqual(self.run_case("bad-sha").returncode,0)
 
     def test_sha_list_missing_rejected(self):self.assertNotEqual(self.run_case("missing-sha").returncode,0)
+
+    def test_wrong_user_rejected(self):self.assertNotEqual(self.run_case("wrong-user").returncode,0)
+    def test_tcp_destination_rejected(self):self.assertNotEqual(self.run_case("wrong-host").returncode,0)
+    def test_readwrite_aggregation_rejected(self):self.assertNotEqual(self.run_case("read-write").returncode,0)
