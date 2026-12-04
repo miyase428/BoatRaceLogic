@@ -21,8 +21,8 @@ from zoneinfo import ZoneInfo
 REPO = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 PG = Path("/usr/lib/postgresql/17/bin")
-BASE = "4a23e38f4833c66b2feff11b9905cde797c9939e"
-TREE = "aefe7708247ab24836d9183b61822d6f636062d0"
+BASE = "05913037fdff0aee64716b2e42e0134ee6f742b9"
+TREE = "37cb72cd863b538b67aed55e57fcf0851453bc94"
 PORT = 25479
 TABLES = ("race_master", "race_result_detail", "race_payouts")
 CODES = "KRY TDA EDG HWJ TMG HMN GMG TKN TSU MKN BWK SME AMG NRT MRG KJM MYJ TKY SMS WKM ASY FKO KRT".split()
@@ -66,7 +66,7 @@ def verify_pinned_sources():
         if path.read_bytes() != expected or bool(path.stat().st_mode & 0o111) != (mode == b"100755"):
             raise RuntimeError("Pinned product dependency changed: " + name.decode())
         checked.append(name.decode())
-    if len(checked) != 46:
+    if len(checked) != 49:
         raise RuntimeError("Unexpected pinned dependency set")
     return checked
 
@@ -489,7 +489,7 @@ def main():
                        for p in dest.rglob("*") if p.is_file()}
             manifests[version] = {"commit": BASE, "tree": TREE, "files": entries, "settings_schema": 1,
                                   "state_contract": "durable-attempt-receipt/v1", "requirements": "PHP8.3 PDO_PGSQL/posix; Python3.12 Linux pidfd; Node test-only",
-                                  "test_result": "120 isolated cases (original101 preserved) plus explicit F6 disposable tests",
+                                  "test_result": "160 isolated cases (original120 preserved) plus explicit F6 disposable tests",
                                   "kind": "committed-source-rehearsal-only"}
         expected = manifests["previous"]["files"]
         def validate_release(path, manifest):
