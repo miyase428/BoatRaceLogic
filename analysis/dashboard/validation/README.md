@@ -7,8 +7,8 @@ Run from Windows Codex through WSL2 as miyazaki:
 wsl.exe -d Ubuntu-24.04 -- python3 -B /home/miyazaki/src/BoatRaceLogic/analysis/dashboard/validation/pg_isolated_rehearsal.py --run-isolated
 ```
 
-The driver pins product dependencies to 4a23e38f4833c66b2feff11b9905cde797c9939e.
-A descendant harness commit is allowed only after all 46 reviewed dependency paths,
+The driver pins product dependencies to bd4f5743739469ac24f02f27dadae5f12809917d.
+A descendant harness commit is allowed only after all 49 reviewed dependency paths,
 contents and executable modes match that commit exactly; changes are rejected before initdb.
 It creates a fresh /tmp/boat-pg-f6-* cluster using existing PostgreSQL 17 binaries, port 25479,
 a private Unix socket, listen_addresses='', and artificial fixture-only roles/databases.
@@ -34,7 +34,7 @@ constraint, collation or schema compatibility. Source writer activity is perform
 the fixture administrator to simulate concurrent commits/corrections/late details.
 The sync writer itself has only SELECT/INSERT on the fixture target tables.
 
-Release rehearsal exports 46 committed dependency files through git archive at the pinned commit.
+Release rehearsal exports 49 committed dependency files through git archive at the pinned commit.
 Uncommitted harnesses are not represented as a fixed release. Two independent slots use
 the SAME pinned version; this proves switch/integrity/rollback mechanics, not compatibility
 between two historically different application releases.
@@ -52,8 +52,8 @@ Neither the sample dump nor trial runtime belongs in Git.
 
 ## Identity-safety baseline revision
 
-The reviewed source checkpoint is 4a23e38f4833c66b2feff11b9905cde797c9939e (tree aefe7708247ab24836d9183b61822d6f636062d0).
-The original 43 dependency files plus three new transition/identity fixture files are now 46.
+The reviewed source checkpoint is bd4f5743739469ac24f02f27dadae5f12809917d (tree ee0417853a4ada108687f55b91cf063490edee53).
+The reviewed49 dependency set includes the previous46 plus the execution supervisor, PHP session verifier and permit tests.
 The semantic changes are the shared analysis identity check, its three PDO call sites,
 updated aggregation adapter, and identity/legacy-state regression fixtures. The 101 original
 cases and 19 new cases pass (120 total). Hashes are not substituted for these behavioral tests.
@@ -61,3 +61,22 @@ The harness invokes the product identity helper on real isolated PostgreSQL conn
 checks wrong expected database/user/socket/read-only mode; no live fault injection is used.
 Only the committed dependency set is exported; validation tooling is excluded from that set.
 The product guards remain active; the live-profile guard is never disabled in this harness.
+
+## Limited execution revision
+
+The reviewed source checkpoint now includes execution permits, PHP supervised-session checks,
+continuous six-lock fencing and 42 additional authorization/process tests (162 total; original120 preserved).
+The 49 dependency files are exact at the checkpoint above; hash changes do not replace behavioral tests.
+The separate full-CLI fixture harness is explicit opt-in:
+
+```text
+python3 -B analysis/dashboard/validation/permit_cli_isolated.py --run-isolated --source-commit bd4f5743739469ac24f02f27dadae5f12809917d
+```
+
+It creates a new Unix-only cluster at /tmp/boat-permit-pg-* using existing PostgreSQL binaries.
+Its devdb/boatrace_analysis names exist ONLY inside that private cluster. It passes artificial
+single-use permits through the real Python supervisor, real PHP single/prepare/apply CLI,
+full-column SQL verification and receipts. SSH is a localhost fixture proxy, not real SSH/auth.
+It verifies source/target changes after approval stop apply, and rejects consumed permits.
+It never imports live credentials or connects to existing clusters. Disposable server identity
+is checked before stop/removal. Faults on production/existing analysis DBs are prohibited.

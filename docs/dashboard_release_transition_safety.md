@@ -1,7 +1,8 @@
 # Release admission and legacy-state safety
 
-The unconditional PHP/Python deployment guards remain active. No activation flag,
-environment override, CLI bypass, scheduler, state migration or database write is added.
+Default execution remains denied. The single-day permit supervisor described in
+`dashboard_execution_permits.md` is the only authorized path. Python daily/range/aggregation
+remain closed; no global activation flag, scheduler or state migration is added.
 
 ## Analysis identity
 
@@ -37,8 +38,9 @@ retain existing legacy locks in fixed daily->range->single order throughout any 
 new write, then use new registered locks as well; abort on any inode replacement or competing
 holder. Old code does not validate lock inode identity, so stable paths and control of all
 launchers are a necessary assumption, not a guarantee this checker can provide.
-The cross-generation supervisor/admission implementation is NOT present. It must be reviewed
-and tested before the first write. No current source change unlocks the guards.
+The cross-generation supervisor/admission is implemented in dashboard_execution.py with
+all six held locks and one-use, mode-bound permits. Its behavioral and isolated PostgreSQL
+validation evidence must be reviewed before any real apply permit is created.
 Returning to legacy write paths requires a fresh DB/state reconciliation and approval;
 returning only a known-good read-only Web view is a separate operation.
 
