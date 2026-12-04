@@ -7,7 +7,7 @@ Run from Windows Codex through WSL2 as miyazaki:
 wsl.exe -d Ubuntu-24.04 -- python3 -B /home/miyazaki/src/BoatRaceLogic/analysis/dashboard/validation/pg_isolated_rehearsal.py --run-isolated
 ```
 
-The driver pins product dependencies to 05913037fdff0aee64716b2e42e0134ee6f742b9.
+The driver pins product dependencies to bd4f5743739469ac24f02f27dadae5f12809917d.
 A descendant harness commit is allowed only after all 49 reviewed dependency paths,
 contents and executable modes match that commit exactly; changes are rejected before initdb.
 It creates a fresh /tmp/boat-pg-f6-* cluster using existing PostgreSQL 17 binaries, port 25479,
@@ -52,8 +52,8 @@ Neither the sample dump nor trial runtime belongs in Git.
 
 ## Identity-safety baseline revision
 
-The reviewed source checkpoint is 05913037fdff0aee64716b2e42e0134ee6f742b9 (tree 37cb72cd863b538b67aed55e57fcf0851453bc94).
-The original 43 dependency files plus three new transition/identity fixture files are now 46.
+The reviewed source checkpoint is bd4f5743739469ac24f02f27dadae5f12809917d (tree ee0417853a4ada108687f55b91cf063490edee53).
+The reviewed49 dependency set includes the previous46 plus the execution supervisor, PHP session verifier and permit tests.
 The semantic changes are the shared analysis identity check, its three PDO call sites,
 updated aggregation adapter, and identity/legacy-state regression fixtures. The 101 original
 cases and 19 new cases pass (120 total). Hashes are not substituted for these behavioral tests.
@@ -65,12 +65,12 @@ The product guards remain active; the live-profile guard is never disabled in th
 ## Limited execution revision
 
 The reviewed source checkpoint now includes execution permits, PHP supervised-session checks,
-continuous six-lock fencing and 40 additional authorization/process tests (160 total; original120 preserved).
+continuous six-lock fencing and 42 additional authorization/process tests (162 total; original120 preserved).
 The 49 dependency files are exact at the checkpoint above; hash changes do not replace behavioral tests.
 The separate full-CLI fixture harness is explicit opt-in:
 
 ```text
-python3 -B analysis/dashboard/validation/permit_cli_isolated.py --run-isolated --source-commit 05913037fdff0aee64716b2e42e0134ee6f742b9
+python3 -B analysis/dashboard/validation/permit_cli_isolated.py --run-isolated --source-commit bd4f5743739469ac24f02f27dadae5f12809917d
 ```
 
 It creates a new Unix-only cluster at /tmp/boat-permit-pg-* using existing PostgreSQL binaries.

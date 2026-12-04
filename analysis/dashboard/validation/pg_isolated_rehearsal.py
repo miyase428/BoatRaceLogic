@@ -21,8 +21,8 @@ from zoneinfo import ZoneInfo
 REPO = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 PG = Path("/usr/lib/postgresql/17/bin")
-BASE = "05913037fdff0aee64716b2e42e0134ee6f742b9"
-TREE = "37cb72cd863b538b67aed55e57fcf0851453bc94"
+BASE = "bd4f5743739469ac24f02f27dadae5f12809917d"
+TREE = "ee0417853a4ada108687f55b91cf063490edee53"
 PORT = 25479
 TABLES = ("race_master", "race_result_detail", "race_payouts")
 CODES = "KRY TDA EDG HWJ TMG HMN GMG TKN TSU MKN BWK SME AMG NRT MRG KJM MYJ TKY SMS WKM ASY FKO KRT".split()
@@ -489,7 +489,7 @@ def main():
                        for p in dest.rglob("*") if p.is_file()}
             manifests[version] = {"commit": BASE, "tree": TREE, "files": entries, "settings_schema": 1,
                                   "state_contract": "durable-attempt-receipt/v1", "requirements": "PHP8.3 PDO_PGSQL/posix; Python3.12 Linux pidfd; Node test-only",
-                                  "test_result": "160 isolated cases (original120 preserved) plus explicit F6 disposable tests",
+                                  "test_result": "162 isolated cases (original120 preserved) plus explicit F6 disposable tests",
                                   "kind": "committed-source-rehearsal-only"}
         expected = manifests["previous"]["files"]
         def validate_release(path, manifest):
