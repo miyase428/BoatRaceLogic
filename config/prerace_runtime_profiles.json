@@ -1,0 +1,17 @@
+{
+  "format": "prerace-runtime-profiles/v1",
+  "legacy141_places": [
+    "AMG",
+    "ASY",
+    "BWK",
+    "EDG",
+    "HWJ",
+    "MKN"
+  ],
+  "legacy141_sklearn": "1.4.1.post1",
+  "modern191_sklearn": "1.9.1",
+  "post_fixture_profile": "modern191",
+  "training_policy_not_certified_by_runtime_match": true,
+  "legacy141_numpy": "1.26.4",
+  "modern191_numpy": "2.2.6"
+}

@@ -1,0 +1,30 @@
+{
+  "format": "repository-frozen-course-models/v1",
+  "source_commit": "c868dc8387473b4acc265407f5b1bbbab953dfd3",
+  "models": {
+    "forecast/models/amagasaki_course_signal_v1.joblib": "b9bbec1c1627565464a65ff04843ed8c81706e5cb2410add9ee64553d365cc06",
+    "forecast/models/amagasaki_course_signal_v1.json": "48ec73e550e1b82186b989e03b764c1d2cb295cc4c62db4bbaf2fddfab306319",
+    "forecast/models/ashiya_course_signal_v1.joblib": "40a12aac80b2016d33869f5ce81cfff5d2821d4fa2d1e079bdb87bf200d18c16",
+    "forecast/models/ashiya_course_signal_v1.json": "031198c60654017df3d74bdf166339715ccc4b2e458b4682965f3a3cfcc37dee",
+    "forecast/models/biwako_course_signal_v1.joblib": "756a574039409c3357ac2dd0b73f1d24de3cf3cf96065b615739725d7ad4a0d3",
+    "forecast/models/biwako_course_signal_v1.json": "cc91a6ca05d734cf418ea4c460e2645ec965cd2b4adb6d103e3d9c4d6e950df2",
+    "forecast/models/edogawa_course_signal_v1.joblib": "ca0f1523b97605f127b94c7a3e51c4be05ed0d57087845ddc6b62f2b4ebfda93",
+    "forecast/models/edogawa_course_signal_v1.json": "ec9abd08a35ac54d5ba84ec00465b2bd9e1ee11202a5b023a0831ba6bbe2999b",
+    "forecast/models/heiwajima_course_signal_v1.joblib": "58a449832fcd580078c72ed6de219be5258d4e4989e0c541e73fc2820a361224",
+    "forecast/models/heiwajima_course_signal_v1.json": "67e4d32aca9d535dd465ccbf87682e687377567712798f093a9c4455c3dcd43c",
+    "forecast/models/mikuni_course_signal_v1.joblib": "3a1383de4b9727902767c80ee9e1a80ae3c1e0ed035629b7183a3229a73c12c3",
+    "forecast/models/mikuni_course_signal_v1.json": "8944fa97939fdbdb9313dc07719235b2cf19ba9c8354964ae98865f7c9a3a7d2",
+    "forecast/models/kiryuu_course_signal_v1.joblib": "f267de0c2f8cd4e0cc7786dcdeb97952f23531325b45cfde563cea799189cb22",
+    "forecast/models/kiryuu_course_signal_v1.json": "e0e59b9c77c83f3be60b881ec8f7f942dacf99d12266049e42d100a9375dd365",
+    "forecast/models/tamagawa_center_signal_v1.joblib": "fa94fcf7c56fa5b4e08beab2a2827053674c32012698896e5d6ac751cc0f7236",
+    "forecast/models/tamagawa_center_signal_v1.json": "e24bc40812b9fc66d21fb9fbc41be0fc633eaa77846ed2a29376531296731eca",
+    "forecast/models/toda_course_signal_v1.joblib": "2b05f245691e47a95e7249e1344d615597ae89538a1f6d4cc4de5cf400558032",
+    "forecast/models/toda_course_signal_v1.json": "88e7088c71227695cad24a3684833199fe4a8e68a906f7a1c6c385f9b5bc5207",
+    "forecast/models/omura_course_signal_v1.joblib": "76f1b621e387bace6f883a0b7fd36358a9a54a0cfe1c4c5f421bfb6c14c1e330",
+    "forecast/models/omura_course_signal_v1.json": "e4056335266e11246e1d23fbf4137c5806be012ccd03124a26b89137a923cdab",
+    "forecast/models/shimonoseki_course_signal_v1.joblib": "913521e46a1a9020454698c8fa4dd55256d8cc284b7ff4a0fa1d8956ae774eed",
+    "forecast/models/shimonoseki_course_signal_v1.json": "40c85f615eb0b7ad7032205cc65e93a3dcc35d43df1aba63c756b13e94b291f6",
+    "forecast/models/suminoe_course_signal_v1.joblib": "9c191c724872935113151c09ce681e6d1c7981e1b98a5411bbdeb7224fdfaa64",
+    "forecast/models/suminoe_course_signal_v1.json": "59ca245bb81e80ed7a9dc3e3d19cc0fcd030dfc09c9d0de0c6d4b6271e27574d"
+  }
+}

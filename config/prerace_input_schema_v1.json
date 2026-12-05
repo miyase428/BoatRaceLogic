@@ -1,0 +1,892 @@
+{
+  "format": "boatrace-prerace-source-schema/v1",
+  "tables": {
+    "race_entry": [
+      {
+        "name": "race_code",
+        "type": "character varying(20)",
+        "nullable": false
+      },
+      {
+        "name": "race_date",
+        "type": "date",
+        "nullable": true
+      },
+      {
+        "name": "stadium_code",
+        "type": "character varying(10)",
+        "nullable": true
+      },
+      {
+        "name": "lane_number",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "player_id",
+        "type": "character varying(10)",
+        "nullable": true
+      },
+      {
+        "name": "player_name",
+        "type": "character varying(50)",
+        "nullable": true
+      },
+      {
+        "name": "motor_number",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "boat_number",
+        "type": "integer",
+        "nullable": true
+      }
+    ],
+    "player_stats": [
+      {
+        "name": "race_code",
+        "type": "character varying(20)",
+        "nullable": false
+      },
+      {
+        "name": "race_date",
+        "type": "date",
+        "nullable": true
+      },
+      {
+        "name": "stadium_code",
+        "type": "character varying(10)",
+        "nullable": true
+      },
+      {
+        "name": "player_id",
+        "type": "character varying(10)",
+        "nullable": false
+      },
+      {
+        "name": "national_win_rate",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "national_exacta_rate",
+        "type": "numeric(5,2)",
+        "nullable": true
+      },
+      {
+        "name": "local_win_rate",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "local_exacta_rate",
+        "type": "numeric(5,2)",
+        "nullable": true
+      }
+    ],
+    "engine_specs": [
+      {
+        "name": "race_code",
+        "type": "character varying(20)",
+        "nullable": false
+      },
+      {
+        "name": "race_date",
+        "type": "date",
+        "nullable": true
+      },
+      {
+        "name": "stadium_code",
+        "type": "character varying(10)",
+        "nullable": true
+      },
+      {
+        "name": "motor_number",
+        "type": "integer",
+        "nullable": false
+      },
+      {
+        "name": "motor_exacta_rate",
+        "type": "numeric(5,2)",
+        "nullable": true
+      },
+      {
+        "name": "boat_number",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "boat_exacta_rate",
+        "type": "numeric(5,2)",
+        "nullable": true
+      }
+    ],
+    "racer_results": [
+      {
+        "name": "term_info",
+        "type": "character varying(10)",
+        "nullable": false
+      },
+      {
+        "name": "player_id",
+        "type": "character varying(10)",
+        "nullable": false
+      },
+      {
+        "name": "name_kanji",
+        "type": "character varying(50)",
+        "nullable": true
+      },
+      {
+        "name": "name_kana",
+        "type": "character varying(50)",
+        "nullable": true
+      },
+      {
+        "name": "branch",
+        "type": "character varying(20)",
+        "nullable": true
+      },
+      {
+        "name": "class",
+        "type": "character varying(10)",
+        "nullable": true
+      },
+      {
+        "name": "era",
+        "type": "character varying(5)",
+        "nullable": true
+      },
+      {
+        "name": "birth_date",
+        "type": "date",
+        "nullable": true
+      },
+      {
+        "name": "gender",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "age",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "height",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "weight",
+        "type": "numeric(4,1)",
+        "nullable": true
+      },
+      {
+        "name": "blood_type",
+        "type": "character varying(2)",
+        "nullable": true
+      },
+      {
+        "name": "win_rate",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "exacta_rate",
+        "type": "numeric(5,2)",
+        "nullable": true
+      },
+      {
+        "name": "first_place_count",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "second_place_count",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "race_count",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "final_count",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "victory_count",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "average_start",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course1_entry",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_exacta_rate",
+        "type": "numeric(5,2)",
+        "nullable": true
+      },
+      {
+        "name": "course1_average_start",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course1_average_rank",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course2_entry",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_exacta_rate",
+        "type": "numeric(5,2)",
+        "nullable": true
+      },
+      {
+        "name": "course2_average_start",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course2_average_rank",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course3_entry",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_exacta_rate",
+        "type": "numeric(5,2)",
+        "nullable": true
+      },
+      {
+        "name": "course3_average_start",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course3_average_rank",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course4_entry",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_exacta_rate",
+        "type": "numeric(5,2)",
+        "nullable": true
+      },
+      {
+        "name": "course4_average_start",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course4_average_rank",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course5_entry",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_exacta_rate",
+        "type": "numeric(5,2)",
+        "nullable": true
+      },
+      {
+        "name": "course5_average_start",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course5_average_rank",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course6_entry",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_exacta_rate",
+        "type": "numeric(5,2)",
+        "nullable": true
+      },
+      {
+        "name": "course6_average_start",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "course6_average_rank",
+        "type": "numeric(4,2)",
+        "nullable": true
+      },
+      {
+        "name": "previous_class",
+        "type": "character varying(10)",
+        "nullable": true
+      },
+      {
+        "name": "previous_previous_class",
+        "type": "character varying(10)",
+        "nullable": true
+      },
+      {
+        "name": "previous_previous_previous_class",
+        "type": "character varying(10)",
+        "nullable": true
+      },
+      {
+        "name": "previous_index",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "current_index",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "year",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "term",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "calc_period_from",
+        "type": "date",
+        "nullable": true
+      },
+      {
+        "name": "calc_period_to",
+        "type": "date",
+        "nullable": true
+      },
+      {
+        "name": "training_term",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_1st",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_2nd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_3rd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_4th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_5th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_6th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_f",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_l0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_l1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_k0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_k1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_s0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_s1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course1_s2",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_1st",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_2nd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_3rd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_4th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_5th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_6th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_f",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_l0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_l1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_k0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_k1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_s0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_s1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course2_s2",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_1st",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_2nd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_3rd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_4th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_5th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_6th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_f",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_l0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_l1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_k0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_k1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_s0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_s1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course3_s2",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_1st",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_2nd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_3rd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_4th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_5th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_6th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_f",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_l0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_l1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_k0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_k1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_s0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_s1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course4_s2",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_1st",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_2nd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_3rd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_4th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_5th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_6th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_f",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_l0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_l1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_k0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_k1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_s0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_s1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course5_s2",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_1st",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_2nd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_3rd",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_4th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_5th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_6th",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_f",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_l0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_l1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_k0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_k1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_s0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_s1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "course6_s2",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "no_course_l0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "no_course_l1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "no_course_k0",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "no_course_k1",
+        "type": "integer",
+        "nullable": true
+      },
+      {
+        "name": "birthplace",
+        "type": "character varying(20)",
+        "nullable": true
+      }
+    ]
+  },
+  "primary_keys": {
+    "race_entry": [
+      "race_code",
+      "lane_number"
+    ],
+    "player_stats": [
+      "race_code",
+      "player_id"
+    ],
+    "engine_specs": [
+      "race_code",
+      "motor_number"
+    ],
+    "racer_results": [
+      "term_info",
+      "player_id"
+    ]
+  },
+  "place_codes": [
+    "KRY",
+    "TDA",
+    "EDG",
+    "HWJ",
+    "TMG",
+    "HMN",
+    "GMG",
+    "TKN",
+    "TSU",
+    "MKN",
+    "BWK",
+    "SME",
+    "AMG",
+    "NRT",
+    "MRG",
+    "KJM",
+    "MYJ",
+    "TKY",
+    "SMS",
+    "WKM",
+    "ASY",
+    "FKO",
+    "KRT",
+    "OMR"
+  ]
+}
