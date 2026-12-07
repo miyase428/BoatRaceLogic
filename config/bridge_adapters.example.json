@@ -1,0 +1,13 @@
+{
+  "format": "boatrace-bridge-preparation/v1",
+  "enabled": false,
+  "historical_apply_enabled": false,
+  "prediction_enabled": false,
+  "production_return_enabled": false,
+  "source_ref": "35ac3da5282b4accfe23d62defb24e6ed8f31a21",
+  "transport_contract": "boatrace-bridge-transport-proposal/v1",
+  "signing_namespace": "boatrace-bridge-transport",
+  "max_parallel": 2,
+  "max_wire_bytes": 33554432,
+  "required_approval": "producer transport extension, trust, paths, authority and deployment"
+}
