@@ -1,0 +1,7 @@
+{
+  "format": "prediction-preparation-optional-models/v1",
+  "models": {
+    "forecast/models/ai_place_v1.joblib": "ffaafbf0f18ff4660dcd4832b9cd3764559d1e2be4263904c72cc31911deddf5"
+  },
+  "formal_input_integration": false
+}

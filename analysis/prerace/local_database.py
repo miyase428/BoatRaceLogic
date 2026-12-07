@@ -55,7 +55,7 @@ class Borrowed:
 
 
 class LocalDatabase:
-    def __init__(self,cfg,target_day,*,history_packages=(),fixture_baseline=False):
+    def __init__(self,cfg,target_day,*,history_packages=(),fixture_baseline=False,exported_snapshot=None):
         validate_config(cfg)
         if fixture_baseline and cfg['mode']!='isolated-fixture':raise TermError('BASELINE_ISOLATION_ONLY')
         self.check_barriers(cfg)
@@ -69,6 +69,9 @@ class LocalDatabase:
         try:
             self.connection.set_session(isolation_level='REPEATABLE READ',readonly=True,autocommit=False)
             with self.connection.cursor()as c:
+                if exported_snapshot is not None:
+                    if cfg['mode']!='isolated-fixture'or not re.fullmatch('[0-9A-Fa-f]{8}-[0-9A-Fa-f]{8}-[0-9]+',exported_snapshot):raise TermError('FIXTURE_EXPORTED_SNAPSHOT_REQUIRED')
+                    c.execute('SET TRANSACTION SNAPSHOT %s',(exported_snapshot,))
                 directory_expr="current_setting('data_directory')"if cfg['mode']=='isolated-fixture'else'NULL::text'
                 c.execute("SELECT current_database(),current_user,inet_server_addr(),current_setting('transaction_read_only'),current_setting('transaction_isolation'),"+directory_expr+",current_setting('server_version_num')")
                 db,user,addr,ro,iso,directory,version=c.fetchone()

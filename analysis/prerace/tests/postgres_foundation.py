@@ -15,7 +15,7 @@ PG=Path('/usr/lib/postgresql/17/bin')
 
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--audit',required=True);ap.add_argument('--runtime-settings',required=True);ap.add_argument('--places',default=','.join(PLACES));ap.add_argument('--quick',action='store_true');ap.add_argument('--only',default='');args=ap.parse_args();audit=Path(args.audit);audit.mkdir(mode=0o700,exist_ok=True)
+ ap=argparse.ArgumentParser();ap.add_argument('--audit',required=True);ap.add_argument('--runtime-settings',required=True);ap.add_argument('--places',default=','.join(PLACES));ap.add_argument('--quick',action='store_true');ap.add_argument('--only',default='');ap.add_argument('--flow-only',action='store_true');ap.add_argument('--flow-stage',choices=['full','daytime'],default='full');args=ap.parse_args();audit=Path(args.audit);audit.mkdir(mode=0o700,exist_ok=True)
  for key in list(os.environ):
   if key.startswith('PG'):os.environ.pop(key,None)
  root=Path('/tmp')/('prerace-integration-'+secrets.token_hex(8));root.mkdir(mode=0o700);root.chmod(0o700);data=root/'pgdata';sock=root/'socket';sock.mkdir(mode=0o700);assets=root/'assets';assets.mkdir(mode=0o700);storepath=root/'store';storepath.mkdir(mode=0o700)
@@ -62,6 +62,9 @@ def main():
      ex.append({'race_code':code,'entry_course':lane,'player_id':boat['player_id'],'exhibition_time':str(6.70+lane*.01),'start_timing':'0.15','lap_time':str(36+lane*.1),'around_time':str(5+lane*.1),'straight_time':str(7+lane*.1),'created_date':target+' 08:00:00'})
    insert('race_master',masters);insert('race_result_detail',rr);insert('exhibition_live',ex)
   cfg={'format':'boatrace-prerace-local-db/v1','mode':'isolated-fixture','socket_dir':str(sock),'port':25489,'database':'prerace_fixture','user':'fixture_admin','data_directory':str(data),'state_roots':[],'legacy_root':None,'max_snapshot_age_seconds':300};config=root/'db.json';config.write_text(json.dumps(cfg));config.chmod(0o600)
+  if args.flow_only:
+   from analysis.prediction_flow.tests.integration import run
+   record('step7de_flow',lambda:run(root,conn,cfg,p,assets,args.runtime_settings,audit,phase=args.flow_stage));save();return 1 if 'FAIL'in results.values()else 0
   def worker(extra):
    command=[sys.executable,'-B','-m','analysis.prerace.launch','--runtime-settings',args.runtime_settings,'--comparison-only','--db-config',str(config),'--store-root',str(storepath),'--generation',gid,'--asset-root',str(assets),*extra]
    q=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,timeout=90)
