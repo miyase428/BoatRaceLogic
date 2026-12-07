@@ -1,0 +1,302 @@
+{
+  "format": "boatrace-required-comparison-assets/v1",
+  "source_commit": "fea29b4de7a306aa38b5cd541d79f5a011a42197",
+  "records": [
+    {
+      "source": "analysis/course34_wall_live_input_provider.py",
+      "source_sha256": "311dec7f70af7dca0c90e0120367a16244f78d350d59ad350b23fcff40e76d1f",
+      "contracts": {
+        "CONTRACT_VERSION": "course34-wall-live-input/v1",
+        "ARTIFACT": {
+          "path": "analysis/output/course34_wall_phase3r_final_model.json",
+          "present": false,
+          "sha256": null
+        },
+        "BASELINE": {
+          "path": "analysis/output/course34_wall_canonical_input_v1.csv",
+          "present": false,
+          "sha256": null
+        },
+        "MANIFEST": {
+          "path": "analysis/output/course34_wall_canonical_input_v1_manifest.json",
+          "present": false,
+          "sha256": null
+        },
+        "EXPECTED_ARTIFACT_SHA256": "f5348195d1d05c982f273ce7924c2b0eda5174e243e3e01bb818b87d6f3e768c"
+      }
+    },
+    {
+      "source": "analysis/course34_wall_no_straight_live_input_provider.py",
+      "source_sha256": "2af7db06f4da4523ca4479dca519a6d99ec3a462751e0aa9d2d85fe7c61b6c4d",
+      "contracts": {
+        "CONTRACT_VERSION": "course34-wall-no-straight-live-input/v1",
+        "ARTIFACT": {
+          "path": "analysis/output/course34_wall_no_straight_v1_final_model.json",
+          "present": false,
+          "sha256": null
+        },
+        "EXPECTED_ARTIFACT_SHA256": "50896b1c5debba80cf39abc6e0608a5e05ba059b8e9c544ee173da9ddfb6e76c"
+      }
+    },
+    {
+      "source": "analysis/course4_attack_a5_live_input_provider.py",
+      "source_sha256": "53f6f2f1e87430472631522de798794d3bedc746375889afc378a04df4af1cc1",
+      "contracts": {
+        "CONTRACT_VERSION": "course4-attack-a5-live-input/v1",
+        "ARTIFACT": {
+          "path": "analysis/output/course4_attack_phase4r_final_model.json",
+          "present": false,
+          "sha256": null
+        },
+        "BASELINE": {
+          "path": "analysis/output/course4_attack_a5_canonical_input_v1.csv",
+          "present": false,
+          "sha256": null
+        },
+        "MANIFEST": {
+          "path": "analysis/output/course4_attack_a5_canonical_input_v1_manifest.json",
+          "present": false,
+          "sha256": null
+        },
+        "LEDGER": {
+          "path": "analysis/output/course4_attack_history_canonical_ledger_v1.csv",
+          "present": false,
+          "sha256": null
+        },
+        "EXPECTED_ARTIFACT_SHA256": "39808675efde92bfcbb73d69f88e915260f7dd0e0c48636d1b2775d6b2874176"
+      }
+    },
+    {
+      "source": "analysis/course4_attack_type_live_input_provider.py",
+      "source_sha256": "b5babef3a7dd061317efcff9d5254c69c85c40593008e4d56a13bfb8247090de",
+      "contracts": {
+        "CONTRACT_VERSION": "course4-tenkai-attack-type-live-input-v2",
+        "FEATURE_ORDER": [
+          "course4_history_n",
+          "course4_history_makuri_rate_pct",
+          "course4_history_makurizashi_rate_pct",
+          "course4_ex_st",
+          "course4_exhibition_time",
+          "course4_lap_time",
+          "course4_around_time",
+          "course4_straight_time"
+        ],
+        "ARTIFACT": {
+          "path": "analysis/output/course4_attack_type_phase7_final_model.json",
+          "present": false,
+          "sha256": null
+        },
+        "SPEC": {
+          "path": "analysis/output/course4_attack_type_phase7_spec_v3.json",
+          "present": false,
+          "sha256": null
+        },
+        "LEDGER": {
+          "path": "analysis/output/course4_attack_history_canonical_ledger_v1.csv",
+          "present": false,
+          "sha256": null
+        },
+        "MANIFEST": {
+          "path": "analysis/output/course4_attack_history_canonical_ledger_v1_manifest.json",
+          "present": false,
+          "sha256": null
+        },
+        "LEDGER_STATE": {
+          "path": "analysis/output/course4_attack_history_canonical_ledger_v1_live_state.json",
+          "present": false,
+          "sha256": null
+        },
+        "PHASE4_INPUT": {
+          "path": "analysis/output/course4_attack_phase4_input_20241001_20260930.csv",
+          "present": false,
+          "sha256": null
+        },
+        "EXPECTED_HASHES": {
+          "artifact": "e0f3674e3e863a4a251aafb2e87530ebba85d4c393982d019fdccd124f3707b4",
+          "spec": "e36d6d2068e583629328e85cdf3d2aa1c516711d35472439d811bdbf8a3f9343",
+          "ledger": "d4d97c47506e094d0093e99f2ad2fb84664db6fab09d0e90b1f2a0d56941b593"
+        }
+      }
+    },
+    {
+      "source": "analysis/course4_attack_type_no_straight_live_input_provider.py",
+      "source_sha256": "702e57fb8d2f02c580ba35981c614faef95d21669366078c3a3fb62cff0d12f0",
+      "contracts": {
+        "CONTRACT_VERSION": "course4-tenkai-attack-type-no-straight-live-input/v1",
+        "FEATURE_ORDER": [
+          "course4_history_n",
+          "course4_history_makuri_rate_pct",
+          "course4_history_makurizashi_rate_pct",
+          "course4_ex_st",
+          "course4_exhibition_time",
+          "course4_lap_time",
+          "course4_around_time"
+        ],
+        "ARTIFACT": {
+          "path": "analysis/output/course4_attack_type_no_straight_v1_final_model.json",
+          "present": false,
+          "sha256": null
+        },
+        "SPEC": {
+          "path": "analysis/output/course4_tenkai_no_straight_v1_spec.json",
+          "present": false,
+          "sha256": null
+        },
+        "EXPECTED_HASHES": {
+          "artifact": "5d9cb206d2b439b13e9ee9c06b326dccdbcada3c2ecddea6a1c8752288946cb2",
+          "spec": "faf382d38f63c2d443e37b8dd6219d7bd9785434f4aa0b7d995fb3700b4336c0",
+          "ledger": "d4d97c47506e094d0093e99f2ad2fb84664db6fab09d0e90b1f2a0d56941b593"
+        }
+      }
+    },
+    {
+      "source": "analysis/course4_tenkai_canonical_input.py",
+      "source_sha256": "59569db18f9754314fb9f688ee1a2d02c05fe087d3c8e516beaebaf1b2211bf6",
+      "contracts": {
+        "SNAPSHOT_ROOT": {
+          "path": "var/course4_tenkai_input_snapshots",
+          "present": false,
+          "sha256": null
+        },
+        "CANONICAL_VERSION": "v1",
+        "SNAPSHOT_VERSION": "course4-tenkai-static-input-snapshot/v1"
+      }
+    },
+    {
+      "source": "analysis/course4_tenkai_official_term_activation.py",
+      "source_sha256": "23dd398095c45b938e5a1fac188d78d500a5424fcd6b72ebf74d3f6276cce7f3",
+      "contracts": {
+        "DEFAULT_DECLARATION": {
+          "path": "analysis/model_candidates/racer_term_official_v1/activation_candidate_v1.json",
+          "present": false,
+          "sha256": null
+        }
+      }
+    },
+    {
+      "source": "forecast/course34_wall_live.py",
+      "source_sha256": "12980bd9d1e86ff7ff93f275441ab5c9281a39d100ea593e2702aa4333f2b5fb",
+      "contracts": {
+        "FEATURE_ORDER": [
+          "smoothed_avg_st_delta_34",
+          "ex_st_delta_34",
+          "avg_st_rank_delta_34",
+          "st_profile_reliability_advantage_34",
+          "exhibition_time_delta_34",
+          "lap_time_delta_34",
+          "around_time_delta_34",
+          "straight_time_delta_34"
+        ]
+      }
+    },
+    {
+      "source": "forecast/course34_wall_no_straight_live.py",
+      "source_sha256": "5cfe980532e01df958b55d88461ed99c95452a6d35a04e94ad780feefc431718",
+      "contracts": {
+        "FEATURE_ORDER": [
+          "smoothed_avg_st_delta_34",
+          "ex_st_delta_34",
+          "avg_st_rank_delta_34",
+          "st_profile_reliability_advantage_34",
+          "exhibition_time_delta_34",
+          "lap_time_delta_34",
+          "around_time_delta_34"
+        ]
+      }
+    },
+    {
+      "source": "forecast/course4_attack_a5_live.py",
+      "source_sha256": "8ec74312e1a0d75109433d393cd95e37fd0be23a25390985ead71529dc9e20fd",
+      "contracts": {
+        "FEATURE_ORDER": [
+          "course4_history_n",
+          "course4_history_win_rate_pct",
+          "course4_history_top2_rate_pct",
+          "course4_history_top3_rate_pct",
+          "course4_history_makuri_rate_pct",
+          "course4_history_makurizashi_rate_pct",
+          "course4_history_attack_rate_pct",
+          "smoothed_course4_st",
+          "course4_average_st_rank",
+          "course4_entry_count",
+          "course4_ex_st",
+          "course4_exhibition_time",
+          "course4_lap_time",
+          "course4_around_time",
+          "course4_straight_time",
+          "motor_2ren_rate",
+          "boat_2ren_rate",
+          "national_win_rate",
+          "local_win_rate",
+          "national_2ren_rate",
+          "local_2ren_rate"
+        ]
+      }
+    },
+    {
+      "source": "forecast/course4_attack_success_live.py",
+      "source_sha256": "0a6390e52ee7b2afb13eb5caf88d986d3e40c0a8183bf3785cb8a9dad5c729b1",
+      "contracts": {
+        "ARTIFACT": {
+          "path": "analysis/output/course4_attack_success_phase5_final_model.json",
+          "present": false,
+          "sha256": null
+        },
+        "EXPECTED_ARTIFACT_SHA256": "9dae5b89626692bbcc31e01f02b1ce745f4046976250e06c76d1d79491d7af4a",
+        "EXPECTED_FEATURE_ORDER": [
+          "wall_r_probability",
+          "attack_a5_probability"
+        ],
+        "EXPECTED_WALL_SHA256": "f5348195d1d05c982f273ce7924c2b0eda5174e243e3e01bb818b87d6f3e768c",
+        "EXPECTED_A5_SHA256": "39808675efde92bfcbb73d69f88e915260f7dd0e0c48636d1b2775d6b2874176"
+      }
+    },
+    {
+      "source": "forecast/course4_attack_type_live.py",
+      "source_sha256": "786274f3a85fa8b2039fc19e94c36dc24c12d115dbc873e0fc7d275f6b8851cb",
+      "contracts": {
+        "CONTRACT": {
+          "path": "analysis/output/course4_tenkai_phase9_attack_type_live_input_contract_v2.json",
+          "present": false,
+          "sha256": null
+        },
+        "EXPECTED_IDENTITIES": {
+          "contract": "d4ea961722561e44e1313cdc3572cee8cb6403df1ef6ce934e9da62ccba17f7a",
+          "artifact": "e0f3674e3e863a4a251aafb2e87530ebba85d4c393982d019fdccd124f3707b4",
+          "spec": "e36d6d2068e583629328e85cdf3d2aa1c516711d35472439d811bdbf8a3f9343",
+          "ledger": "d4d97c47506e094d0093e99f2ad2fb84664db6fab09d0e90b1f2a0d56941b593",
+          "ledger_manifest": "0e9aa5a5e20b3f3c65a2579422c11ac8867aaff160f0826ab149764d56849823"
+        }
+      }
+    },
+    {
+      "source": "forecast/course4_attack_type_no_straight_live.py",
+      "source_sha256": "daa3d6a6986437bf006d03f5420b334f427703bbb3b061d5c04d857941980048",
+      "contracts": {
+        "CONTRACT": {
+          "path": "analysis/output/course4_tenkai_no_straight_attack_type_live_input_contract_v1.json",
+          "present": false,
+          "sha256": null
+        },
+        "EXPECTED_IDENTITIES": {
+          "contract": "72d67b35742b8b2d6e4632c0b3e96b071cbaf02e868323c76b14458809fdffc1",
+          "artifact": "5d9cb206d2b439b13e9ee9c06b326dccdbcada3c2ecddea6a1c8752288946cb2",
+          "spec": "faf382d38f63c2d443e37b8dd6219d7bd9785434f4aa0b7d995fb3700b4336c0",
+          "ledger": "67c9fdd2ae1fe4a824a373d08600e029ffb45bf7badce858f339b20008be217d",
+          "ledger_manifest": "af8910491981ff24260d4f23a890963febc85653b223cc6d2cdb535d60c9dcd6"
+        }
+      }
+    }
+  ],
+  "missing_hashes_policy": "baseline/snapshot/activation hashes not declared in source must be delivered in signed provenance; never infer",
+  "activation_allowed": false,
+  "training_term_for_12_course_models": "UNKNOWN",
+  "required_additional_evidence": [
+    "canonical ledger manifest and activation_at",
+    "as-of prospective static snapshot with exact input hash and six-lane/player mapping",
+    "model feature-order/scaler/missing-fill contract",
+    "FULL/NO_STRAIGHT variant identity",
+    "training Git/data manifest and period policy per fitted model",
+    "Strict Forward gate declaration, approval and frozen output comparison; do not write formal ledger"
+  ]
+}
