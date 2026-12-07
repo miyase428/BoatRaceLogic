@@ -10,5 +10,5 @@ def fingerprint():
  for name in paths:
   p=ROOT/name
   if not isinstance(name,str)or Path(name).is_absolute()or '..'in Path(name).parts or p.is_symlink()or ROOT not in p.resolve().parents:raise ValueError('unsafe recipe path')
- return digest({p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest()for p in paths})
+ return digest({p:(None if p=='config/kimarite_head_model.php' and not (ROOT/p).exists() else hashlib.sha256((ROOT/p).read_bytes()).hexdigest())for p in paths})
 def task_key(request):return digest({k:v for k,v in request.items()if k!='exported_snapshot'})

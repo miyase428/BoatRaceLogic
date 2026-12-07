@@ -1,0 +1,8 @@
+{
+  "format": "repository-frozen-models/v1",
+  "source_commit": "2a6ec789064225dc0be75ebeb661121a2637627e",
+  "models": {
+    "forecast/models/ai_place_v1.joblib": "ffaafbf0f18ff4660dcd4832b9cd3764559d1e2be4263904c72cc31911deddf5"
+  },
+  "publisher_authenticity_proven": false
+}

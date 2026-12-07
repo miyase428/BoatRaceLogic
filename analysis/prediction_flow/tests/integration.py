@@ -74,5 +74,24 @@ def run(root,conn,cfg,p,assets,settings,audit,phase="full"):
  daytime=flow.daytime(full,ex,exhibition_store=exstore,verified_notice=exnotice);(audit/'daytime.json').write_text(json.dumps(daytime,indent=2));(audit/'daytime.json').chmod(0o600)
  assert daytime['status']=='comparison_complete',daytime;assert daytime['returned']==2
  all_packets=[receiver.get(x.stem)for x in(receiver.root/'receipts').glob('*.json')];assert len(all_packets)==(428 if morning else 2);assert all(x['formal_eligible']is False for x in all_packets)
- post=next(x['result']for x in all_packets if x['prediction_kind']=='post_core');aux={k:v['status']for k,v in post['auxiliary'].items()};assert all(x=='PASS'for x in aux.values()),post['auxiliary']
- return {'auxiliary_statuses':aux,'post_component_status':post['components'],'morning_executed':morning is not None,'artificial_races':288,'pre_basic_returned':285 if morning else None,'pre_ml_returned':141 if morning else None,'morning_seconds':wall,'morning_jobs':morning['jobs_total']if morning else None,'concurrency':2,'daytime_returned':2,'mock_receiver_immutable_packets':len(all_packets),'same_event_restart_no_reexecution':True if morning else 'NOT_TESTED_IN_DAYTIME_ONLY','upstream_unavailable_stops':True,'performance_is_artificial':True,'max_worker_rss_kib':max(int(x['metrics']['worker_maxrss_kib'])for x in (morning or daytime)['jobs']),'postgres_cpu_seconds':sum(float(x['metrics']['postgres_cpu_seconds'])for x in (morning or daytime)['jobs'])}
+ packetpath=audit/'mock-return-packets.json';packetpath.write_text(json.dumps(all_packets,indent=2));packetpath.chmod(0o600)
+ post=next(x['result']for x in all_packets if x['prediction_kind']=='post_core')
+ assert post['web_predictions']['status']=='PASS'
+ assert post['web_predictions']['same_input_original_php_repeat_equal']is True
+ assert len(post['web_predictions']['value']['secondary'])==6
+ assert len(post['web_predictions']['value']['final_predictions'])==6
+ assert len(post['ai_place']['boats'])==6
+ combos=post['ai_place']['combinations']
+ from itertools import permutations
+ assert len(combos)==120 and {x['key']for x in combos}=={'-'.join(map(str,x))for x in permutations(range(1,7),3)}
+ assert [x['rank']for x in combos]==list(range(1,121))
+ assert all(float(combos[i]['probability'])>=float(combos[i+1]['probability'])for i in range(119))
+ assert abs(sum(float(x['probability'])for x in combos)-1)<1e-9
+ assert post['corrected']['status']=='PASS'
+ for field in ('ai_second_rate','ai_third_rate','ai_first_unconditional_rate','ai_second_unconditional_rate','ai_third_unconditional_rate'):
+  assert abs(sum(float(x[field])for x in post['ai_place']['boats'].values())-100)<0.01
+ repeat_day=flow.daytime(full,ex,exhibition_store=exstore,verified_notice=exnotice)
+ assert all(x.get('duplicate_job_ignored')for x in repeat_day['jobs'])
+ (audit/'daytime-repeat.json').write_text(json.dumps(repeat_day,indent=2));(audit/'daytime-repeat.json').chmod(0o600)
+ aux={k:v['status']for k,v in post['auxiliary'].items()};assert all(x=='PASS'for x in aux.values()),post['auxiliary']
+ return {'auxiliary_statuses':aux,'post_component_status':post['components'],'daytime_restart_no_reexecution':True,'ai_place_original_cli_equal':post['ai_place_original_cli_equal'],'morning_executed':morning is not None,'artificial_races':288,'pre_basic_returned':285 if morning else None,'pre_ml_returned':141 if morning else None,'morning_seconds':wall,'morning_jobs':morning['jobs_total']if morning else None,'concurrency':2,'daytime_returned':2,'mock_receiver_immutable_packets':len(all_packets),'same_event_restart_no_reexecution':True if morning else 'NOT_TESTED_IN_DAYTIME_ONLY','upstream_unavailable_stops':True,'performance_is_artificial':True,'max_worker_rss_kib':max(int(x['metrics']['worker_maxrss_kib'])for x in (morning or daytime)['jobs']),'postgres_cpu_seconds':sum(float(x['metrics']['postgres_cpu_seconds'])for x in (morning or daytime)['jobs'])}

@@ -1,5 +1,5 @@
 """Unchanged model calculations over pinned exhibition views; no formal writer."""
-import hashlib,importlib,importlib.util,io,json,sys
+import hashlib,importlib,importlib.util,io,json,sys,time,subprocess
 from contextlib import redirect_stdout
 from analysis.prerace.model_runtime import ROOT,install_local_io
 from analysis.prerace.term_contract import TermError
@@ -21,7 +21,27 @@ def run_post(db,b,ex,kind,place):
   result=tenkai.calculate({'race_code':ex['race_code'],'ai_win_boats':win['boats'],'course_by_boat':courses,'kimarite_data':{}})
   if result.get('status')!='ok':raise TermError('TENKAI_INPUT_INCOMPLETE')
   extra=auxiliary(ex)
-  return {'race_code':ex['race_code'],'auxiliary':extra,'ai_winrate':win,'tenkai':result,'models':hashes,'components':{'ai_winrate':'PASS','tenkai_v1':'PASS','ai_place2_place3':'BLOCKED_FINAL_INPUT_NOT_VERIFIED','formal_secondary_final':'BLOCKED_FORMAL_INPUT_GRAPH_NOT_VERIFIED','secondary_feature_scores':extra['secondary']['status'],'SUM_intervals':extra['sum']['status'],'slit':extra['slit']['status'],'3C_wall_4C_attack':'BLOCKED_ASOF_CONTRACT_REQUIRED'},'formal_eligible':False}
+  from analysis.prediction_flow.web_runtime import calculate_web
+  component_start=time.monotonic();web=calculate_web(db,b,ex,win);timings={'formal_web_seconds':time.monotonic()-component_start}
+  component_start=time.monotonic()
+  from ai_place_live import calculate as place_calculate
+  place_hashes=checked_models('config/prerace_place_model_hashes.json')
+  web_value=web['value']
+  place_payload={'race_code':ex['race_code'],'ai_win_boats':win['boats'],'final_predictions':web_value['final_predictions'],'course_by_boat':courses,'legacy_rank_boats':web_value['summary']['rank_boats']}
+  place=place_calculate(place_payload)
+  reference=subprocess.run([sys.executable,'-B',str(ROOT/'forecast/ai_place_live.py')],input=json.dumps(place_payload),text=True,capture_output=True,timeout=20)
+  if reference.returncode or json.loads(reference.stdout)!=place:raise TermError('AI_PLACE_ORIGINAL_CLI_DIFFERENCE')
+  if place.get('status')!='ok':raise TermError('AI_PLACE_FINAL_INPUT_HELD')
+  timings['ai_place_seconds']=time.monotonic()-component_start
+  hashes.update(place_hashes)
+  component_start=time.monotonic()
+  from analysis.prediction_flow.corrected_runtime import calculate_corrected
+  corrected=calculate_corrected(db,ex)
+  timings['corrected_sum_slit_seconds']=time.monotonic()-component_start
+  from analysis.prediction_flow.research_signals import CORES,compare_frozen_signal,compare_frozen_attack_success
+  signals={name:compare_frozen_signal(name,None,b=b,ex=ex)for name in CORES}
+  signals['ATTACK_SUCCESS']=compare_frozen_attack_success(signals['WALL_R'],signals['ATTACK_A5'],b=b,ex=ex)
+  return {'race_code':ex['race_code'],'auxiliary':extra,'web_predictions':web,'ai_place':place,'corrected':corrected,'research_signals':signals,'component_seconds':timings,'ai_place_original_cli_equal':True,'ai_winrate':win,'tenkai':result,'models':hashes,'components':{'ai_winrate':'PASS','tenkai_v1':'PASS','ai_place2_place3':'PASS','formal_secondary_final':'PASS','secondary_feature_scores':extra['secondary']['status'],'SUM_corrected_probability':corrected['status'],'SUM_intervals':extra['sum']['status'],'slit':extra['slit']['status'],'3C_wall_4C_attack':'BLOCKED_ARTIFACTS_AND_CANONICAL_PROVENANCE_REQUIRED'},'formal_eligible':False}
  hashes=checked_models('config/prerace_course_model_hashes.json');spec=importlib.util.spec_from_file_location('fixed_exhibition_course',ROOT/'forecast/tamagawa_center_signal_live_v1.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  original=module.load_entries
  def only_target(day):
