@@ -1,0 +1,4 @@
+param([Parameter(Mandatory=$true)][string]$FixturePlan,[ValidateSet("morning","daytime")][string]$Mode="morning")
+# DRAFT ONLY. No task registration, no auth setup, no real synchronization.
+& wsl.exe -d Ubuntu-24.04 --cd /home/miyazaki/src/BoatRaceLogic -- python3 -B -m analysis.prediction_flow.cli --preparation-only --mode $Mode --fixture-plan $FixturePlan
+if ($LASTEXITCODE -ne 0) { throw "Preparation held; inspect private audit and resolve before retry." }

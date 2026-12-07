@@ -1,0 +1,13 @@
+# DRAFT ONLY: do not copy to /etc/systemd or enable in this step.
+[Unit]
+Description=BoatRace isolated prediction preparation
+ConditionPathExists=/nonexistent/OPERATION_NOT_APPROVED
+[Service]
+Type=oneshot
+User=miyazaki
+WorkingDirectory=/home/miyazaki/src/BoatRaceLogic
+ExecStart=/usr/bin/python3 -B -m analysis.prediction_flow.cli --preparation-only --mode morning --fixture-plan /absolute/private/fixture-plan.json
+NoNewPrivileges=yes
+UMask=0077
+TimeoutStartSec=15min
+# Intentionally no [Install], timer, or automatic retry.

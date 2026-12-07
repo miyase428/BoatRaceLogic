@@ -43,7 +43,7 @@ def install_local_io(db):
     return {'network_policy':'AF_INET/AF_INET6 denied; all psycopg2 connections bound to verified owner','configuration':'local-only injected for this worker; existing files unchanged'}
 
 
-def run_course_model(db,package,place,term_mode,*,baseline=False):
+def run_course_model(db,package,place,term_mode,*,baseline=False,race_codes=None):
     if place not in PLACES or term_mode not in ('official-effective','legacy-replay'):raise TermError('MODEL_PLACE_OR_TERM_MODE')
     if baseline and db.cfg['mode']!='isolated-fixture':raise TermError('BASELINE_REQUIRES_DISPOSABLE_DB')
     install_local_io(db)
@@ -54,6 +54,7 @@ def run_course_model(db,package,place,term_mode,*,baseline=False):
         rel=str(path.relative_to(ROOT))
         if rel not in hashes or hashlib.sha256(path.read_bytes()).hexdigest()!=hashes[rel]:raise TermError('COURSE_MODEL_REPOSITORY_HASH_MISMATCH')
     target=date.fromisoformat(package['scope']['from']);codes=[x['race_code']for x in package['races']if x['venue']==place and x['status']=='scheduled'and not x['withdrawn_lanes']]
+    if race_codes is not None:codes=[code for code in codes if code in set(race_codes)]
     if not codes:raise TermError('NO_ELIGIBLE_PLACE_RACES')
     entries={};selected=None;policy=None
     for code in codes:
