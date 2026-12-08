@@ -1,7 +1,4 @@
-"""Three-venue simultaneous exhibition test using real fixture model workers.
-The Ubuntu NoticeProducer library is used directly for a common artificial
-acquisition ID; PR3's operational STEP7-A/B linkage gap remains a hard hold.
-"""
+"""Real workers through final signed independent-stream contracts; fixture only."""
 import copy,json,os,time,threading,tempfile,resource,hashlib
 from datetime import datetime,timedelta
 from pathlib import Path
@@ -11,7 +8,7 @@ from analysis.prerace.snapshot_contract import B,KEYS,SCHEMA
 from analysis.prerace.generation_store import GenerationStore
 from analysis.prerace.notices import NoticeJournal
 from analysis.prerace.local_database import LocalDatabase
-from analysis.prerace.tests.input_fixtures import Signer
+from analysis.prerace.tests.input_fixtures import Signer,package
 from analysis.prediction_flow.orchestrator import Orchestrator
 from analysis.prediction_flow.exhibition import ExhibitionStore
 from analysis.prediction_flow.historical import capture_day,audit_day
@@ -20,6 +17,9 @@ from analysis.bridge_adapters.delivery import LatestDelivery,ReturnDelivery
 from analysis.bridge_adapters.queue import ExhibitionQueue,ticket_from_inputs
 from analysis.bridge_adapters.tests.unix_fixture import load_producer,UnixBridgeFixture
 from analysis.bridge_adapters.tests.test_bridge import FixtureSource
+from analysis.bridge_adapters.tests.final_contract_fixture import UbuntuEndpointFixture
+from analysis.bridge_adapters.evidence import SideEvidence
+from analysis.bridge_adapters.tests.test_final_contract import wire
 
 ROOT=Path(__file__).resolve().parents[3]
 def run(root,conn,cfg,p,assets,settings,audit,phase='daytime'):
@@ -59,7 +59,7 @@ def run(root,conn,cfg,p,assets,settings,audit,phase='daytime'):
  with LocalDatabase(cfg,'2026-12-05')as db:
   rows=capture_day(db,'2026-12-04');proof=audit_day(db,'2026-12-04',rows)
  assert proof['state']=='verified_equal'
- a={'tables':rows,'event_id':full['event_id'],'source_snapshot_id':full['source_snapshot_id'],'as_of':full['as_of'],'scope':{'from':'2026-12-04','to':'2026-12-04'}}
+ a={'format':'dashboard-acquisition-completion/v1','event_id':'a'*32,'producer':'ARTIFICIAL-producer','source_host':'ARTIFICIAL','database':'devdb','run_day':'2026-12-05','finished_at':int(base.timestamp()),'covers_through':'2026-12-04','status':'success','exit_code':0,'tables':{t:'success'for t in ('race_master','race_result_detail','race_payouts')}}
  epoch=[time.monotonic()];clock=lambda:base+timedelta(seconds=time.monotonic()-epoch[0])
  with tempfile.TemporaryDirectory(prefix='bridge-fixture-')as td:
   peerroot=Path(td);peerroot.chmod(0o700);signer=Signer(peerroot)
@@ -67,20 +67,37 @@ def run(root,conn,cfg,p,assets,settings,audit,phase='daytime'):
    pub=NoticeProducer(peerroot/name,producer=signer.trust['producer'],epoch=signer.trust['epoch'],identity=signer.trust['identity'],signing_key=signer.key,fixture=True)
    pub.publish(state=state,scope=scope,source_snapshot_id=package['source_snapshot_id'],package_sha256=digest(package),event_id=package['event_id'],finished_at=base,issued_at=base)
    return pub
-  ap=producer('a',a,'historical_results_ready',a['scope']);bp=producer('b',full,'prediction_inputs_ready',full['scope'])
-  streams={'historical':{'root':ap.root,'package':a},'prediction':{'root':bp.root,'package':full}}
+  from step7_bridge.readiness import publish_historical_results_ready,publish_exhibition_ready
+  from step7_bridge.acquisition import build_acquisition_link,sign_acquisition_link
+  from analysis.prerace.term_contract import canonical
+  ap=NoticeProducer(peerroot/'a',producer=signer.trust['producer'],epoch=signer.trust['epoch'],identity=signer.trust['identity'],signing_key=signer.key,fixture=True)
+  publish=ap.publish;ap.publish=lambda **kw:publish(**kw,issued_at=base)
+  cp=peerroot/'completion.json';cp.write_bytes(canonical(a))
+  cs=signer.sign(a,'completion-proof',namespace='dashboard-acquisition')
+  publish_historical_results_ready(ap,completion_path=cp,signature_path=cs,allowed_signers=signer.allowed,allowed_signers_sha256=signer.trust['allowed_signers_sha256'],identity=signer.trust['identity'])
+  bp=producer('b',full,'prediction_inputs_ready',full['scope'])
+  history=package(assets,target='2026-12-04',kind='history_b',asof=base);history['source_snapshot_id']='ARTIFICIAL-history-B-independent'
+  hp=peerroot/'history.json';hp.write_bytes(canonical(history))
+  bpath=peerroot/'b.json';bpath.write_bytes(canonical(full))
+  link=build_acquisition_link(attempt_id='daily-ARTIFICIAL',target_day='2026-12-05',sequence=1,historical_completion_path=cp,historical_signature_path=cs,history_package_path=hp,b_package_path=bpath,allowed_signers=signer.allowed,allowed_signers_sha256=signer.trust['allowed_signers_sha256'],identity=signer.trust['identity'],term_asset_root=assets,created_at=base)
+  lp=peerroot/'link.json';lp.write_bytes(canonical(link));sign_acquisition_link(lp,signing_key=signer.key)
+  streams={'historical':{'root':ap.root,'package':a},'prediction':{'root':bp.root,'package':full,'side_evidence':{'link':wire(lp),'history_package':__import__('base64').b64encode(canonical(history)).decode()}}}
   exhibitions={};pubs={}
   for i,place in enumerate(('KRY','TMG','OMR')):
    code='20261205'+place+'04';entry=[x for x in full['tables']['race_entry']if x['race_code']==code]
    ex={'format':'boatrace-exhibition-input/v1','event_id':('c','d','e')[i]*32,'source_snapshot_id':'ARTIFICIAL-EX-'+place,'b_generation':digest(full),'race_code':code,'captured_at':base.isoformat(),'as_of':base.isoformat(),'deadline_at':next(x['deadline_at']for x in full['races']if x['race_code']==code),'phase':'before_deadline','venue_average':{'value':'6.735','observed_at':base.isoformat(),'source_reference':'ARTIFICIAL pinned average'},'rows':[{'lane_number':x['lane_number'],'player_id':x['player_id'],'entry_course':x['lane_number'],'observed_at':base.isoformat(),'nonpublic_fields':[],'exhibition_time':format(6.70+x['lane_number']*.01,'.2f'),'start_timing':'0.15','lap_time':format(36+x['lane_number']*.1,'.2f'),'around_time':format(5+x['lane_number']*.1,'.2f'),'straight_time':format(7+x['lane_number']*.1,'.2f')}for x in entry]}
-   ep=producer('ex-'+place,ex,'prediction_inputs_ready',full['scope']);pubs[code]=ep;exhibitions[digest(ex)]=ex
-   streams['exhibition:'+code]={'root':ep.root,'packages':{digest(ex):ex}}
+   ep=NoticeProducer(peerroot/('ex-'+place),producer=signer.trust['producer'],epoch=signer.trust['epoch'],identity=signer.trust['identity'],signing_key=signer.key,fixture=True)
+   publish_ex=ep.publish;ep.publish=lambda _publish=publish_ex,**kw:_publish(**kw,issued_at=kw['finished_at'])
+   path=peerroot/(place+'-ex.json');path.write_bytes(canonical(ex))
+   ready=publish_exhibition_ready(ep,package_path=path,b_package_path=bpath,term_asset_root=assets,finished_at=base,correction_generation=0,evidence_root=peerroot/('ready-'+place))
+   pubs[code]=ep;exhibitions[digest(ex)]=ex
+   streams['exhibition:'+code]={'root':ep.root,'packages':{digest(ex):ex},'side_evidence':{'ready':wire(Path(ready['evidence_path']))}}
   receiver=receiver_type(peerroot/'receiver')
-  with UnixBridgeFixture(peerroot,signer=signer,clock=clock,streams=streams,receiver=receiver)as peer:
+  with UbuntuEndpointFixture(peerroot,signer=signer,clock=clock,streams=streams,receiver=receiver)as peer:
    trust={k:v for k,v in signer.trust.items()if k not in ('fixture','max_age_seconds')};trust['max_age_seconds']=30
    channel=ChallengeChannel(root=peerroot/'channel',transport=UnixFixtureTransport(peer.path,timeout=10),trust=trust,clock=clock)
    returned=ReturnDelivery(channel,peerroot/'outbox')
-   bootstrap=LatestDelivery(channel,trust_by_stream={x:signer.trust for x in ('historical','prediction')},root=peerroot/'initial-delivery',clock=clock)
+   bootstrap=LatestDelivery(channel,trust_by_stream={x:signer.trust for x in ('historical','prediction')},root=peerroot/'initial-delivery',clock=clock,side_evidence=SideEvidence(peerroot/'bootstrap-side',trust={**signer.trust,'max_age_seconds':300},clock=clock))
    journalroot=private(peerroot/'initial-journal');notice=bootstrap.refresh(NoticeJournal(journalroot))['prediction']
    inputroot=private(root/'bridge-inputs');GenerationStore(inputroot).accept(full,notice,assets,scope={'kind':'current_inputs','from':'2026-12-05','to':'2026-12-05','max_rows':20000})
    epoch[0]=time.monotonic()
@@ -99,13 +116,15 @@ def run(root,conn,cfg,p,assets,settings,audit,phase='daytime'):
     new['venue_average']['observed_at']=now
     with generation_lock:
      exhibitions[digest(new)]=new;streams['exhibition:'+new['race_code']]['packages'][digest(new)]=new
-     pubs[new['race_code']].publish(state='prediction_inputs_ready',scope=full['scope'],source_snapshot_id=new['source_snapshot_id'],package_sha256=digest(new),event_id=new['event_id'],finished_at=instant(now),issued_at=instant(now))
+     path=peerroot/'KRY-ex-v2.json';path.write_bytes(canonical(new))
+     ready=publish_exhibition_ready(pubs[new['race_code']],package_path=path,b_package_path=bpath,term_asset_root=assets,finished_at=instant(now),correction_generation=1,evidence_root=peerroot/'ready-KRY')
+     streams['exhibition:'+new['race_code']]['side_evidence']={'ready':wire(Path(ready['evidence_path']))}
      t=ticket(new);queue.enqueue(t);updates.append(digest(new))
    updater=threading.Thread(target=update);updater.start()
    def compute(t):
     with generation_lock:ex=exhibitions[t['exhibition_generation']]
     work=private(root/('flow-'+t['exhibition_generation'][:16]))
-    latest=LatestDelivery(channel,trust_by_stream={x:signer.trust for x in ('historical','prediction','exhibition')},root=work/'delivery',clock=clock,selectors={'exhibition':{'race_code':t['race_code']}},journal_root=persistent_notices)
+    latest=LatestDelivery(channel,trust_by_stream={x:signer.trust for x in ('historical','prediction','exhibition')},root=work/'delivery',clock=clock,selectors={'exhibition':{'race_code':t['race_code']}},journal_root=persistent_notices,side_evidence=SideEvidence(peerroot/'persistent-side',trust={**signer.trust,'max_age_seconds':300},clock=clock))
     # One worker per race; the outer global queue enforces total parallelism two.
     flow=Orchestrator(root=private(work/'orchestration'),db_config=config,input_store=inputroot,assets=assets,runtime_settings=settings,latest=latest,receiver=returned,clock=clock,workers=1,memory_budget_mib=384,guard=lambda:queue.assert_current(t))
     verified=latest.refresh(flow.journal)['exhibition']
@@ -130,6 +149,6 @@ def run(root,conn,cfg,p,assets,settings,audit,phase='daytime'):
    assert all(x['exhibition_generation']!=old and x['formal_eligible']is False for x in stored)
    assert not returned.store.pending()and not channel.pending()
    after=resource.getrusage(resource.RUSAGE_CHILDREN)
-   metrics={'queue':result,'completed_race_flows':summaries,'owned_child_cpu_seconds':after.ru_utime+after.ru_stime-cpu.ru_utime-cpu.ru_stime,'owned_child_maxrss_kib_reference':after.ru_maxrss,'child_rss_is_not_aggregate_peak':True,'mock_ubuntu_objects':len(stored),'notice_transport_requests':len(peer.requests),'restarted_no_reexecution':True,'old_generation_returned':False,'source_catalog_races':288,'actual_prediction_races':3,'fixture_only':True,'operational_readiness_link':'BLOCKED; test directly uses library with one artificial acquisition identity'}
+   metrics={'queue':result,'completed_race_flows':summaries,'owned_child_cpu_seconds':after.ru_utime+after.ru_stime-cpu.ru_utime-cpu.ru_stime,'owned_child_maxrss_kib_reference':after.ru_maxrss,'child_rss_is_not_aggregate_peak':True,'mock_ubuntu_objects':len(stored),'notice_transport_requests':len(peer.requests),'restarted_no_reexecution':True,'old_generation_returned':False,'source_catalog_races':288,'actual_prediction_races':3,'fixture_only':True,'operational_readiness_link':'verified signed daily acquisition link; independent identities; fixture only'}
    (audit/'simultaneous-exhibitions.json').write_text(json.dumps(metrics,indent=2,default=str));(audit/'simultaneous-exhibitions.json').chmod(0o600)
    return {'queue_statuses':statuses,'max_parallel_jobs':2,'seconds':time.monotonic()-start,'returned':len(stored),'restarted_no_reexecution':True,'fixture_only':True}

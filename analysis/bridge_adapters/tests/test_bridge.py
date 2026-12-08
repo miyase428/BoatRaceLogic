@@ -210,19 +210,24 @@ class BridgeIntegration(unittest.TestCase):
   from step7_bridge.contracts import SCHEMA
   from analysis.prerace.snapshot_contract import SCHEMA as local
   self.assertEqual(SCHEMA,local)
- def registration_fixture(self,*,switch=False,namespace='boatrace-racer-period-registration'):
+ def registration_fixture(self,*,version='v2',switch=False,namespace='boatrace-racer-period-registration'):
   sys=__import__('sys');sys.path.insert(0,str(Path(SOURCE)/'boatrace/scripts/racer_results'))
   from registration_approval import verify_registration_approval
   files={}
   for name,raw in [('artifact',b'ARTIFICIAL opaque archive'),('csv',b'ARTIFICIAL csv'),('manifest',b'{}')]:
    f=self.root/(name+'-registration');f.write_bytes(raw);f.chmod(0o600);files[name]=f
-  report={'format':'boatrace-racer-period-model-compatibility/v1','file_code':'2610','registration_safe':True,'formal_prediction_switch_authorized':switch,'status':'PASS'}
+  report={'format':'boatrace-racer-period-model-compatibility/'+version,'file_code':'2610','prediction_term_policy':'official-effective','model_assets_sha256':{'ARTIFICIAL':'a'*64},'configuration_sha256':'b'*64,'verification_evidence_sha256':'c'*64,'registration_safe':True,'formal_prediction_switch_authorized':switch,'status':'PASS'}
   rp=self.root/'model-compatibility.json';rp.write_bytes(canonical(report));rp.chmod(0o600)
   approval={'format':'boatrace-racer-period-registration-approval/v1','action':'REGISTER_OFFICIAL_TERM','file_code':'2610','application_start':'2027-01-01','artifact_sha256':hashlib.sha256(files['artifact'].read_bytes()).hexdigest(),'csv_sha256':hashlib.sha256(files['csv'].read_bytes()).hexdigest(),'manifest_sha256':hashlib.sha256(files['manifest'].read_bytes()).hexdigest(),'model_compatibility_report_sha256':hashlib.sha256(rp.read_bytes()).hexdigest(),'approved_at':'2027-01-01T00:00:00+09:00','approved_by':'ARTIFICIAL-fixture'}
   ap=self.root/'registration-approval.json';ap.write_bytes(canonical(approval));ap.chmod(0o600);sig=self.signer.sign(approval,'registration-signature',namespace=namespace)
   return verify_registration_approval(file_code='2610',application_start=date(2027,1,1),artifact_path=files['artifact'],csv_path=files['csv'],manifest_path=files['manifest'],approval_path=ap,signature_path=sig,allowed_signers=self.signer.allowed,identity=self.signer.trust['identity'],model_compatibility_report=rp)
  def test_registration_approval_cannot_activate_model(self):
   proof=self.registration_fixture();self.assertTrue(proof['approved']);self.assertNotIn('formal_prediction_switch_authorized',proof)
+
+ def test_legacy_compatibility_v1_rejected(self):
+  sys=__import__('sys');sys.path.insert(0,str(Path(SOURCE)/'boatrace/scripts/racer_results'))
+  from registration_approval import RacerPeriodApprovalRequired
+  with self.assertRaises(RacerPeriodApprovalRequired):self.registration_fixture(version='v1')
  def test_model_switch_approval_is_not_registration_approval(self):
   sys=__import__('sys');sys.path.insert(0,str(Path(SOURCE)/'boatrace/scripts/racer_results'))
   from registration_approval import RacerPeriodApprovalRequired

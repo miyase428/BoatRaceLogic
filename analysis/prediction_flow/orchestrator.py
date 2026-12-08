@@ -39,12 +39,13 @@ class Orchestrator:
    ready=self.latest.refresh(self.journal);roles={'historical','prediction'}|({'exhibition'}if ex else set())
    if set(ready)!=roles:raise TermError('BOTH_READINESS_STATES_REQUIRED')
    a,p=ready['historical'],ready['prediction'];day=instant(b['as_of']).date()
-   if a.state!='historical_results_ready'or p.state!='prediction_inputs_ready'or a.event_id!=p.event_id or a.source_snapshot_id!=p.source_snapshot_id:raise TermError('READINESS_EVENT_PAIR_MISMATCH')
+   if getattr(self.latest,'side',None)is None and (a.state!='historical_results_ready'or p.state!='prediction_inputs_ready'or a.event_id!=p.event_id or a.source_snapshot_id!=p.source_snapshot_id):raise TermError('READINESS_EVENT_PAIR_MISMATCH')
    if a.scope['to']!=str(day-timedelta(days=1))or p.scope!={'from':str(day),'to':str(day)}:raise TermError('READINESS_SCOPE_PAIR_MISMATCH')
    for n,expected in [(p,b)]+([(ready['exhibition'],ex)]if ex else[]):
     if n.state!='prediction_inputs_ready'or n.package_sha256!=digest(expected)or n.event_id!=expected['event_id']or n.source_snapshot_id!=expected['source_snapshot_id']:raise TermError('INPUT_EVENT_SUPERSEDED')
     if not n.fixture:raise TermError('REAL_NOTICE_EXECUTOR_NOT_APPROVED')
     if not 0<=(self.clock()-instant(expected['as_of'])).total_seconds()<=self.cfg['max_snapshot_age_seconds']:raise TermError('FLOW_INPUT_STALE')
+   if getattr(self.latest,'side',None)is not None:self.latest.verify_pair(ready,b,ex)
    with self.return_lock:self.receiver.clear()
    self.last_historical_notice=a
    if getattr(self,'expected_history_hash',a.package_sha256)!=a.package_sha256:raise TermError('HISTORICAL_EVENT_SUPERSEDED')
@@ -155,7 +156,9 @@ class Orchestrator:
     record={'status':'completed','job_id':key,'kind':request['kind'],'place':request['place'],'returned':len(packets),'held_races':held_races,'result_hashes':[p['sha256']for p in packets],'metrics':value['metrics']}
    except Exception as e:
     record={'status':'held','job_id':key,'kind':request['kind'],'place':request['place'],'returned':0,'reason':str(e)if isinstance(e,TermError)else type(e).__name__}
-   write_new(done,record);return record
+   write_new(done,record)
+   if record['status']=='held'and record['reason'].startswith(('UPSTREAM_','BRIDGE_','LATEST_ATTEMPT_FAILED','UNRESOLVED_','SIGNATURE_','NOTICE_','LINK_','SIDE_')):raise TermError(record['reason'])
+   return record
   with ThreadPoolExecutor(max_workers=self.workers)as pool:
    futures=[pool.submit(job,q)for q in jobs]
    for future in as_completed(futures):outcomes.append(future.result())

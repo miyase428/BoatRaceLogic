@@ -13,6 +13,7 @@
   "analysis/bridge_adapters/__init__.py",
   "analysis/bridge_adapters/delegation.py",
   "analysis/bridge_adapters/delivery.py",
+  "analysis/bridge_adapters/evidence.py",
   "analysis/bridge_adapters/queue.py",
   "analysis/bridge_adapters/transport.py",
   "analysis/course34_wall_live_input_provider.py",

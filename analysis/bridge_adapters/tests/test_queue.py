@@ -96,4 +96,11 @@ class QueueContracts(unittest.TestCase):
   def calculate(_):raise TermError('INPUT_EVENT_SUPERSEDED')
   self.assertEqual(self.queue.run(calculate)['jobs'][0]['status'],'superseded')
 
+ def test_signed_link_failure_stops_following(self):
+  for n in range(1,4):self.queue.enqueue(self.ticket(n))
+  def fail(_):raise TermError('LINK_LATEST_FAILED')
+  result=self.queue.run(fail);self.assertLessEqual(len(result['jobs']),2)
+  self.assertTrue(any(x['global_hold']for x in result['jobs']));self.assertTrue(all(x['status']=='held'for x in result['jobs']))
+  with self.assertRaisesRegex(TermError,'GLOBAL_HOLD_NO_RETRY'):self.queue.run(fail)
+
 if __name__=='__main__':unittest.main()
