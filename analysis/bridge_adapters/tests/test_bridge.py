@@ -210,7 +210,7 @@ class BridgeIntegration(unittest.TestCase):
   from step7_bridge.contracts import SCHEMA
   from analysis.prerace.snapshot_contract import SCHEMA as local
   self.assertEqual(SCHEMA,local)
- def registration_fixture(self,*,version='v2',switch=False,namespace='boatrace-racer-period-registration'):
+ def registration_fixture(self,*,version='v2',switch=False,namespace='boatrace-racer-period-registration',tamper_provenance=False):
   sys=__import__('sys');sys.path.insert(0,str(Path(SOURCE)/'boatrace/scripts/racer_results'))
   from registration_approval import verify_registration_approval
   files={}
@@ -222,9 +222,15 @@ class BridgeIntegration(unittest.TestCase):
    path=evidence/name;path.write_bytes(raw);path.chmod(0o600);descriptors[name]={'path':name,'sha256':hashlib.sha256(raw).hexdigest()}
   report={'format':'boatrace-racer-period-model-compatibility/'+version,'file_code':'2610','prediction_term_policy':'official-effective','model_assets_sha256':{'ARTIFICIAL':descriptors['model']['sha256']},'configuration_sha256':descriptors['configuration']['sha256'],'verification_evidence_sha256':descriptors['verification']['sha256'],'evidence_root':str(evidence),'model_assets':{'ARTIFICIAL':descriptors['model']},'configuration':descriptors['configuration'],'verification_evidence':descriptors['verification'],'prediction_path_audit':{**descriptors['path-audit'],'official_effective_verified':True,'max_term_info_references':0},'registration_safe':True,'formal_prediction_switch_authorized':switch,'status':'PASS'}
   rp=self.root/'model-compatibility.json';rp.write_bytes(canonical(report));rp.chmod(0o600)
-  approval={'format':'boatrace-racer-period-registration-approval/v1','action':'REGISTER_OFFICIAL_TERM','file_code':'2610','application_start':'2027-01-01','artifact_sha256':hashlib.sha256(files['artifact'].read_bytes()).hexdigest(),'csv_sha256':hashlib.sha256(files['csv'].read_bytes()).hexdigest(),'manifest_sha256':hashlib.sha256(files['manifest'].read_bytes()).hexdigest(),'model_compatibility_report_sha256':hashlib.sha256(rp.read_bytes()).hexdigest(),'approved_at':'2027-01-01T00:00:00+09:00','approved_by':'ARTIFICIAL-fixture'}
+  provenance_sources={}
+  for name in ('recovery_manifest','recovery_sha256sums','handoff_provenance','handoff_source_evidence'):
+   path=self.root/(name+'-provenance');path.write_bytes(('ARTIFICIAL '+name).encode());path.chmod(0o600);provenance_sources[name]=path
+  provenance={'format':'boatrace-racer-period-provenance-reconciliation/v1','file_code':'2610','archive_sha256':hashlib.sha256(files['artifact'].read_bytes()).hexdigest(),'original_retrieved_at':'2026-12-04T19:38:42+09:00','current_manifest':{'sha256':hashlib.sha256(files['manifest'].read_bytes()).hexdigest(),'retrieved_at':'2026-12-07T10:35:49+09:00','disposition':'superseded_for_acquisition_time_only'},'evidence':{name:{'path':str(path.resolve()),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}for name,path in provenance_sources.items()},'source_authenticity':'ARTIFICIAL fixture only'}
+  pp=self.root/'provenance-reconciliation.json';pp.write_bytes(canonical(provenance));pp.chmod(0o600)
+  approval={'format':'boatrace-racer-period-registration-approval/v1','action':'REGISTER_OFFICIAL_TERM','file_code':'2610','application_start':'2027-01-01','artifact_sha256':hashlib.sha256(files['artifact'].read_bytes()).hexdigest(),'csv_sha256':hashlib.sha256(files['csv'].read_bytes()).hexdigest(),'manifest_sha256':hashlib.sha256(files['manifest'].read_bytes()).hexdigest(),'model_compatibility_report_sha256':hashlib.sha256(rp.read_bytes()).hexdigest(),'provenance_reconciliation_sha256':hashlib.sha256(pp.read_bytes()).hexdigest(),'approved_at':'2027-01-01T00:00:00+09:00','approved_by':'ARTIFICIAL-fixture'}
   ap=self.root/'registration-approval.json';ap.write_bytes(canonical(approval));ap.chmod(0o600);sig=self.signer.sign(approval,'registration-signature',namespace=namespace)
-  return verify_registration_approval(file_code='2610',application_start=date(2027,1,1),artifact_path=files['artifact'],csv_path=files['csv'],manifest_path=files['manifest'],approval_path=ap,signature_path=sig,allowed_signers=self.signer.allowed,identity=self.signer.trust['identity'],model_compatibility_report=rp)
+  if tamper_provenance:provenance_sources['recovery_manifest'].write_bytes(b'ARTIFICIAL changed provenance')
+  return verify_registration_approval(file_code='2610',application_start=date(2027,1,1),artifact_path=files['artifact'],csv_path=files['csv'],manifest_path=files['manifest'],approval_path=ap,signature_path=sig,allowed_signers=self.signer.allowed,identity=self.signer.trust['identity'],model_compatibility_report=rp,provenance_reconciliation=pp)
  def test_registration_approval_cannot_activate_model(self):
   proof=self.registration_fixture();self.assertTrue(proof['approved']);self.assertNotIn('formal_prediction_switch_authorized',proof)
 
@@ -240,6 +246,10 @@ class BridgeIntegration(unittest.TestCase):
   sys=__import__('sys');sys.path.insert(0,str(Path(SOURCE)/'boatrace/scripts/racer_results'))
   from registration_approval import RacerPeriodApprovalRequired
   with self.assertRaises(RacerPeriodApprovalRequired):self.registration_fixture(namespace='boatrace-bridge-transport')
+ def test_registration_changed_provenance_source_rejected(self):
+  sys=__import__('sys');sys.path.insert(0,str(Path(SOURCE)/'boatrace/scripts/racer_results'))
+  from registration_approval import RacerPeriodApprovalRequired
+  with self.assertRaises(RacerPeriodApprovalRequired):self.registration_fixture(tamper_provenance=True)
  def test_history_overlay_additions_preserved(self):
   hp=package(self.assets,target='2026-12-07',kind='history_b',asof=self.now)
   empty={t:[]for t in hp['tables']};plan=history_overlay_plan(hp,empty,self.assets)

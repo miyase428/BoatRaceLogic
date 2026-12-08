@@ -1,7 +1,7 @@
 # Final Ubuntu bridge contract: disabled isolated preparation
 
 Producer: miyase428/data-pipeline PR #3, pinned to
-8b8b97b725fd4b7c8e253b026b67cf433573ed63 (OPEN at review).
+af9ba350bb7f16ce875410c4dcbce40bca86b4fd (OPEN at review).
 config/ubuntu_bridge_source.json pins every imported source file; no upstream
 code or actual data is vendored into the product repository.
 
@@ -70,6 +70,9 @@ blind resend. A complete duplicate is idempotent.
 
 Registration approval fixtures use compatibility/v2 with explicit
 official-effective policy and model/configuration/verification evidence hashes.
+A separately hashed provenance-reconciliation object binds the artificial
+archive and current manifest to four artificial source-evidence files; changing
+any source is rejected. No real approval or racer-period data is included.
 A registration approval never authorizes a formal model switch.
 2604 remains the December 2026 official term; 2610 is January-June 2027.
 Twelve venue model training-term lineage remains UNKNOWN, comparison only.
