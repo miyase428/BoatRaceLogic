@@ -81,7 +81,7 @@ class ExhibitionQueue:
      if not isinstance(value,dict)or value.get('formal_eligible')is not False:raise TermError('QUEUE_FORMAL_OUTPUT_FORBIDDEN')
      result={'status':'completed','result_sha256':digest(value),'formal_eligible':False}
     except TermError as e:
-     global_hold=str(e).startswith(('UPSTREAM_','BRIDGE_','LATEST_ATTEMPT_FAILED','UNRESOLVED_','SIGNATURE_','NOTICE_'))
+     global_hold=str(e).startswith(('UPSTREAM_','BRIDGE_','LATEST_ATTEMPT_FAILED','UNRESOLVED_','SIGNATURE_','NOTICE_','LINK_','SIDE_'))
      if global_hold:
       try:write_new(self.root/'global-hold.json',{'ticket':key,'reason':str(e),'automatic_retry':False})
       except FileExistsError:pass

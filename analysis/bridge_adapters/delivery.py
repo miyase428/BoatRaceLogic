@@ -11,21 +11,21 @@ from analysis.prediction_flow.results import validate_result
 from .transport import STREAMS,strict,unb64,private_store
 
 class LatestDelivery:
- def __init__(self,channel,*,trust_by_stream,root,clock,selectors=None,journal_root=None):
+ def __init__(self,channel,*,trust_by_stream,root,clock,selectors=None,journal_root=None,side_evidence=None):
   if set(trust_by_stream)-set(STREAMS)or not trust_by_stream:raise TermError('DELIVERY_STREAM_TRUST')
-  self.channel=channel;self.trust=trust_by_stream;self.root=private_store(root).root;self.clock=clock;self.packages={};self.selectors={}if selectors is None else selectors;self.notice_root=None if journal_root is None else private_store(journal_root).root
+  self.side=side_evidence;self.side_packets={};self.channel=channel;self.trust=trust_by_stream;self.root=private_store(root).root;self.clock=clock;self.packages={};self.selectors={}if selectors is None else selectors;self.notice_root=None if journal_root is None else private_store(journal_root).root
  def refresh(self,journal):
   with self.channel._thread_lock:return self._refresh(journal)
  def _refresh(self,journal):
   # No success cache can survive an incomplete/failed latest refresh.
-  self.packages={};notices={};packages={}
+  self.packages={};self.side_packets={};notices={};packages={};sides={}
   try:
    for role,trust in self.trust.items():
     selector=self.selectors.get(role,{})
     if selector and(role!='exhibition'or set(selector)!={'race_code'}or not __import__('re').fullmatch('[0-9]{8}[A-Z]{3}[0-9]{2}',selector['race_code'])):raise TermError('DELIVERY_SELECTOR')
     wire=self.channel.request('latest',role,selector)
     if set(wire)=={'error'}and __import__('re').fullmatch('[A-Z0-9_]{1,100}',wire['error']):raise TermError('UPSTREAM_'+wire['error'])
-    if set(wire)!={'stream','files'}or wire['stream']!=role:raise TermError('DELIVERY_STREAM_BINDING')
+    if set(wire)!=({'stream','files','side_evidence'}if self.side is not None and role in ('prediction','exhibition')else{'stream','files'})or wire['stream']!=role:raise TermError('DELIVERY_STREAM_BINDING')
     files=wire['files']
     if set(files)!={'index','event','index_signature','event_signature','package'}:raise TermError('DELIVERY_PACKET_FIELDS')
     raw={k:unb64(v,16*1024*1024)for k,v in files.items()}
@@ -50,9 +50,24 @@ class LatestDelivery:
     # STEP7-A completion objects have no source_snapshot_id; never invent one.
     if package.get('format')!='dashboard-acquisition-completion/v1'and package.get('source_snapshot_id')!=notice.source_snapshot_id:raise TermError('DELIVERY_PACKAGE_SNAPSHOT')
     notices[role]=notice;packages[role]=package
-   self.packages=packages;return notices
+    if 'side_evidence'in wire:sides[role]=wire['side_evidence']
+   self.packages=packages;self.side_packets=sides;return notices
   except Exception:
-   self.packages={};raise
+   self.packages={};self.side_packets={};raise
+
+ def verify_pair(self,notices,b,ex=None):
+  if self.side is None:return verify_readiness_pair(notices,b)
+  side=self.side_packets.get('prediction',{})
+  if set(side)!={'link','history_package'}:raise TermError('LINK_DELIVERY_FIELDS')
+  history=strict(unb64(side['history_package'],16*1024*1024))
+  from analysis.prerace.snapshot_contract import validate_package
+  validate_package(history)
+  self.side.link(side['link'],notices=notices,completion=self.packages['historical'],history=history,b=b)
+  if ex is not None:
+   evidence=self.side_packets.get('exhibition',{})
+   if set(evidence)!={'ready'}:raise TermError('EX_READY_DELIVERY_FIELDS')
+   self.side.exhibition(evidence['ready'],notice=notices['exhibition'],b=b,ex=ex)
+  return True
 
 def verify_readiness_pair(notices,b,*,strict_legacy_pair=True):
  if set(notices)-{'historical','prediction','exhibition'}or not {'historical','prediction'}<=set(notices):raise TermError('DELIVERY_INDEPENDENT_SCOPES')
@@ -73,6 +88,9 @@ class ReturnDelivery:
    self.store.clear()
    if self.channel.pending():raise TermError('BRIDGE_PENDING_NO_RETRY')
  def _proof(self,proof,p):
+  if set(proof)=={'status','sha256','object_verified'}:
+   if proof['status']not in ('accepted','duplicate')or proof['sha256']!=digest(p)or proof['object_verified']is not True:raise TermError('RETURN_ACK_BINDING')
+   validate_result(p);return proof
   required={'status','sha256','object_verified','sequence','b_generation','exhibition_generation','models_sha256','formal_eligible'}
   if set(proof)!=required or proof['status']not in ('accepted','duplicate')or proof['sha256']!=digest(p)or proof['object_verified']is not True or proof['sequence']!=p['sequence']or proof['b_generation']!=p['b_generation']or proof['exhibition_generation']!=p['exhibition_generation']or proof['models_sha256']!=digest(p['models'])or proof['formal_eligible']is not False:raise TermError('RETURN_ACK_BINDING')
   return proof

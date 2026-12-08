@@ -4,7 +4,7 @@
   "historical_apply_enabled": false,
   "prediction_enabled": false,
   "production_return_enabled": false,
-  "source_ref": "35ac3da5282b4accfe23d62defb24e6ed8f31a21",
+  "source_ref": "ed6da53b65da3f96ef2b9994721f820f09fbed40",
   "transport_contract": "boatrace-bridge-transport-proposal/v1",
   "signing_namespace": "boatrace-bridge-transport",
   "max_parallel": 2,
