@@ -1,7 +1,7 @@
 # Final Ubuntu bridge contract: disabled isolated preparation
 
 Producer: miyase428/data-pipeline PR #3, pinned to
-ed6da53b65da3f96ef2b9994721f820f09fbed40 (OPEN at review).
+8b8b97b725fd4b7c8e253b026b67cf433573ed63 (OPEN at review).
 config/ubuntu_bridge_source.json pins every imported source file; no upstream
 code or actual data is vendored into the product repository.
 
@@ -9,11 +9,13 @@ code or actual data is vendored into the product repository.
 
 Legacy fixtures retain strict event/snapshot equality. An explicit SideEvidence
 instance opts LatestDelivery into the new contract; absence is not permission
-to relax the legacy rule. A signed boatrace-daily-acquisition-link/v1 uses the
+to relax the legacy rule. A signed boatrace-daily-acquisition-link/v2 uses the
 dedicated boatrace-acquisition-link SSH signature namespace and exact raw bytes.
 It binds attempt ID, sequence, target day, creation time, STEP7A completion hash
-and event, independent history-B snapshot/hash/coverage, and current-B
-event/snapshot/hash/scope. Independent IDs are never rewritten to match.
+and event, historical-results A snapshot/table hashes/coverage, independent
+history-B snapshot/hash/coverage, and current-B event/snapshot/hash/scope.
+Historical A, history B and current B remain distinct; independent IDs are
+never rewritten to match.
 
 Fresh authenticated latest v2 indexes/events are still mandatory for both
 streams. A later failed notice or signed failed link stops processing. Link
@@ -26,8 +28,9 @@ added to the upstream signed object.
 
 The new endpoint's latest callback carries the existing {stream, files}
 payload plus an explicit side_evidence field on prediction/exhibition streams.
-Prediction side_evidence is {link: {payload, signature}, history_package};
-exhibition side_evidence is {ready: {payload, signature}}. All values holding
+Prediction side_evidence is {link: {payload, signature}, historical_results,
+history_package}; exhibition side_evidence is {ready: {payload, signature},
+delivery: {payload, signature}}. All values holding
 bytes are bounded strict Base64. Link/history objects are immutable, exact
 signed bytes are preserved, history structure is validated. This callback
 mapping is tested in isolation; production publication/transport routing still
@@ -39,6 +42,9 @@ The dedicated boatrace-exhibition-ready signature binds race, event, exact B
 generation, exhibition hash/snapshot, observed as-of, deadline and correction
 generation. It must match the latest v2 notice and the pinned input generation.
 Deadline/freshness and durable per-race correction high-water marks are checked.
+The separately signed boatrace-exhibition-ready-delivery/v1 also binds the
+latest notice sequence, raw notice index/event hashes and side-evidence hash;
+evidence from another B generation, correction, notice or delivery is rejected.
 An old calculation is rejected by input-event comparison before side-evidence
 validation, so superseded work is correctly classified and never returned.
 A stale/invalid signed daily link or notice is a global queue hold. A failure

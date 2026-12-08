@@ -216,7 +216,11 @@ class BridgeIntegration(unittest.TestCase):
   files={}
   for name,raw in [('artifact',b'ARTIFICIAL opaque archive'),('csv',b'ARTIFICIAL csv'),('manifest',b'{}')]:
    f=self.root/(name+'-registration');f.write_bytes(raw);f.chmod(0o600);files[name]=f
-  report={'format':'boatrace-racer-period-model-compatibility/'+version,'file_code':'2610','prediction_term_policy':'official-effective','model_assets_sha256':{'ARTIFICIAL':'a'*64},'configuration_sha256':'b'*64,'verification_evidence_sha256':'c'*64,'registration_safe':True,'formal_prediction_switch_authorized':switch,'status':'PASS'}
+  evidence=self.root/'model-evidence';evidence.mkdir(mode=0o700)
+  descriptors={}
+  for name,raw in [('model',b'ARTIFICIAL model'),('configuration',b'ARTIFICIAL configuration'),('verification',b'ARTIFICIAL verification'),('path-audit',b'ARTIFICIAL path audit')]:
+   path=evidence/name;path.write_bytes(raw);path.chmod(0o600);descriptors[name]={'path':name,'sha256':hashlib.sha256(raw).hexdigest()}
+  report={'format':'boatrace-racer-period-model-compatibility/'+version,'file_code':'2610','prediction_term_policy':'official-effective','model_assets_sha256':{'ARTIFICIAL':descriptors['model']['sha256']},'configuration_sha256':descriptors['configuration']['sha256'],'verification_evidence_sha256':descriptors['verification']['sha256'],'evidence_root':str(evidence),'model_assets':{'ARTIFICIAL':descriptors['model']},'configuration':descriptors['configuration'],'verification_evidence':descriptors['verification'],'prediction_path_audit':{**descriptors['path-audit'],'official_effective_verified':True,'max_term_info_references':0},'registration_safe':True,'formal_prediction_switch_authorized':switch,'status':'PASS'}
   rp=self.root/'model-compatibility.json';rp.write_bytes(canonical(report));rp.chmod(0o600)
   approval={'format':'boatrace-racer-period-registration-approval/v1','action':'REGISTER_OFFICIAL_TERM','file_code':'2610','application_start':'2027-01-01','artifact_sha256':hashlib.sha256(files['artifact'].read_bytes()).hexdigest(),'csv_sha256':hashlib.sha256(files['csv'].read_bytes()).hexdigest(),'manifest_sha256':hashlib.sha256(files['manifest'].read_bytes()).hexdigest(),'model_compatibility_report_sha256':hashlib.sha256(rp.read_bytes()).hexdigest(),'approved_at':'2027-01-01T00:00:00+09:00','approved_by':'ARTIFICIAL-fixture'}
   ap=self.root/'registration-approval.json';ap.write_bytes(canonical(approval));ap.chmod(0o600);sig=self.signer.sign(approval,'registration-signature',namespace=namespace)

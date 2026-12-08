@@ -13,12 +13,12 @@ from .transport import STREAMS,strict,unb64,private_store
 class LatestDelivery:
  def __init__(self,channel,*,trust_by_stream,root,clock,selectors=None,journal_root=None,side_evidence=None):
   if set(trust_by_stream)-set(STREAMS)or not trust_by_stream:raise TermError('DELIVERY_STREAM_TRUST')
-  self.side=side_evidence;self.side_packets={};self.channel=channel;self.trust=trust_by_stream;self.root=private_store(root).root;self.clock=clock;self.packages={};self.selectors={}if selectors is None else selectors;self.notice_root=None if journal_root is None else private_store(journal_root).root
+  self.side=side_evidence;self.side_packets={};self.signed_hashes={};self.channel=channel;self.trust=trust_by_stream;self.root=private_store(root).root;self.clock=clock;self.packages={};self.selectors={}if selectors is None else selectors;self.notice_root=None if journal_root is None else private_store(journal_root).root
  def refresh(self,journal):
   with self.channel._thread_lock:return self._refresh(journal)
  def _refresh(self,journal):
   # No success cache can survive an incomplete/failed latest refresh.
-  self.packages={};self.side_packets={};notices={};packages={};sides={}
+  self.packages={};self.side_packets={};self.signed_hashes={};notices={};packages={};sides={};signed_hashes={}
   try:
    for role,trust in self.trust.items():
     selector=self.selectors.get(role,{})
@@ -29,6 +29,7 @@ class LatestDelivery:
     files=wire['files']
     if set(files)!={'index','event','index_signature','event_signature','package'}:raise TermError('DELIVERY_PACKET_FIELDS')
     raw={k:unb64(v,16*1024*1024)for k,v in files.items()}
+    signed_hashes[role]={'index':hashlib.sha256(raw['index']).hexdigest(),'event':hashlib.sha256(raw['event']).hexdigest()}
     index,event=strict(raw['index']),strict(raw['event'])
     # Per-stream durable high watermarks prevent one scope masking another.
     from analysis.prerace.notices import NoticeJournal
@@ -51,22 +52,23 @@ class LatestDelivery:
     if package.get('format')!='dashboard-acquisition-completion/v1'and package.get('source_snapshot_id')!=notice.source_snapshot_id:raise TermError('DELIVERY_PACKAGE_SNAPSHOT')
     notices[role]=notice;packages[role]=package
     if 'side_evidence'in wire:sides[role]=wire['side_evidence']
-   self.packages=packages;self.side_packets=sides;return notices
+   self.packages=packages;self.side_packets=sides;self.signed_hashes=signed_hashes;return notices
   except Exception:
-   self.packages={};self.side_packets={};raise
+   self.packages={};self.side_packets={};self.signed_hashes={};raise
 
  def verify_pair(self,notices,b,ex=None):
   if self.side is None:return verify_readiness_pair(notices,b)
   side=self.side_packets.get('prediction',{})
-  if set(side)!={'link','history_package'}:raise TermError('LINK_DELIVERY_FIELDS')
-  history=strict(unb64(side['history_package'],16*1024*1024))
+  if set(side)!={'link','historical_results','history_package'}:raise TermError('LINK_DELIVERY_FIELDS')
+  historical_results_raw=unb64(side['historical_results'],16*1024*1024);historical_results=strict(historical_results_raw)
+  history_raw=unb64(side['history_package'],16*1024*1024);history=strict(history_raw)
   from analysis.prerace.snapshot_contract import validate_package
   validate_package(history)
-  self.side.link(side['link'],notices=notices,completion=self.packages['historical'],history=history,b=b)
+  self.side.link(side['link'],notices=notices,completion=self.packages['historical'],historical_results=historical_results,historical_results_sha256=hashlib.sha256(historical_results_raw).hexdigest(),history=history,history_sha256=hashlib.sha256(history_raw).hexdigest(),b=b)
   if ex is not None:
    evidence=self.side_packets.get('exhibition',{})
-   if set(evidence)!={'ready'}:raise TermError('EX_READY_DELIVERY_FIELDS')
-   self.side.exhibition(evidence['ready'],notice=notices['exhibition'],b=b,ex=ex)
+   if set(evidence)!={'ready','delivery'}:raise TermError('EX_READY_DELIVERY_FIELDS')
+   self.side.exhibition(evidence['ready'],evidence['delivery'],notice=notices['exhibition'],notice_hashes=self.signed_hashes['exhibition'],b=b,ex=ex)
   return True
 
 def verify_readiness_pair(notices,b,*,strict_legacy_pair=True):
