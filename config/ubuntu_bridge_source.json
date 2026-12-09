@@ -1,10 +1,10 @@
 {
   "repository": "miyase428/data-pipeline",
-  "ref": "af9ba350bb7f16ce875410c4dcbce40bca86b4fd",
+  "ref": "1cc077fc02433f3f6ae8569f38efeb1c7db0b49e",
   "files": {
     "boatrace/scripts/test_step7_bridge.py": "98c434cff37f7a1d9a4ae490885e9f75dfb6937df19604f3a257c53b03cf8ea8",
     "boatrace/scripts/racer_results/registration_hold.py": "16d6266f55ff9a0d31245716c85ef745b5defa22909a9749e93c30ec2babda50",
-    "boatrace/scripts/racer_results/registration_approval.py": "2916a11e907aa77f8bbc12773a4bb1e0e9fe9b7c85d32269710b199fc764420a",
+    "boatrace/scripts/racer_results/registration_approval.py": "247dd530c4bf8915e1c51ea45e3db04ec3d6a17f04d4612d58dfc0687d532821",
     "boatrace/scripts/step7_bridge/notices.py": "3d2c1e830d74fe894da1b272d5926b7daa14cd7c8bb031c29a56c9be9f6bd0b9",
     "boatrace/scripts/step7_bridge/snapshot.py": "2837310cced9631ab24da8cab7bf94297ec6aff6ec883efe5e139bd1cc06e369",
     "boatrace/scripts/step7_bridge/postgres_source.py": "e1d5de2769c954e27aa10535adb775e39cd7505284fa13e39e5621d3dc6cad41",

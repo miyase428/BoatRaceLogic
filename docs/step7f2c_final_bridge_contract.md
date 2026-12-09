@@ -1,7 +1,7 @@
 # Final Ubuntu bridge contract: disabled isolated preparation
 
 Producer: miyase428/data-pipeline PR #3, pinned to
-af9ba350bb7f16ce875410c4dcbce40bca86b4fd (OPEN at review).
+1cc077fc02433f3f6ae8569f38efeb1c7db0b49e (OPEN at review).
 config/ubuntu_bridge_source.json pins every imported source file; no upstream
 code or actual data is vendored into the product repository.
 
