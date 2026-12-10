@@ -78,10 +78,12 @@ def run(root,conn,cfg,p,assets,settings,audit,phase='daytime'):
   bp=producer('b',full,'prediction_inputs_ready',full['scope'])
   history=package(assets,target='2026-12-04',kind='history_b',asof=base);history['source_snapshot_id']='ARTIFICIAL-history-B-independent'
   hp=peerroot/'history.json';hp.write_bytes(canonical(history))
+  historical_results={'format':'boatrace-historical-results-evidence/v1','attempt_id':'daily-ARTIFICIAL','target_day':'2026-12-05','source_snapshot_id':'ARTIFICIAL-historical-A-independent','scope':history['scope'],'tables':{name:{'row_count':index,'rows_sha256':str(index)*64}for index,name in enumerate(('race_master','race_result_detail','race_payouts'),1)}}
+  arp=peerroot/'historical-results.json';arp.write_bytes(canonical(historical_results))
   bpath=peerroot/'b.json';bpath.write_bytes(canonical(full))
-  link=build_acquisition_link(attempt_id='daily-ARTIFICIAL',target_day='2026-12-05',sequence=1,historical_completion_path=cp,historical_signature_path=cs,history_package_path=hp,b_package_path=bpath,allowed_signers=signer.allowed,allowed_signers_sha256=signer.trust['allowed_signers_sha256'],identity=signer.trust['identity'],term_asset_root=assets,created_at=base)
+  link=build_acquisition_link(attempt_id='daily-ARTIFICIAL',target_day='2026-12-05',sequence=1,historical_completion_path=cp,historical_signature_path=cs,historical_results_path=arp,history_package_path=hp,b_package_path=bpath,allowed_signers=signer.allowed,allowed_signers_sha256=signer.trust['allowed_signers_sha256'],identity=signer.trust['identity'],term_asset_root=assets,created_at=base)
   lp=peerroot/'link.json';lp.write_bytes(canonical(link));sign_acquisition_link(lp,signing_key=signer.key)
-  streams={'historical':{'root':ap.root,'package':a},'prediction':{'root':bp.root,'package':full,'side_evidence':{'link':wire(lp),'history_package':__import__('base64').b64encode(canonical(history)).decode()}}}
+  streams={'historical':{'root':ap.root,'package':a},'prediction':{'root':bp.root,'package':full,'side_evidence':{'link':wire(lp),'historical_results':__import__('base64').b64encode(canonical(historical_results)).decode(),'history_package':__import__('base64').b64encode(canonical(history)).decode()}}}
   exhibitions={};pubs={}
   for i,place in enumerate(('KRY','TMG','OMR')):
    code='20261205'+place+'04';entry=[x for x in full['tables']['race_entry']if x['race_code']==code]
@@ -91,7 +93,7 @@ def run(root,conn,cfg,p,assets,settings,audit,phase='daytime'):
    path=peerroot/(place+'-ex.json');path.write_bytes(canonical(ex))
    ready=publish_exhibition_ready(ep,package_path=path,b_package_path=bpath,term_asset_root=assets,finished_at=base,correction_generation=0,evidence_root=peerroot/('ready-'+place))
    pubs[code]=ep;exhibitions[digest(ex)]=ex
-   streams['exhibition:'+code]={'root':ep.root,'packages':{digest(ex):ex},'side_evidence':{'ready':wire(Path(ready['evidence_path']))}}
+   streams['exhibition:'+code]={'root':ep.root,'packages':{digest(ex):ex},'side_evidence':{'ready':wire(Path(ready['evidence_path'])),'delivery':wire(Path(ready['delivery_path']))}}
   receiver=receiver_type(peerroot/'receiver')
   with UbuntuEndpointFixture(peerroot,signer=signer,clock=clock,streams=streams,receiver=receiver)as peer:
    trust={k:v for k,v in signer.trust.items()if k not in ('fixture','max_age_seconds')};trust['max_age_seconds']=30
@@ -118,7 +120,7 @@ def run(root,conn,cfg,p,assets,settings,audit,phase='daytime'):
      exhibitions[digest(new)]=new;streams['exhibition:'+new['race_code']]['packages'][digest(new)]=new
      path=peerroot/'KRY-ex-v2.json';path.write_bytes(canonical(new))
      ready=publish_exhibition_ready(pubs[new['race_code']],package_path=path,b_package_path=bpath,term_asset_root=assets,finished_at=instant(now),correction_generation=1,evidence_root=peerroot/'ready-KRY')
-     streams['exhibition:'+new['race_code']]['side_evidence']={'ready':wire(Path(ready['evidence_path']))}
+     streams['exhibition:'+new['race_code']]['side_evidence']={'ready':wire(Path(ready['evidence_path'])),'delivery':wire(Path(ready['delivery_path']))}
      t=ticket(new);queue.enqueue(t);updates.append(digest(new))
    updater=threading.Thread(target=update);updater.start()
    def compute(t):
